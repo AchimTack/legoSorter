@@ -1,0 +1,24 @@
+# SolidCraft-Backups
+*.bak
+
+# Lokale Claude-Einstellungen
+.claude/settings.local.json
+
+# Arduino / PlatformIO Build-Ausgaben
+build/
+.pio/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets / lokale Konfiguration
+.env
+.env.*
+secrets.h
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
