@@ -1,5 +1,6 @@
-# SolidCraft-Backups
+# SolidCraft-Backups und Sperrdateien
 *.bak
+.~*.lock
 
 # Lokale Claude-Einstellungen
 .claude/settings.local.json

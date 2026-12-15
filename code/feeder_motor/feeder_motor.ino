@@ -1,4 +1,4 @@
-// Vereinzeler: 28BYJ-48 + ULN2003 am ESP32 DevKit, dreht langsam und endlos.
+// Feeder (Vereinzeler): 28BYJ-48 + ULN2003 am ESP32 DevKit, dreht langsam und endlos.
 // Verkabelung: IN1=D19, IN2=D18, IN3=D5, IN4=TX2 (GPIO17), + an VIN, - an GND.
 // Bibliothek: AccelStepper (Mike McCauley)
 
