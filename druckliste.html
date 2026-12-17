@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Druckliste legoSorter</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191d);--ink:light-dark(#1b1f24,#e8eaed);--soft:light-dark(#f1f3f5,#22272d);--line:light-dark(#d5dae0,#3a4149);--mute:light-dark(#59636e,#a3adb8);--link:light-dark(#0b5cad,#7cb8f5);--ok:light-dark(#2b7a1f,#8bd450)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1100px;padding:24px 16px 64px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:28px}
+p{margin:4px 0 12px}
+a{color:var(--link)}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:16px;align-items:center;z-index:1}
+progress{flex:1;height:12px;accent-color:var(--ok)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--mute)}
+.stage th{background:var(--soft);padding-top:14px}
+.stage span{display:block;font-weight:400;color:var(--mute)}
+.checks{display:flex;flex-wrap:wrap;gap:8px;width:104px}
+input{width:20px;height:20px;margin:0;accent-color:var(--ok);cursor:pointer}
+.num{white-space:nowrap}
+.done td:not(:first-child){opacity:.5}
+.done .name{text-decoration:line-through}
+</style>
+</head>
+<body>
+<h1>Druckliste legoSorter</h1>
+<p>Von oben nach unten drucken. Jedes Kästchen steht für ein gedrucktes Stück. Alle Teile laut Konstruktion ohne Stützen, Drucker: Bambu A1 mini.</p>
+<div class="bar"><strong id="count" aria-live="polite"></strong><progress id="prog" aria-label="Fortschritt"></progress></div>
+<div class="wrap"><table>
+<thead><tr><th>Gedruckt</th><th>Teil</th><th>Stück</th><th>Druckdatei</th><th>Größe (mm)</th><th>Hinweis</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p>Die Häkchen speichert dieser Browser auf diesem Rechner. Immer im selben Browser öffnen und die Datei nicht verschieben.</p>
+<script>
+// [id, Teil, Stück, Datei, Größe, Hinweis]
+const S='cad/separator/separator_',C='cad/camera_module/camera_module_',R='cad/sorter/sorter_';
+const stages=[
+['1. Kameramodul','Zuerst, weil der Kamerasitz noch ungetestet ist. Nach dem Klappenhalter prüfen: Rasten die Clips ein, passt der Servo? Erst dann weiter.',[
+ ['flap_holder','Klappenhalter',1,C+'flap_holder.3mf','72 × 82 × 73','Passprobe für Kamera und MG90. Liegt kopfüber richtig.'],
+ ['flap','Klappe',1,C+'flap.3mf','63 × 53 × 24','Danach das Kippen im Halter testen (50°).'],
+ ['lid','Deckel',1,C+'lid.3mf','170 × 170 × 26','Kabelschlitz, Pi-Dome und Halter prüfen.'],
+ ['gap_cover','Blende',1,C+'gap_cover.3mf','22 × 56 × 5','Kommt mit den äußeren Halterschrauben auf den Deckel.'],
+ ['cam_housing','Kameragehäuse',1,C+'housing.3mf','175 × 175 × 109 (gedreht)','Im Slicer um 45° drehen, sonst zu groß fürs Bett.']]],
+['2. Erster Vereinzeler','Nur einen Satz drucken und mit echten LEGO-Teilen testen. Die Sätze 2 und 3 folgen in Schritt 5.',[
+ ['s1_driver','Treiberhalter',1,S+'driver_holder.3mf','36 × 12 × 33','Passprobe für die ULN2003-Platine. Kleine Auflage, Brim empfohlen.'],
+ ['s1_housing','Gehäuse',1,S+'housing.3mf','175 × 175 × 64','Passt knapp aufs Bett.'],
+ ['s1_cone','Kegel',1,S+'cone.3mf','171 × 171 × 33','Sitz auf der Motorwelle prüfen.'],
+ ['s1_deflector','Abweiser',1,S+'deflector.3mf','75 × 42 × 7','Liegt auf der Seite. Vor dem Trichter montieren.'],
+ ['s1_funnel','Trichter',1,S+'funnel.3mf','136 × 93 × 70','Liegt schon richtig auf der Fangrampe.']]],
+['3. Sortiermodul mit einer Testbox','Mit einer Box den Schwalbenschwanz prüfen, bevor die übrigen Boxen gedruckt werden.',[
+ ['motor_plate','Motorplatte',1,R+'motor_plate.3mf','64 × 65 × 4','Sitz von Motor und Hallsensor prüfen.'],
+ ['hub','Nabe',1,R+'hub.3mf','52 × 52 × 41','Sitz auf der Motorwelle und Magnettasche prüfen.'],
+ ['chute','Schütte',1,R+'chute.3mf','147 × 147 × 63','Liegt schon richtig auf der Rutschfläche.'],
+ ['sort_housing','Sortiergehäuse',1,R+'housing.3mf','175,4 × 175,4 × 113 (gedreht)','Im Slicer um 56,5° drehen, 45° reicht nicht. Brim höchstens 1,5 mm.'],
+ ['box_test','Sortierbox, Teststück',1,R+'box.3mf','127 × 101 × 45','Muss sich leicht einhängen und herausheben lassen.']]],
+['4. Übrige Boxen','Erst, wenn die Testbox passt.',[
+ ['boxes','Sortierbox',6,R+'box.3mf','127 × 101 × 45','Mit der Testbox sind es 7 Stück.'],
+ ['rest_box','Restbox',1,R+'rest_box.3mf','168 × 155 × 45','Für nicht zugeordnete Teile.']]],
+['5. Vereinzeler 2 und 3','Erst, wenn der erste Vereinzeler zuverlässig läuft.',[
+ ['s23_driver','Treiberhalter',2,S+'driver_holder.3mf','36 × 12 × 33','Brim empfohlen.'],
+ ['s23_housing','Gehäuse',2,S+'housing.3mf','175 × 175 × 64',''],
+ ['s23_cone','Kegel',2,S+'cone.3mf','171 × 171 × 33',''],
+ ['s23_deflector','Abweiser',2,S+'deflector.3mf','75 × 42 × 7',''],
+ ['s23_funnel','Trichter',2,S+'funnel.3mf','136 × 93 × 70','']]]
+];
+const KEY='legoSorter-druckliste';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const body=document.getElementById('rows');
+for(const [title,note,parts] of stages){
+  body.insertAdjacentHTML('beforeend',`<tr class="stage"><th colspan="6" scope="rowgroup">${title}<span>${note}</span></th></tr>`);
+  for(const [id,name,n,file,size,hint] of parts){
+    const boxes=Array.from({length:n},(_,i)=>`<input type="checkbox" data-id="${id}-${i}" aria-label="${name}, Stück ${i+1} von ${n}">`).join('');
+    body.insertAdjacentHTML('beforeend',`<tr><td><div class="checks">${boxes}</div></td><td class="name">${name}</td><td class="num">${n}×</td><td><a href="${file}">${file.split('/').pop()}</a></td><td>${size}</td><td>${hint}</td></tr>`);
+  }
+}
+const all=[...document.querySelectorAll('input')];
+function update(){
+  const d=all.filter(b=>b.checked).length;
+  document.getElementById('count').textContent=`${d} von ${all.length} Teilen gedruckt`;
+  const p=document.getElementById('prog');p.max=all.length;p.value=d;
+  for(const r of body.querySelectorAll('tr:not(.stage)'))r.classList.toggle('done',[...r.querySelectorAll('input')].every(b=>b.checked));
+}
+for(const b of all){
+  b.checked=!!state[b.dataset.id];
+  b.addEventListener('change',()=>{state[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch{alert('Der Browser kann die Häkchen nicht speichern.')}update()});
+}
+update();
+</script>
+</body>
+</html>

@@ -1,18 +1,43 @@
-# CAD – aktueller Stand (2026-12-15)
+# CAD v2 – Feedback eingearbeitet (2026-12-16)
+
+Aktueller Stand mit den Änderungen aus dem Feedback. Der Stand davor liegt nur lokal in `cad_backup/`.
+
+## Änderungen gegenüber `cad_backup/`
+
+| Teil | Neu | Warum |
+|---|---|---|
+| Name | `feeder` heißt jetzt `separator` | „Feeder“ bleibt frei für eine spätere Zuführung |
+| Separator `Housing` | Einlassfenster rechts 1,8 mm breiter | Die Fensterkante stand ca. 1,4 mm vor der Trichterwand, Teile konnten hängen bleiben |
+| Separator `Housing` | 38 Schlitze 3 mm breit statt Löcher Ø10, keine Schlitze nach dem Einlass (141–200°) | Kleine Teile passen nicht mehr durch, druckt ohne Überhang |
+| Separator `Deflector` | 17 statt 13 mm hoch (2,1 mm Luft zum Modul darüber) | Gestapelte Teile rutschen schlechter darüber |
+| `Camera_Housing` | 10 Spitzbogen-Fenster (31,5 mm breit, z 18–84) statt geschlossener Wand, Lüftungsschlitze entfallen | IR-LEDs, und der Klappenhalter schirmt die Klappe ab. 120 statt 154 cm³ (−34 cm³) |
+| `Flap_Holder` | Kamera wird ohne Schrauben eingeklipst und sitzt auf den LED-Gehäusen, Deckplatte an Kamera und Kabel ausgespart, äußere Schrauben auf x 77. Auflagen für LED-Streifen entfallen | Licht kommt von den IR-LEDs am Kameramodul |
+| `Lid`, `Gap_Cover` | Keine Kameradome mehr, Kabelschlitz bei x 42,9, Fenster für den Kühlkörper (Deckel 19 × 34 mm, Blende 14,5 × 15 mm), äußere Halterschrauben auf x 77. Deckel über der GPIO-Leiste offen, zwei neue Speichen | Platz für die LED-Platinen, GPIO-Pins von oben erreichbar |
+| `Motor_Plate` | Gleitring r 24,4–27,5, 0,3 mm Luft zur Nabe | Begrenzt das Kippen der Schütte auf ca. 1 mm am Auslauf (Luft dort 1,46 mm) |
+| `Sorter_Housing`, Boxen | Senkrechter Schwalbenschwanz statt Haken | Die Haken waren dünn und wurden quer zu den Schichten belastet |
+| Separator `Driver_Holder` | Neuer Halter für die ULN2003-Platine außen am Gehäuse, 2 Schraublöcher, Kabelöffnung 16,4 statt 14 mm breit | Platz für die Treiber, Motorstecker passt durch |
+| `Sorter_Housing` | Zwei Stege mit 4 Domen im Ringraum | Platz für den Treiber der Schütte |
+| Boxen | Innen 34°-Schräge, außen Radius 10 mm am Boden | Teile lassen sich mit den Fingern herausstreichen |
+
+Unverändert sind `Cone`, `Funnel`, `Flap`, `Chute` und `Hub`; schon gedruckte Teile davon passen weiter.
+Boxen und Sortiergehäuse gehören zusammen: alte Boxen passen nicht an das neue Gehäuse.
+
+Bewusst noch nicht geändert (erst testen): V-förmiger Kanal, zweiter Abweiser, geteilte Boxen mit Rinne in der Schütte.
+Restlicht kommt weiterhin durch das Fenster unter dem untersten Trichter.
 
 Überblick über die Maschine: [../README.md](../README.md). Die aktuellen Modelle tragen
-keine Versionsnummer, ältere Stände liegen in [archiv/](archiv/).
+keine Versionsnummer, ältere Stände liegen nur lokal in `cad_backup/archiv/`.
 
 ## Dateien
 
 | Modul | Modell | Druckdateien (`.3mf`) | Stand |
 |---|---|---|---|
-| Feeder (Vereinzeler) | `feeder/feeder.sc` | `feeder` (ganze Baugruppe inkl. Motor, in Modelllage), `feeder_funnel` | Stifte bei 45°/225°/315°, **ohne** Kegel-Facetten; Trichter neu (2026-12-14) |
-| Camera Module (Kameramodul) | `camera_module/camera_module.sc` | `_housing` (noch drehen, s. u.), `_lid`, `_flap_holder`, `_flap` | Klappe kippt **zur Mitte**, Achse bei x 54 (2026-12-15) |
-| Sorter (Sortiermodul) | `sorter/sorter.sc` (aus `sorter_build.py`) | `_housing`, `_chute`, `_hub`, `_motor_plate`, `_box` (7×), `_rest_box` | neu (2026-12-15), noch nicht gedruckt |
-| Gesamtmaschine | `integration/integration.sc` | – | alle Module gestapelt (2026-12-15) |
+| Separator (Vereinzeler) | `separator/separator.sc` | `separator` (ganze Baugruppe inkl. Motor, in Modelllage), einzeln und druckfertig: `_housing`, `_cone`, `_deflector`, `_funnel`, `_driver_holder` (je 3×) | Stifte bei 45°/225°/315°, **ohne** Kegel-Facetten; Trichter neu (2026-12-14) |
+| Camera Module (Kameramodul) | `camera_module/camera_module.sc` | `_housing` (noch drehen, s. u.), `_lid`, `_flap_holder`, `_flap`, `_gap_cover` | Klappe kippt **zur Mitte**, Achse bei x 54 (2026-12-15) |
+| Sorter (Sortiermodul) | `sorter/sorter.sc` (aus `sorter_build.py`) | `_housing`, `_chute`, `_hub`, `_motor_plate`, `_box` (7×), `_rest_box` | v2 (2026-12-16), noch nicht gedruckt |
+| Gesamtmaschine | `00 integration/integration.sc` | – | alle Module gestapelt (2026-12-16) |
 
-**Links:** `feeder.sc`, `camera_module.sc` und `sorter.sc` sind eigenständig und enthalten keine
+**Links:** `separator.sc`, `camera_module.sc` und `sorter.sc` sind eigenständig und enthalten keine
 Links. Nur `integration.sc` verlinkt die Module, jedes einzeln und über relative Pfade. Die
 Moduldateien daher nicht verschieben oder umbenennen.
 
@@ -22,8 +47,8 @@ Dateien, Körper und Features heißen in den Modellen englisch, die Texte hier b
 
 | Modul | Körper im Modell |
 |---|---|
-| Feeder | `Housing` (Gehäuse), `Cone` (Kegel), `Deflector` (Abweiser), `Funnel` (Trichter), `Motor_28BYJ48` |
-| Camera Module | `Camera_Housing` (Gehäuse), `Lid` (Deckel), `Flap` (Klappe), `Flap_Holder` (Klappenhalter) |
+| Separator | `Housing` (Gehäuse), `Cone` (Kegel), `Deflector` (Abweiser), `Funnel` (Trichter), `Driver_Holder` (Treiberhalter), `Motor_28BYJ48` |
+| Camera Module | `Camera_Housing` (Gehäuse), `Lid` (Deckel), `Flap` (Klappe), `Flap_Holder` (Klappenhalter), `Gap_Cover` (Blende über dem Deckel) |
 | Sorter | `Sorter_Housing` (Gehäuse), `Chute` (Schütte), `Hub` (Nabe), `Motor_Plate` (Motorplatte), `Motor_Shaft` (Motorwelle), `Box`, `Rest_Box` (Restbox) |
 
 Die Modelle im Archiv behalten ihre alten deutschen Namen.
@@ -32,22 +57,22 @@ Die Modelle im Archiv behalten ihre alten deutschen Namen.
 
 Vorschau `integration.png`. Von unten: Sortiermodul (z 0),
 Kameramodul (z 109), Vereinzeler 1–3 (z 214, 274, 334). Höhe 398 mm inkl. Zapfen (vorher 416).
-Fünf direkt verlinkte Komponenten: `Sorter`, `Camera_Module`, `Feeder_1`, `Feeder_2`, `Feeder_3`.
+Fünf direkt verlinkte Komponenten: `Sorter`, `Camera_Module`, `Separator_1`, `Separator_2`, `Separator_3`.
 Nach Änderungen an einem Modul nur in `integration.sc` die Links aktualisieren und speichern.
-Die Parameter `H_Sorter`, `H_Camera` und `H_Feeder` setzen die Höhe aller Module über dem Sortiermodul.
-Geprüft: keine Überschneidung zwischen den 33 Körpern.
+Die Parameter `H_Sorter`, `H_Camera` und `H_Separator` setzen die Höhe aller Module über dem Sortiermodul.
+Geprüft: keine Überschneidung zwischen den 42 Körpern (inkl. Platzhalter für Kamera und Treiber, 2026-12-16). Der Kühlkörper der Kamera endet 4 mm unter dem untersten Separator.
 
 ### Stapelzapfen
 
 Säulen Ø10 bei r = 92 mm. Oben sitzen Zapfen Ø5 × 4 mm (Fase 0,6),
 unten Bohrungen Ø5,4 × 5 mm.
 
-## Feeder (Vereinzeler)
+## Separator (Vereinzeler)
 
 ### Trichter
 
 Der Trichter liegt außen am
-Gehäuse zwischen 76° und 142,3° (innen r 88,3, 0,7 mm Luft zur Wand). Vorschau: `feeder.png`.
+Gehäuse zwischen 76° und 142,3° (innen r 88,3, 0,7 mm Luft zur Wand). Vorschau: `separator.png`.
 
 - **Außenwand:** zwei gerade, senkrechte Flächen statt der Rundung (Knick bei 109°,
   Abstand 110 mm zur Achse, Wand 2 mm). Innen bleibt mindestens r 108 frei.
@@ -73,7 +98,21 @@ Gehäuse zwischen 76° und 142,3° (innen r 88,3, 0,7 mm Luft zur Wand). Vorscha
 - **Druck:** auf der Unterseite der Fangrampe (≈ 25 cm² Auflage), ohne Stützen. Alle nach
   unten zeigenden Flächen stehen mindestens 38° über der Waagerechten (Unterseite
   Abgaberampe 38°, Stirnwand innen 42°, Laschen 42–45°); Bambu setzt erst unter 30°
-  Stützen. `feeder_funnel.3mf` ist schon so gelegt.
+  Stützen. `separator_funnel.3mf` ist schon so gelegt.
+
+### Treiberhalter (`Driver_Holder`)
+
+Hält die ULN2003-Platine außen am Gehäuse, gegenüber vom Trichter, direkt über der Kabelöffnung
+(2026-12-16, noch nicht gedruckt). Vorschau: `separator_driver_holder.png` (grün durchsichtig = Platzhalter
+`Driver_ULN2003` mit Platz für die Stecker, **nicht drucken**).
+
+- **Platine:** 35 × 32 mm, Lochabstand 30,5 × 27 mm, **aus Fotos gemessen**. Befestigt mit 4× M2×6 in Kernlöcher
+  Ø1,8. Die Platinenlöcher haben ca. Ø3, die M2-Schrauben gleichen also etwa ±1 mm Lochabstand aus.
+- **Am Gehäuse:** 2× M3×8 Senkkopf von innen durch das Gehäuse (z 24, 90°-Senkung), schneidet in Kernloch Ø2,5 im Halter.
+  Vor dem Kegel einbauen.
+- **Kabel:** Motorstecker durch die Öffnung (16,4 × 8 mm) nach außen. Kabel mit Kabelbinder an den Schlitzen sichern.
+- **Geprüft:** keine Überschneidung, auch nicht im Stapel. Platz für Stecker 21 mm über der Platine.
+- **Druck:** aufrecht wie im Modell, ohne Stützen. `separator_driver_holder.3mf` 3× drucken.
 
 ## Camera Module (Kameramodul)
 
@@ -93,11 +132,38 @@ waagerecht an die Scheibe geschraubt (Löcher Ø1,5 bei x 43 und 65, ±11 mm um 
 die Ruhelage des Servos also in der Software um 90° gegenüber dem alten senkrechten Horn
 versetzen. Die Hornschraube erreicht man durch das Ø4,5-Loch in der Klappenwand.
 Geprüft ist die Klappe bei 0–90° Kippung ohne Kollision mit dem Halter. Empfohlen sind
-**60°**: Dann steht die äußere Klappenkante bei z 69,7, und der Spalt zur Innenwand, durch den
-die Teile rutschen, ist rechnerisch ca. 18 mm. Das Klappenende bleibt über z 19,5 (vorher 15,8).
-**Offen:** Die Kamera (M12-Objektiv 1,7 mm, ohne IR-LED-Platinen) ist nicht modelliert. Für 60° mit 3 mm
-Luft darf das Objektiv höchstens 20,7 mm über die Platinenvorderseite ragen; sonst flacher kippen
-oder die Kamera auf den Deckel setzen (6,6 mm höher).
+**50°** (3,8 mm Luft zum Objektiv). Bei 55° sind es 1,0 mm, bei 60° stößt die Klappe an. Bei 60° stünde die äußere Klappenkante bei z 69,7, mit einem Spalt zur Innenwand von rechnerisch ca. 18 mm.
+Ob Teile bei 50° sicher rutschen, ist noch zu testen.
+
+### Kamera mit IR-LEDs
+
+NoIR-Kamera OV5647 mit zwei angeschraubten IR-LED-Platinen (Bauart Waveshare RPi Camera (F) +
+Infrared LED Board (B), 850 nm). Vorschau: `camera_module_ir_camera.png` (Kamera grün). Im Modell steht
+dafür der Platzhalter `Camera_IR`, **nicht drucken**.
+
+| Maß | Wert im Modell | Quelle |
+|---|---|---|
+| Kameraplatine | 30 × 25 mm | gemessen |
+| Gesamtbreite mit LEDs | 80 mm, LED-Mitten ±30 mm | Breite gemessen, Mitten aus Fotos |
+| LED-Vorderkante bis Rückseite LED-Platine (`led_h`) | 14,5 mm | vom Nutzer bestätigt (ca.), passt zu den Fotos |
+| LED-Gehäuse | Ø 19 mm | aus Fotos |
+| Objektivspitze bis Rückseite | 27 mm, Ø 22 mm | Höhe gemessen |
+| Kühlkörper | 5 mm hinter der Rückseite, 10 × 11 mm | Höhe gemessen, Fläche geschätzt |
+
+Die Kamera wird **ohne Schrauben** in den Klappenhalter geklipst (2026-12-16):
+
+- **Sitz:** Die Vorderkanten der LED-Gehäuse liegen in 45°-Kegeln (Ø 21 auf Ø 16 mm) und zentrieren sich selbst.
+  Parameter `led_h` an das gemessene Maß anpassen, der Sitz (`cam_seat`) wandert mit. Geprüft mit 10 und 14,5 mm.
+- **Clips:** je Seite ein Federarm (8 × 14 × 1,6 mm) mit Haken, der 0,7 mm über den Rand der LED-Platine greift.
+- **Einbau:** Kamera mit angeschraubten LED-Platinen von oben in den Halter drücken, bis beide Clips einrasten. Kabel durch
+  den Schlitz im Deckel fädeln, dann den Halter an den Deckel schrauben. Zum Ausbau die Arme nach außen biegen.
+- **Deckel:** Die Dome für die Kamera entfallen. Fenster 19 × 34 mm für Kühlkörper und Schraubenköpfe, 1 mm Luft über
+  den LED-Platinen. Der Kühlkörper endet bei z 101.
+- **Taschen im Halter:** Wand 1,6 mm, Boden 45° schräg zur Klappe hin. Teile rutschen
+  zurück, und die Schräge lenkt Licht nach innen. Weißes Filament oder weißes Papier auf der Schräge hilft.
+- **Lichtsensoren** auf den LED-Platinen und auf der Kameraplatine lichtdicht abkleben. Die LEDs schalten sonst bei
+  Raumlicht ab, und der vermutlich vorhandene motorische IR-Filter bleibt vor dem Sensor.
+- **Abstand:** Objektivspitze bis Klappenboden ca. 38 mm. Objektiv darauf scharfstellen.
 
 ### Klappenhalter
 
@@ -110,7 +176,7 @@ Kippen nur nach innen freigeben.
   unter dem Deckel.
 - **Zwei Seitenwände** (y ±21,6…23,6, 1,6 mm Luft zur Klappe), je eine durchgehende Platte
   von der Innenwand bis in die Ausbuchtung. Die obere Außenkante folgt der Trichterkontur
-  und läuft jetzt gerade bis zur Deckplatte durch (die zwei Kerben vorne sind weg).
+  und läuft gerade bis zur Deckplatte durch. Oben sind sie für die LED-Taschen geöffnet (x 50,7–71,7).
 - **Innenwand** x 33,5–35,5, ab z 35 bis zum Deckel, unten mit einem **Dichtbogen**:
   Kreisbogen R 17,9 um die Klappenachse von 22° über der Waagerechten bis hinunter auf z 31,7. Die
   Klappe (äußerster Radius innen 17,5) streicht mit 0,4 mm daran vorbei, in
@@ -123,34 +189,63 @@ Kippen nur nach innen freigeben.
 - **Prallrampe** ab x 83 zwischen den Seitenwänden.
 - **Servoplatte** (−y, 4 mm) mit MG90-Ausschnitt und zwei Rippen bis zur Seitenwand.
   Die −y-Seitenwand hat einen Freistich R 17,5 für Horn und Abweiserscheibe.
-- **Befestigung:** 4× M3×8 Senkkopf von oben durch den Deckel, direkt in Kernlöcher Ø2,5
+- **Befestigung:** 4× M3-Senkkopf (innen M3×8, außen M3×10 durch die Blende) von oben durch den Deckel, direkt in Kernlöcher Ø2,5
   der Deckplatte (5 mm). Die Mutternester sind entfallen: Mit der Mutter oben im Halter
   klemmte die Schraube nur den Deckel, und der Halter hing lose.
-- **Geprüft:** Klappe bei 0–90° Kippung (15 Stellungen, kleinster Abstand 0,38 mm) ohne Kollision mit Halter,
-  Kamera-Gehäuse, Deckel und Trichter. Halter ohne Kollision mit Deckel, Kamera-Gehäuse
+- **Geprüft:** Klappe bei 0–90° Kippung ohne Kollision mit Halter, Kamera-Gehäuse und Deckel (mit der
+  Kamera nur bis 55°). Halter ohne Kollision mit Deckel, Kamera-Gehäuse
   (0,4 mm) und Trichter (1,9 mm).
 - **Druck:** Halter kopfüber, Deckplatte aufs Bett; Klappe aufrecht auf dem flachen
   Boden (z 30), Scheibe steht mit ihrer geraden Kante mit auf dem Bett. Beide ohne Stützen.
   `camera_module_flap_holder.3mf` und `camera_module_flap.3mf` sind schon so gelegt.
 
+### Blende (`Gap_Cover`)
+
+Schließt den 5 mm hohen Schlitz zwischen Deckel (z 100) und Boden des untersten Separators
+(z 105) im offenen Fenster, damit keine Teile auf den Deckel springen (2026-12-16).
+
+- **Form:** L-Profil, Fuß 2 mm flach auf dem Deckel, Steg r 83,2–85,2, 4,6 mm hoch,
+  56 mm breit. Der Steg greift je 4 mm hinter die Gehäusewand.
+- **Befestigung:** mit den zwei äußeren Schrauben des Klappenhalters, dort **M3×10 statt M3×8**.
+- **Geprüft:** keine Überschneidung; 0,4 mm Luft zu Separator und Gehäuse, 3,1 mm zum Trichter.
+- **Druck:** auf dem Fuß, ohne Stützen. `camera_module_gap_cover.3mf` ist schon so gelegt.
+
 ### Raspberry Pi
 
 Der Pi 3B liegt flach unter dem Deckel hinter dem
 Servo, Bauteile nach oben, die lange Kante in Kabelrichtung. Er hängt an 4 Domen
-(Ø6 × 23 mm, Bohrung Ø2,2 für M2,5) am Deckel. Über dem Pi sind die Deckelfenster
-geschlossen. Die Kamera ist um 90° gedreht, ihre Buchse zeigt zum Pi. Das CSI-Kabel
+(Ø6 × 23 mm, Bohrung Ø2,2 für M2,5) am Deckel. Über dem Pi ist der Deckel
+geschlossen, nur über der GPIO-Leiste ist er offen (siehe unten). Die Kamera ist um 90° gedreht, ihre Buchse zeigt zum Pi. Das CSI-Kabel
 (14 cm, ca. 11 cm gebraucht) geht durch den Schlitz an der Kamera, liegt flach auf
 dem Deckel und fällt durch den zweiten Schlitz senkrecht in die CAMERA-Buchse,
-ohne Knick am Ende. Beide Schlitze liegen auf lokal y 0 (x 50 und x −24,3), das Kabel
+ohne Knick am Ende. Beide Schlitze liegen auf lokal y 0 (x 42,9 und x −24,3), das Kabel
 läuft also schnurgerade. Platine lokal x −64,3…20,7, y −44,5…11,5: SD-Seite zur Klappe,
 HDMI-Kante auf der +y-Seite, GPIO auf der −y-Seite (korrigiert 2026-12-15, vorher war der
 Pi spiegelverkehrt angenommen). `camera_module_lid.3mf` liegt mit der Oberseite
 auf dem Bett. Die USB/LAN-Seite
 liegt 3 mm vor der Gehäusewand (0,9 mm Luft zur Deckelauflage beim Einsetzen),
 USB ist also nicht steckbar:
-Der ESP32 hängt per UART an den GPIOs (TX/RX, beide 3,3 V). Strom über Micro-USB
-(Stecker zeigt zur Seite und ist frei) oder 5 V über GPIO. An der GPIO-Leiste nur
-gewinkelte Stecker oder angelötete Kabel: Gerade Dupont-Stecker stoßen an den Deckel.
+Treiber, Servo und Hallsensor hängen direkt an den GPIOs, ein ESP32 ist nicht nötig
+(siehe [ELECTRONICS_v2.md](../code/ELECTRONICS_v2.md)). Strom über Micro-USB
+(Stecker zeigt zur Seite und ist frei) oder 5 V über GPIO. Gerade Dupont-Stecker passen
+jetzt an die GPIO-Leiste.
+
+**GPIO-Öffnung im Deckel** (2026-12-16, noch nicht gedruckt): 51,6 mm breit, lokal x −37,6…14, von y −26 bis zum
+Deckelring. Alle 40 Pins sind von oben erreichbar. Die Speiche vor der Leiste ist entfallen, dafür stützen zwei
+Speichen (8 mm) links und rechts die Pi-Dome. Kabelbündel dort mit Kabelbinder sichern.
+
+- **Platz:** Ein 14 mm langer Dupont-Stecker endet rechnerisch bei z 90,5. Bis zum Boden des Separators (z 105)
+  bleiben ca. 14,5 mm für den Kabelbogen. Geprüft mit Platzhaltern für Platine und volle Steckerleiste (bis z 104,9).
+- **Kabelweg:** durch die Gehäusefenster, an der GPIO-Kante des Pi hoch und von oben auf die Pins.
+- **Reihenfolge:** Kabel stecken, bevor der unterste Separator aufgesetzt wird, er verdeckt die Öffnung.
+- Parameter: `gpio_x0`, `gpio_x1`, `gpio_y1`, `gpio_spoke_w`.
+
+### Gehäusefenster
+
+Zehn Fenster zwischen den Säulen (3 + 3 + 2 + 2), Stege dazwischen ca. 7,5 mm breit, Wand 2 mm
+(2026-12-16). Spitzen 45°, druckt ohne Stützen. Parameter: `win_w`, `win_sill`, `win_top`.
+Geschlossen bleiben das untere Band (z 0–18, die Schütte ragt bis z 16 herein), das obere Band mit der
+Deckelauflage und die Wand beidseits der Trichteröffnung. Geprüft: keine Überschneidung im Kameramodul.
 
 ### Drucklage Gehäuse
 
@@ -165,8 +260,10 @@ H 109 mm (v01: 172 mm, v02: 127 mm), mit Boxen Ø 340 mm (Ø 357 über die Griff
 Bohrungen auf den Zapfen der Säulen (78,5°/168,5°/258,5°, r 92); zusammengesetzt sind beide nur in `integration.sc`.
 
 - **Gehäuse:** Mantel r 85,6…87,6 mit 8 Spitzbogen-Fenstern zwischen den Säulen, innen ein
-  Turm für den Motor. Im Ringraum (z 3…ca. 18 außen, innen bis ca. 25) ist Platz für ESP32 und ULN2003-Treiber. Kabel
+  Turm für den Motor. Im Ringraum (z 3…ca. 18 außen, innen bis ca. 25) ist Platz für Elektronik. Kabel
   gehen durch die 5 kleinen Öffnungen unten zwischen den Boxen.
+- **Treiber der Schütte:** ULN2003-Platine flach im Ringraum auf 4 Domen (Oberkante z 8), 4× M2×6 in Kernlöcher Ø1,8.
+  Platzhalter `Driver_ULN2003` bis z 31, in 15°-Schritten rundum ohne Kollision mit der Schütte. Kabel flach halten.
 - **Schütte:** gerade Rutschfläche 34°, Öffnung oben r 48, Auslauf 38 mm breit bei r 83
   (2,6 mm radiale Luft zum Mantel). Die Wände
   laufen zum Auslauf hin zusammen. Sie ragt 16 mm ins Kameramodul.
@@ -177,16 +274,17 @@ Bohrungen auf den Zapfen der Säulen (78,5°/168,5°/258,5°, r 92); zusammenges
 - **Homing:** Magnet 6×2 in der Nabenscheibe (r 21, Tasche Ø6,2 × 2,2), A3144 in der Tasche der Motorplatte,
   Beinchen durch den Schlitz, 1 mm Luft. Bei Magnet über Sensor zeigt der Auslauf mittig auf ein
   Fenster. Jede Box weiter sind 512 Halbschritte (4096 pro Umdrehung).
-- **Boxen:** 45 mm hoch, Einlaufkante aber nur bei ca. z 19 (v02: ca. z 31), sie stauen also früher zurück; 7 gleiche (ca. 0,22 l, bis r 170) und 1 Restbox (ca. 0,47 l, bis r 225), eingehängt auf
-  Haken: 4 mm anheben und herausziehen. Alle passen an jeden Platz. Die Restbox sitzt im
+- **Boxen:** 45 mm hoch, Einlaufkante aber nur bei ca. z 19 (v02: ca. z 31), sie stauen also früher zurück; 7 gleiche (ca. 0,21 l, bis r 170) und 1 Restbox (ca. 0,46 l, bis r 225), von oben auf
+  einen Schwalbenschwanz gesteckt (10 mm hoch, 0,35 mm Spiel): ca. 11 mm anheben und herausnehmen.
+  Die Boxen stehen auf dem Tisch, der Schwalbenschwanz hält sie nur am Platz. Alle passen an jeden Platz. Die Restbox sitzt im
   Modell am Fenster der Home-Position.
 - **Montage:** Motor an Platte, Platte auf Turm, Nabe an Schütte schrauben, beides zusammen
   von oben auf die Welle stecken, Kameramodul aufsetzen.
 - **Geprüft (CAD):** keine Überschneidung im Stapel; Schütte in 15°-Schritten rundum frei
   (Gehäuse: radial 2,6 mm, über der Auslaufschwelle 1,46 mm; Klappenhalter 8,0 mm); Klappe bei 0–90° Kippung mindestens 3,6 mm
   über der Schütte.
-- **Druck:** alles ohne Stützen, die 3MF-Dateien liegen schon richtig. Das Gehäuse ist
-  176,1 × 176,1 × 113 mm groß: nur ein schmaler Brim passt (max. ca. 1,5 mm). Box 7× und Restbox 1× drucken.
+- **Druck:** alles ohne Stützen, die 3MF-Dateien liegen schon richtig, nur `sorter_housing.3mf` im Slicer um **56,5°** drehen. Das Gehäuse ist dann
+  175,4 × 175,4 × 113 mm groß: nur ein schmaler Brim passt (max. ca. 1,5 mm). Box 7× und Restbox 1× drucken.
   Die Schütte liegt auf der Unterseite der Rutschfläche.
 - **Maße ändern:** `cad/sorter/sorter_build.py` erzeugt das ganze Modell neu.
 
@@ -200,11 +298,4 @@ Den Abweiser also vor dem Trichter montieren.
 
 ## Archiv
 
-Die Archivmodelle sind Momentaufnahmen. Einige verlinken auf Dateien, die
-es im Archiv nicht gibt (z. B. `vereinzeler.sc`): beim Öffnen die Links nicht aktualisieren.
-
-| Ordner | Stände |
-|---|---|
-| `archiv/vereinzeler/` | v02, v03, v04 (v03 + Facetten, ohne 225°-Stift, verworfen), v05 (v03 + 225°-Stift, ohne Facetten), v06 (letzter Stand mit altem Trichter und einer Schraube) |
-| `archiv/kameramodul/` | v01, v02, v03 (Ausbuchtung, Klappenhalter separat), v04 (Stand 2026-12-13), v05 (letzter Stand mit Mutternestern und offenem Klappenspalt; `.3mf` ist das alte Bambu-Projekt), v06 (Klappenachse x 58, passt zu Sortiermodul v02) |
-| `archiv/sorter/` | v01 (172 mm hoch, Rutsche 38°), v02 (127 mm hoch, Auslauf z 40) |
+Ältere Stände liegen nur lokal in `cad_backup/` und werden nicht committet.

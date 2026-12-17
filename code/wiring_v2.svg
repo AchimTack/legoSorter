@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1446" font-family="Segoe UI, Helvetica, Arial, sans-serif"><title>legoSorter wiring diagram</title><rect width="1100" height="1446" fill="#fff"/><text x="30" y="36" text-anchor="start" font-size="22" font-weight="700" fill="#1b1f23">legoSorter wiring: Raspberry Pi 3B only</text>
+<text x="30" y="60" text-anchor="start" font-size="13" font-weight="400" fill="#1b1f23">Each line is one wire. A dot is a connection; lines that cross without a dot are not connected.</text>
+<rect x="30" y="85" width="250" height="80" rx="6" fill="#fff3e0" stroke="#5b6670"/>
+<text x="45" y="110" text-anchor="start" font-size="13" font-weight="700" fill="#1b1f23">Power supply 5 V / 4 A</text>
+<text x="45" y="130" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">barrel jack, distribution board</text>
+<line x1="280" y1="110" x2="410" y2="110" stroke="#d11f1f" stroke-width="4"/>
+<line x1="280" y1="140" x2="450" y2="140" stroke="#222222" stroke-width="4"/>
+<text x="290" y="103" text-anchor="start" font-size="13" font-weight="700" fill="#d11f1f">+5 V</text>
+<text x="290" y="158" text-anchor="start" font-size="13" font-weight="700" fill="#1b1f23">GND</text>
+<rect x="30" y="190" width="250" height="1236" rx="6" fill="#e9f5ec" stroke="#5b6670"/>
+<text x="45" y="215" text-anchor="start" font-size="15" font-weight="700" fill="#1b1f23">Raspberry Pi 3B</text>
+<text x="410" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#d11f1f">5 V</text>
+<text x="450" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">GND</text>
+<line x1="410" y1="110" x2="410" y2="1370" stroke="#d11f1f" stroke-width="4"/>
+<line x1="450" y1="140" x2="450" y2="1392" stroke="#222222" stroke-width="4"/>
+<rect x="540" y="85" width="260" height="80" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="110" text-anchor="start" font-size="13" font-weight="700" fill="#1b1f23">1000 µF / 10 V capacitor</text>
+<text x="555" y="130" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">at the servo, − stripe to GND</text>
+<line x1="410" y1="110" x2="540" y2="110" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="110" r="4.5" fill="#d11f1f"/>
+<line x1="450" y1="140" x2="540" y2="140" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="140" r="4.5" fill="#222222"/>
+<line x1="280" y1="198" x2="410" y2="198" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="198" r="4.5" fill="#d11f1f"/>
+<line x1="280" y1="216" x2="450" y2="216" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="216" r="4.5" fill="#222222"/>
+<text x="272" y="202" text-anchor="end" font-size="11" font-weight="400" fill="#1b1f23">Micro-USB +</text>
+<text x="272" y="220" text-anchor="end" font-size="11" font-weight="400" fill="#1b1f23">Micro-USB −</text>
+<rect x="540" y="230" width="260" height="178" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="250" text-anchor="start" font-size="13" font-weight="700" fill="#1f6fd1">ULN2003 driver: separator 1 (top)</text>
+<text x="555" y="265" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">outside on the housing</text>
+<text x="552" y="286" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN1</text>
+<line x1="280" y1="282" x2="540" y2="282" stroke="#1f6fd1" stroke-width="2"/>
+<text x="272" y="286" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO17 · pin 11</text>
+<text x="552" y="308" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN2</text>
+<line x1="280" y1="304" x2="540" y2="304" stroke="#1f6fd1" stroke-width="2"/>
+<text x="272" y="308" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO27 · pin 13</text>
+<text x="552" y="330" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN3</text>
+<line x1="280" y1="326" x2="540" y2="326" stroke="#1f6fd1" stroke-width="2"/>
+<text x="272" y="330" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO22 · pin 15</text>
+<text x="552" y="352" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN4</text>
+<line x1="280" y1="348" x2="540" y2="348" stroke="#1f6fd1" stroke-width="2"/>
+<text x="272" y="352" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO10 · pin 19</text>
+<text x="552" y="374" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">+</text>
+<line x1="410" y1="370" x2="540" y2="370" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="370" r="4.5" fill="#d11f1f"/>
+<text x="552" y="396" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">−</text>
+<line x1="450" y1="392" x2="540" y2="392" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="392" r="4.5" fill="#222222"/>
+<rect x="890" y="291.0" width="180" height="56" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="980" y="315.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">28BYJ-48</text>
+<text x="980" y="333.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1b1f23">separator 1 (top)</text>
+<line x1="800" y1="319.0" x2="890" y2="319.0" stroke="#1f6fd1" stroke-width="5"/>
+<text x="845" y="310.0" text-anchor="middle" font-size="11" font-weight="400" fill="#1b1f23">5-wire</text>
+<rect x="540" y="426" width="260" height="178" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="446" text-anchor="start" font-size="13" font-weight="700" fill="#0b8a6a">ULN2003 driver: separator 2</text>
+<text x="555" y="461" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">outside on the housing</text>
+<text x="552" y="482" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN1</text>
+<line x1="280" y1="478" x2="540" y2="478" stroke="#0b8a6a" stroke-width="2"/>
+<text x="272" y="482" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO9 · pin 21</text>
+<text x="552" y="504" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN2</text>
+<line x1="280" y1="500" x2="540" y2="500" stroke="#0b8a6a" stroke-width="2"/>
+<text x="272" y="504" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO11 · pin 23</text>
+<text x="552" y="526" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN3</text>
+<line x1="280" y1="522" x2="540" y2="522" stroke="#0b8a6a" stroke-width="2"/>
+<text x="272" y="526" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO13 · pin 33</text>
+<text x="552" y="548" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN4</text>
+<line x1="280" y1="544" x2="540" y2="544" stroke="#0b8a6a" stroke-width="2"/>
+<text x="272" y="548" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO19 · pin 35</text>
+<text x="552" y="570" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">+</text>
+<line x1="410" y1="566" x2="540" y2="566" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="566" r="4.5" fill="#d11f1f"/>
+<text x="552" y="592" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">−</text>
+<line x1="450" y1="588" x2="540" y2="588" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="588" r="4.5" fill="#222222"/>
+<rect x="890" y="487.0" width="180" height="56" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="980" y="511.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">28BYJ-48</text>
+<text x="980" y="529.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1b1f23">separator 2</text>
+<line x1="800" y1="515.0" x2="890" y2="515.0" stroke="#0b8a6a" stroke-width="5"/>
+<text x="845" y="506.0" text-anchor="middle" font-size="11" font-weight="400" fill="#1b1f23">5-wire</text>
+<rect x="540" y="622" width="260" height="178" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="642" text-anchor="start" font-size="13" font-weight="700" fill="#8a4fc4">ULN2003 driver: separator 3 (bottom)</text>
+<text x="555" y="657" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">outside on the housing</text>
+<text x="552" y="678" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN1</text>
+<line x1="280" y1="674" x2="540" y2="674" stroke="#8a4fc4" stroke-width="2"/>
+<text x="272" y="678" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO23 · pin 16</text>
+<text x="552" y="700" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN2</text>
+<line x1="280" y1="696" x2="540" y2="696" stroke="#8a4fc4" stroke-width="2"/>
+<text x="272" y="700" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO24 · pin 18</text>
+<text x="552" y="722" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN3</text>
+<line x1="280" y1="718" x2="540" y2="718" stroke="#8a4fc4" stroke-width="2"/>
+<text x="272" y="722" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO25 · pin 22</text>
+<text x="552" y="744" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN4</text>
+<line x1="280" y1="740" x2="540" y2="740" stroke="#8a4fc4" stroke-width="2"/>
+<text x="272" y="744" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO12 · pin 32</text>
+<text x="552" y="766" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">+</text>
+<line x1="410" y1="762" x2="540" y2="762" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="762" r="4.5" fill="#d11f1f"/>
+<text x="552" y="788" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">−</text>
+<line x1="450" y1="784" x2="540" y2="784" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="784" r="4.5" fill="#222222"/>
+<rect x="890" y="683.0" width="180" height="56" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="980" y="707.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">28BYJ-48</text>
+<text x="980" y="725.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1b1f23">separator 3 (bottom)</text>
+<line x1="800" y1="711.0" x2="890" y2="711.0" stroke="#8a4fc4" stroke-width="5"/>
+<text x="845" y="702.0" text-anchor="middle" font-size="11" font-weight="400" fill="#1b1f23">5-wire</text>
+<rect x="540" y="818" width="260" height="178" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="838" text-anchor="start" font-size="13" font-weight="700" fill="#c2610c">ULN2003 driver: chute</text>
+<text x="555" y="853" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">in the sorter ring</text>
+<text x="552" y="874" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN1</text>
+<line x1="280" y1="870" x2="540" y2="870" stroke="#c2610c" stroke-width="2"/>
+<text x="272" y="874" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO16 · pin 36</text>
+<text x="552" y="896" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN2</text>
+<line x1="280" y1="892" x2="540" y2="892" stroke="#c2610c" stroke-width="2"/>
+<text x="272" y="896" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO20 · pin 38</text>
+<text x="552" y="918" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN3</text>
+<line x1="280" y1="914" x2="540" y2="914" stroke="#c2610c" stroke-width="2"/>
+<text x="272" y="918" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO21 · pin 40</text>
+<text x="552" y="940" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">IN4</text>
+<line x1="280" y1="936" x2="540" y2="936" stroke="#c2610c" stroke-width="2"/>
+<text x="272" y="940" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO26 · pin 37</text>
+<text x="552" y="962" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">+</text>
+<line x1="410" y1="958" x2="540" y2="958" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="958" r="4.5" fill="#d11f1f"/>
+<text x="552" y="984" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">−</text>
+<line x1="450" y1="980" x2="540" y2="980" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="980" r="4.5" fill="#222222"/>
+<rect x="890" y="879.0" width="180" height="56" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="980" y="903.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">28BYJ-48</text>
+<text x="980" y="921.0" text-anchor="middle" font-size="12" font-weight="400" fill="#1b1f23">chute</text>
+<line x1="800" y1="907.0" x2="890" y2="907.0" stroke="#c2610c" stroke-width="5"/>
+<text x="845" y="898.0" text-anchor="middle" font-size="11" font-weight="400" fill="#1b1f23">5-wire</text>
+<rect x="540" y="1014" width="260" height="112" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="1034" text-anchor="start" font-size="13" font-weight="700" fill="#b0307a">MG90S servo: flap</text>
+<text x="555" y="1049" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">camera module</text>
+<text x="552" y="1070" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">orange: signal</text>
+<line x1="280" y1="1066" x2="540" y2="1066" stroke="#b0307a" stroke-width="2"/>
+<text x="272" y="1070" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO18 · pin 12</text>
+<text x="552" y="1092" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">red: +</text>
+<line x1="410" y1="1088" x2="540" y2="1088" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="1088" r="4.5" fill="#d11f1f"/>
+<text x="552" y="1114" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">brown: −</text>
+<line x1="450" y1="1110" x2="540" y2="1110" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="1110" r="4.5" fill="#222222"/>
+<rect x="540" y="1144" width="260" height="112" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="1164" text-anchor="start" font-size="13" font-weight="700" fill="#8a7400">NoIR camera OV5647</text>
+<text x="555" y="1179" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">camera module</text>
+<text x="552" y="1204" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">CSI ribbon</text>
+<line x1="280" y1="1200" x2="540" y2="1200" stroke="#8a7400" stroke-width="5"/>
+<text x="272" y="1204" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">CAMERA socket</text>
+<rect x="890" y="1172" width="180" height="56" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="980" y="1196" text-anchor="middle" font-size="13" font-weight="700" fill="#1b1f23">2 × IR LED board</text>
+<text x="980" y="1214" text-anchor="middle" font-size="12" font-weight="400" fill="#1b1f23">850 nm, 3.3 V</text>
+<line x1="800" y1="1200" x2="890" y2="1200" stroke="#8a7400" stroke-width="5"/>
+<text x="845" y="1191" text-anchor="middle" font-size="11" font-weight="400" fill="#1b1f23">screws</text>
+<rect x="540" y="1274" width="260" height="134" rx="6" fill="#f4f6f8" stroke="#5b6670"/>
+<text x="555" y="1294" text-anchor="start" font-size="13" font-weight="700" fill="#4a5a66">A3144 Hall sensor</text>
+<text x="555" y="1309" text-anchor="start" font-size="11" font-weight="400" fill="#56616b">sorter motor plate</text>
+<text x="552" y="1330" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">OUT</text>
+<line x1="280" y1="1326" x2="540" y2="1326" stroke="#4a5a66" stroke-width="2"/>
+<text x="272" y="1330" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">GPIO4 · pin 7</text>
+<text x="552" y="1352" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">10 kΩ to OUT</text>
+<line x1="280" y1="1348" x2="540" y2="1348" stroke="#e07b00" stroke-width="2"/>
+<text x="272" y="1352" text-anchor="end" font-size="12" font-weight="400" fill="#1b1f23">3.3 V · pin 1</text>
+<text x="552" y="1374" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">VCC</text>
+<line x1="410" y1="1370" x2="540" y2="1370" stroke="#d11f1f" stroke-width="2"/>
+<circle cx="410" cy="1370" r="4.5" fill="#d11f1f"/>
+<text x="552" y="1396" text-anchor="start" font-size="12" font-weight="400" fill="#1b1f23">GND</text>
+<line x1="450" y1="1392" x2="540" y2="1392" stroke="#222222" stroke-width="2"/>
+<circle cx="450" cy="1392" r="4.5" fill="#222222"/></svg>

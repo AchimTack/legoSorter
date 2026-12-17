@@ -50,6 +50,10 @@ def rot(p,a):
 def rpoly(name,z,pts,a): poly(name,XYp(z),[rot(p,a) for p in pts])
 c("parameters.add",name="phi_S",expression="11 deg")
 G="Sorter_Housing"
+# Schwalbenschwanz im Grundriss: halbe Breite 4,5 bei r 87,4 und 7 bei r 92; off = Spiel je Seite
+def dove(r0,r1,off):
+    h=lambda r:4.5+(r-87.4)*2.5/4.6+off
+    return [(r0,-h(r0)),(r1,-h(r1)),(r1,h(r1)),(r0,h(r0))]
 # ---------- Gehaeuse ----------
 SZ=ub(79)-1.76; cz=lambda r: SZ-(r-79)*T   # Schwelle unter dem Auslauf
 poly("S_Shell",radial(PHI),[(85.6,0),(87.6,0),(87.6,H),(85.6,H),(85.6,cz(85.6)),(79,SZ),(79,SZ-2.5),(85.6,SZ-9.1)])
@@ -73,8 +77,9 @@ for i,a in enumerate((90,270)):
     ext(f"Tower_Slot_{i+1}",f"S_Tower_Slot_{i+1}",12,"cut",G,start_offset=22)
 for k in range(8):
     w=PHI+22.5+45*k; n=k+1
-    poly(f"S_Hook_{n}",radial(w),[(86.6,6.2),(92.8,12.4),(92.8,16.2),(91.6,16.2),(91,15.2),(91,13),(86.6,13)])
-    ext(f"Hook_{n}",f"S_Hook_{n}",12,"join",G,direction="symmetric")
+    # Schwalbenschwanz (senkrecht): Box von oben aufsetzen; oben 1,5 mm schmaler als Einfuehrhilfe
+    rpoly(f"S_Dovetail_{n}",0,dove(86.6,92,0),w); ext(f"Dovetail_{n}",f"S_Dovetail_{n}",8.5,"join",G)
+    rpoly(f"S_Dovetail_Lead_{n}",8,dove(86.6,91.3,-.7),w); ext(f"Dovetail_Lead_{n}",f"S_Dovetail_Lead_{n}",2,"join",G)
     poly(f"S_Window_{n}",radial(w),[(84.6,cz(84.6)-.3),(89.5,cz(89.5)-.3),(89.5,FO),(84.6,FO)])
     rev(f"Window_{n}",f"S_Window_{n}","cut",G,angle="37 deg",direction="symmetric")
     poly(f"S_Gable_{n}",facing(w),[(-27.2,FO-2),(27.2,FO-2),(27.2,FO),(0,FO+28.5),(-27.2,FO)])
@@ -94,6 +99,8 @@ for i,a in enumerate((0,120,240)):
     b=pol(31.5,PHI+a)
     cyl(f"Plate_Ear_{i+1}",9,3,b+[TT],"join",P); cyl(f"Plate_Hole_{i+1}",3.4,5,b+[TT-1],"cut",P)
     cone(f"Plate_Countersink_{i+1}",3.4,6.4,1.5,b+[PT-1.5],"cut",P)
+# Gleitring: 0,3 mm Luft zur Nabenscheibe, begrenzt das Kippen der Schuette
+poly("S_Glide_Ring",radial(PHI),[(24.4,PT-.5),(27.5,PT-.5),(27.5,PT+.7),(24.4,PT+.7)]); rev("Glide_Ring","S_Glide_Ring","join",P)
 cyl("Motor_Collar_Hole",9.8,5,[0,0,TT-1],"cut",P)
 for s,n in((1,1),(-1,2)):
     b=rot((-8,17.5*s),PHI)
@@ -160,13 +167,30 @@ def box(B,W,RA):   # RA = Aussenradius
     c("sketch.line",points=[Q(p) for p in (m(D_),m(C_),m(B_),m(A_))]); c("sketch.arc.three_point",start=Q(m(A_)),end=Q(A_),through=Q((88.4,0))); c("sketch.finish")
     ext(B,"S_"+B,BH,"new",body=B)
     c("solid.shell",faces=[Q((120,0))+[BH]],thickness=1.6,name=B+"_hollow")
+    c("solid.fillet",edges=[Q((RA-1.6,0))+[1.6]],radius=10,name=B+"_Scoop")   # Teile mit den Fingern herausstreichen
     poly("S_"+B+"_Inlet",radial(W),[(80,cz(80)-.5),(90.2,cz(90.2)-.5),(90.2,70),(80,70)])
     rev(B+"_Inlet","S_"+B+"_Inlet","cut",B,angle="33.8 deg",direction="symmetric")
-    poly("S_"+B+"_Hook_Hole",facing(W),[(-6.75,3),(6.75,3),(6.75,13.2),(-6.75,13.2)]); ext(B+"_Hook_Hole","S_"+B+"_Hook_Hole",6,"cut",B,start_offset=86)
+    # innen: Schraege (34 Grad) bis auf den Boden, darunter sitzt die Tasche fuer den Schwalbenschwanz
+    ext(B+"_Ramp","S_"+B,20,"new",body=B+"_Ramp"); zr=lambda x:17.5-(x-89)*T
+    poly("S_"+B+"_Ramp_Top",radial(W),[(80,zr(80)),(113.2,zr(113.2)),(113.2,-1),(240,-1),(240,60),(80,60)])
+    rev(B+"_Ramp_Top","S_"+B+"_Ramp_Top","cut",B+"_Ramp",angle="60 deg",direction="symmetric")
+    c("solid.combine",target=B,tools=[B+"_Ramp"],operation="join",name=B+"_Ramp_join")
+    rpoly("S_"+B+"_Dovetail_Slot",-1,dove(84,92.4,.4),W); ext(B+"_Dovetail_Slot","S_"+B+"_Dovetail_Slot",11.6,"cut",B)
     poly("S_"+B+"_Handle",radial(W),[(RA-1.4,BH-12),(RA-.5,BH-12),(RA+8.5,BH-3),(RA+8.5,BH),(RA-1.4,BH)]); ext(B+"_Handle","S_"+B+"_Handle",30,"join",B,direction="symmetric")
 box("Box",PHI+22.5,170)
 c("solid.pattern.circular",bodies=["Box"],axis="Z",count=8,skip=[5],name="Boxes")
 box("Rest_Box",PHI+202.5,225)   # gleiches Fenster wie die Home-Position
 c("solid.move",bodies=[S,N,"Motor_Shaft"],axis=[0,0,1],angle="phi_S",name="Chute_rotate")
+# ---------- Halter fuer die ULN2003-Platine der Schuette (flach im Ringraum, Motorseite PHI+270) ----------
+AD=PHI+270; DR,DT=27.,30.5     # Lochabstand radial / tangential (aus Foto gemessen)
+bar=lambda n,x0,x1,y,w: rpoly(n,0,[(x0,y-w/2),(x1,y-w/2),(x1,y+w/2),(x0,y+w/2)],AD)
+for i,t in enumerate((-DT/2,DT/2)):
+    bar(f"S_Driver_Bar_{i+1}",25,73,t,7); ext(f"Driver_Bar_{i+1}",f"S_Driver_Bar_{i+1}",3,"join",G)
+    for j,r in enumerate((50-DR/2,50+DR/2)):
+        n=2*i+j+1; b=rot((r,t),AD)
+        cyl(f"Driver_Standoff_{n}",6,6,b+[2],"join",G); cyl(f"Driver_Pilot_{n}",1.8,8,b+[1.5],"cut",G)
+DB="Driver_ULN2003"            # Platzhalter, nicht drucken: Platine 35 x 32 und Platz fuer Stecker
+rpoly("S_Driver_Board",8,[(34,-17.5),(66,-17.5),(66,17.5),(34,17.5)],AD); ext("Driver_Board","S_Driver_Board",1.6,"new",body=DB)
+rpoly("S_Driver_Plugs",9.5,[(39,-15),(61,-15),(61,15),(39,15)],AD); ext("Driver_Plugs_Envelope","S_Driver_Plugs",21.5,"join",DB)
 print("H",H,"TOP",TOP); json.dump({"commands":C},open("sorter_build.json","w"),indent=0)
 print(len(C))

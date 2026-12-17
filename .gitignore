@@ -2,6 +2,16 @@
 *.bak
 .~*.lock
 
+# Alte Stände, bleiben nur lokal
+cad_backup/
+archiv/
+
+# Laufzeitdaten vom Pi
+code/camera_module/photos/
+code/camera_module/flap.json
+code/camera_module/*.log
+.lgd-nfy*
+
 # Lokale Claude-Einstellungen
 .claude/settings.local.json
 

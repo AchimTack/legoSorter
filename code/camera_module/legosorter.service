@@ -1,0 +1,16 @@
+# Starts the test page when the Pi boots. Installation: see SETUP.md, "Start at boot".
+[Unit]
+Description=LEGO sorter test page
+
+[Service]
+WorkingDirectory=%h/camera_module
+ExecStart=/usr/bin/python3 -u camera_test.py
+# Like Ctrl+C: switches motor and servo off
+KillSignal=SIGINT
+# An interrupt during the start can hang, do not delay the shutdown then
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
