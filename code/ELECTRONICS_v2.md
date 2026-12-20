@@ -22,14 +22,17 @@ Contents: [Wiring](#1-wiring) · [Power](#2-power) · [Cables](#3-cables-in-the-
 
 | Device | Signal | GPIO | Pin |
 |---|---|---|---|
-| Separator 1 (top) | IN1 / IN2 / IN3 / IN4 | 17 / 27 / 22 / 10 | 11 / 13 / 15 / 19 |
-| Separator 2 | IN1 / IN2 / IN3 / IN4 | 9 / 11 / 13 / 19 | 21 / 23 / 33 / 35 |
-| Separator 3 (bottom) | IN1 / IN2 / IN3 / IN4 | 23 / 24 / 25 / 12 | 16 / 18 / 22 / 32 |
+| Separator 1 (lower on the bench) | IN1 / IN2 / IN3 / IN4 | 17 / 27 / 22 / 10 | 11 / 13 / 15 / 19 |
+| Separator 2 (on top of separator 1) | IN1 / IN2 / IN3 / IN4 | 9 / 11 / 13 / 19 | 21 / 23 / 33 / 35 |
+| Feeder (replaces separator 3) | IN1 / IN2 / IN3 / IN4 | 23 / 24 / 25 / 12 | 16 / 18 / 22 / 32 |
 | Chute | IN1 / IN2 / IN3 / IN4 | 16 / 20 / 21 / 26 | 36 / 38 / 40 / 37 |
 | Flap servo | signal (orange) | 18 | 12 |
 | Hall sensor | OUT | 4 | 7 |
 | Hall sensor | pull-up supply, 3.3 V | – | 1 |
 | Signal ground | GND | – | 6 (or 9, 14, 20, 25, 30, 34, 39) |
+
+On the bench since 2026-12-18: separator 1 is the lower disc, separator 2 the upper one. The drawing above and the stack below still
+show the older plan with separator 1 on top.
 
 That is 18 GPIOs. GPIO 2, 3, 5, 6, 7, 8, 14 and 15 stay free (0 and 1 are reserved).
 
@@ -98,15 +101,14 @@ Separator 3  (bottom)   motor inside, driver outside   ▲ 4 signals + 5 V + GND
 Camera module           Pi, camera with IR LEDs, servo
 ──────────────────────────────────────────────────────────────────────────────
 Sorter       (bottom)   chute motor, driver, Hall sensor   ▼ 4 signals + OUT + 3.3 V
-                        5 V input and distribution board
 ```
 
 ### Where the parts sit in the CAD model
 
 | Part | Place | Fixing |
 |---|---|---|
-| Separator drivers (3×) | `Driver_Holder` outside on each separator housing, opposite the funnel, directly above the cable opening | Board: 4× M2×6, holder: 2× M3×8 from inside |
-| Chute driver | Flat on 4 standoffs in the ring of the sorter housing, top of the standoffs at z 8 | 4× M2×6 |
+| Separator and feeder drivers (3×) | `Driver_Holder` outside on each separator housing at 26°, next to the 45° pillar, above the cable opening; the feeder board sits on two ribs on the feeder side wall, next to the motor cable opening | Board: 4× M2×6, holder (separators only): 2× M3×8 from inside |
+| Chute driver | Flat on 4 standoffs in the ring of the sorter housing at 168°, top of the standoffs at z 8 | 4× M2×6 |
 | Raspberry Pi 3B | Flat under the camera module lid, components up | 4 standoffs, M2.5 |
 | Camera with IR LEDs | Clipped into `Flap_Holder`, resting on the LED housings | No screws |
 | Flap servo (MG90) | Servo plate of `Flap_Holder` | Servo screws |
@@ -116,12 +118,19 @@ Sorter       (bottom)   chute motor, driver, Hall sensor   ▼ 4 signals + OUT +
 
 ### Cable routes
 
-- **Separators:** the motor plug passes through the 16.4 × 8 mm opening to the driver outside. From there the cables
-  run down the outside of the stack. Tie them to the housing slots.
-- **Into the camera module:** through one of the ten housing windows, up along the GPIO edge of the Pi and
-  from above onto the pins.
-- **Sorter:** through the five small openings between the boxes (11 mm wide, 12.5 mm high at the tip).
-  Keep all cables in the ring flat, because the chute turns above them.
+All cables between the modules form one straight bundle on the outside at 224.5°, right beside the column of drivers (239.5°) and
+above the notch to the Pi header. CAD changes for this were made on 2026-12-19 and 2026-12-20, nothing is printed or tested with real cables yet.
+
+- **Separators:** the motor plug passes through the 16.4 × 8 mm opening to the driver outside. Tie the motor cable to the floor
+  spoke at the edge notches (r 40 and r 60) and pull any spare length outside, never under the cone. Cables from the upper
+  separators pass each driver through the hook on the side of `Driver_Holder`.
+- **Into the camera module:** through the open notch in the top rim at 224.5° (26 × 5 mm), over the lid and from above onto the pins.
+  Tie the bundle to the tab in front of the header. Lay the cables in before the lowest separator goes on.
+- **Pi power (W7):** flat across the lid to the Micro-USB side, tied at the two slot pairs.
+- **Sorter:** down the outside at 213°, through the pocket between two boxes (12.8 mm wide) and the small opening at the bottom
+  (11 mm wide, 12.5 mm high at the tip), then 45° along the ring to the driver at 168°. Keep all cables in the ring flat, because the
+  chute turns above them. Do not put a cable tie around the wall posts, the chute passes them with 2.6 mm clearance.
+- **5 V input:** cannot come in at table level, as neighbouring boxes are only 0.8 mm apart. It has to come from above the boxes.
 
 | Cable | From → to | Wires |
 |---|---|---|
@@ -250,6 +259,7 @@ class Stepper:
 ```
 
 Start speeds to try: separators 1 / 2 / 4 rpm from top to bottom, chute 10 rpm with a short ramp.
+With the feeder and two separators the software uses 0.9 / 1.2 / 7 rpm since 2026-12-20 (`SPIN_RPM` in `camera_module/separator.py`).
 
 Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 stretches it 4 times and 4 : 6 only
 1.5 times. From seeing a part to standing still takes about 0.5 s (estimate). The rim moves 18 mm in that time at
@@ -261,8 +271,8 @@ Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 st
 - Nominally one turn is 4096 half-steps, so 512 per box. Many 28BYJ-48 really have about **4076**,
   which would add up to almost 2° of error per turn. The program therefore measures the steps between two
   Hall signals at start-up and uses `slot * steps_per_turn / 8`.
-- The chute always turns **in the same direction**. This removes the gear play and passes the magnet once
-  per turn, which resets the position each time. The longest move (7 boxes) takes about 5 s.
+- The chute takes the **shorter way** (since 2026-12-20). After turning backwards it goes 5° too far and then forwards again, which
+  removes the gear play. It checks its position when passing the magnet, at the latest after 8 moves.
 - `HOME_OFFSET` in `config.py` corrects the gap between the sensor signal and the exact middle of the window.
 - If no Hall signal arrives within 1.2 turns, stop and report an error.
 
@@ -356,13 +366,13 @@ motors would only be the last fallback; the rest of the program would stay the s
 
 ## 6. Open points
 
-- **Cable routes:** the openings exist in the model, but no cable has been laid in it. Lengths and strain relief are open.
+- **Cable routes:** planned in CAD with openings and tie points (2026-12-19), not tested with real cables. Lengths are open.
 - **Driver mounts:** designed on 2026-12-16 (one outside on each separator, one in the sorter ring), not printed yet.
   The hole spacing of 30.5 × 27 mm was measured from photos. Check it on a real board before printing all three.
 - **Space at the Pi header:** a full row of straight plugs fits in CAD, but the bend of about 21 wires has not been tested.
 - **IR LEDs:** current draw and heat in continuous use are not measured.
-- **Distribution board:** no mount in the model yet. Planned for the sorter ring, where the chute driver now takes
-  up part of the space. The 5 V socket also needs a place.
+- **Distribution board and 5 V socket:** no mount in the model yet. The sorter ring does not work, because the supply cable cannot get
+  past the boxes. Proposal: a small holder outside on the camera module at about 190–215°. Needs the sizes of the board and socket.
 - **Motor directions, servo pulses, score threshold:** can only be set on the real machine. Separator 1 needs the reversed
   step order (`DIRECTION = -1` in `separator.py`).
 - **Power:** on 2026-12-17 the Pi briefly reported undervoltage with one motor on its 5 V pin. Build the 5 V distribution

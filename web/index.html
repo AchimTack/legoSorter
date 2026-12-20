@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brick sorter walkthrough</title>
-<meta name="claude:search" content="An interactive 3D walkthrough of a 3D-printed sorting machine for LEGO Technic parts, styled like a building instruction booklet. Follow one Technic pin, gear or beam in ten steps through separators, camera, turning chute and boxes; orbit the model, pull it apart and scrub the motion. A software overlay shows what the Raspberry Pi, the motors and Brickognize do at each moment.">
+<meta name="claude:search" content="An interactive 3D walkthrough of a 3D-printed sorting machine for LEGO Technic parts, styled like a building instruction booklet. Follow one Technic pin, gear or beam in ten steps through feeder disc, separators, camera, turning chute and boxes; orbit the model, pull it apart and scrub the motion. A software overlay shows what the Raspberry Pi, the motors and Brickognize do at each moment.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#8ecbec,#0e3f5c);--floor:light-dark(#74b9df,#0a3149);--ink:light-dark(#08202e,#eef8fd);--card:light-dark(#f4fbff,#0a2c41);--line:light-dark(#08202e,#8ecbec);--soft:light-dark(#d6edf9,#154e6f);--yel:#ffd500;--red:light-dark(#c8102e,#ff8a8f);--code:light-dark(#e4f3fb,#071f2f)}
@@ -125,7 +125,7 @@ h2{font-size:22px}#num{font-size:52px}}
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="model.js?v=2"></script>
+<script src="model.js?v=4"></script>
 <script>
 {
 const $=s=>document.getElementById(s),D=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),pol=(r,a,z)=>V(r*Math.cos(a*D),r*Math.sin(a*D),z);
@@ -136,81 +136,81 @@ const boxAng=n=>HOME+45*n;                      // box 8 = home
 /* Technic parts: id, name, colour, build function (lying as they come to rest, underside at z = 0) */
 const TECH={
 '2780':['Pin 2L, black','#22272b',()=>pin(2,1)],'6558':['Pin 3L, blue','#0a63c9',()=>pin(3,1)],'3713':['Bush','#9aa3a8',()=>bush(8)],'94925':['Gear, 16 teeth','#5f6a72',()=>gear(16)],'4519':['Axle 3L','#aab3b8',()=>axle(3)],'32523':['Beam 3L','#e3000b',()=>beam(3)],'3647':['Gear, 8 teeth','#5f6a72',()=>gear(8)],
-'43093':['Axle pin, blue','#0a63c9',()=>axlePin()],'32062':['Axle 2L, red','#e3000b',()=>axle(2)],'3705':['Axle 4L','#22272b',()=>axle(4)],'32123':['Half bush','#ffd500',()=>bush(4)],'3648':['Gear, 24 teeth','#8b969d',()=>gear(24)],'3673':['Pin 2L, smooth','#cdb98b',()=>pin(2,0)],'43857':['Beam 2L','#ffd500',()=>beam(2)],
+'43093':['Axle pin, blue','#0a63c9',()=>axlePin()],'32062':['Axle 2L, red','#e3000b',()=>axle(2)],'32270':['Gear, 12 teeth','#22272b',()=>gear(12)],'32123':['Half bush','#ffd500',()=>bush(4)],'3024':['Plate 1×1','#8b969d',()=>plate()],'3673':['Pin 2L, smooth','#cdb98b',()=>pin(2,0)],'43857':['Beam 2L','#ffd500',()=>beam(2)],
 '3749':['Axle pin, tan','#cdb98b',()=>axlePin()],'6538':['Axle connector','#5f6a72',()=>conn()],'60483':['Beam 2L, axle hole','#22272b',()=>beam(2,1)],'4274':['Half pin','#aab3b8',()=>pin(1.5,0)],'4019':['Gear, 16 teeth, old','#aab3b8',()=>gear(16)]};
-const KIND=[['94925',2,.93],['2780',1,.96],['32523',6,.95],['3648',8,.89]].map(([id,box,s])=>({id,n:TECH[id][0],c:TECH[id][1],box,s}));
+const KIND=[['94925',2,.93],['2780',1,.96],['32523',6,.95],['3024',8,.89]].map(([id,box,s])=>({id,n:TECH[id][0],c:TECH[id][1],box,s}));
 let kind=KIND[0];
 
 /* ---------- steps ---------- */
 const S=[
 {n:'The whole machine',short:'Overview',d:9,flow:-1,
- t:'Loose Technic parts go in at the top, sorted parts come out in eight boxes at the bottom. Five printed modules stack on three pillars: three identical separators, a camera module and the sorting module. Drag to look around, or tap any part to see its name.',
- f:[['Height','398 mm'],['Modules','5, stacked with pegs'],['Motors','4 steppers, 1 servo'],['Printer','Bambu A1 mini']],
- cam:[[640,-620,470],[0,-10,190]],
+ t:'Loose Technic parts go into the tray at the top, sorted parts come out in eight boxes at the bottom. Five printed modules stack on pegs: a feeder, two identical separators, a camera module and the sorting module. Drag to look around, or tap any part to see its name.',
+ f:[['Height','446 mm'],['Motors','4 steppers, 1 servo'],['Printer','Bambu A1 mini'],['Status','First sorting run worked, feeder not printed yet']],
+ cam:[[640,-620,530],[0,-10,215]],
  l:['Chute turns to its home position','Opens the camera and reads the Hall sensor','Not used yet'],a:[1,1,0],
- c:['Start-up · Raspberry Pi','Planned',['flap.level()','while not hall.active():','    chute.step()','chute.position = 0','empty = camera.read()']],
- e:[[.1,'Pi → Motors','Turn the chute until the magnet passes the Hall sensor'],[.55,'Pi','Home position found'],[.75,'Pi','Camera is open']]},
-{n:'Spread the pile',short:'Spread',d:6,flow:0,
- t:'A handful of pins, gears and axles lands on a slowly turning cone. The slope pushes them to the rim, the cone carries them round, and the fixed black deflector guides them out through a window in the wall.',
- f:[['Cone motor','28BYJ-48 stepper'],['One turn','4096 half-steps'],['Planned speed','1 rpm for the top cone']],
- cam:[[-190,190,610],[14,-14,358]],ghost:['sepHousing3'],
- l:['Separator cones turn','Steps the motors and watches the empty flap','Idle'],a:[1,1,0],
- c:['Stepping · Raspberry Pi','Planned',['rpm = 1','interval = 60 / (rpm * 4096)','while feeding:','    separator.step()','    time.sleep(interval)']],
- e:[[.05,'Pi → Motors','Start the separators'],[.2,'Motors','Separator cones turning']]},
-{n:'Repeat it three times',short:'Single out',d:14,flow:0,
- t:'A funnel on the outside catches the part and slides it into the next separator, where the same thing happens again. Parts that left close together get further apart at every level, so they should reach the camera one at a time.',
- f:[['Levels','3 identical modules'],['Funnel slopes','48° catch, 38° hand-over'],['Level height','60 mm'],['Planned speeds','1, 2 and 4 rpm, top to bottom']],
- cam:[[330,-420,345],[30,-28,288]],ghost:['sepHousing3','sepHousing2','sepHousing1','funnel3','funnel2','funnel1'],
- l:['All three cones keep turning','Compares each frame with the empty flap','Idle'],a:[1,1,0],
- c:['Feeding · Raspberry Pi','Planned',['separators.start()','while not part_on_flap(frame):','    frame = camera.read()','separators.stop()']],
- e:[[.05,'Motors','3 separators running'],[.4,'Pi','Flap still empty'],[.8,'Pi','Flap still empty']]},
+ c:['Start-up, shortened','On the Pi',['chute.home()      # find the magnet','img = view(camera)','if flap_is_still(img):','    empty = img   # to compare with']],
+ e:[[.1,'Pi → Motors','Turn the chute until the magnet passes the Hall sensor'],[.55,'Pi','Home position found'],[.75,'Pi','Flap is empty, picture saved']]},
+{n:'Lift parts out of the pile',short:'Lift',d:6,flow:0,
+ t:'The parts slide down the tray against a tilted disc. Slots in its rim are only one pin deep, so each takes one or a few small parts along and the rest rolls back. At the top they fall through a window, land on a ramp and slide onto the first cone.',
+ f:[['Disc','Ø 140 mm, tilted 50°'],['Slots','8, each 26 × 8.8 mm'],['Largest part','about 24 mm long, 8 mm thick'],['Status','Designed, not printed yet']],
+ cam:[[-330,-190,600],[14,4,382]],ghost:['feedHousing'],
+ l:['Feeder disc turns slowly','Will run the feeder like the cones','Idle'],a:[1,1,0],
+ c:['Feeder · Raspberry Pi','Planned',['feeder.run(rpm)','# now and then a short turn back,','# so that jammed parts come free']],
+ e:[[.05,'Pi → Motors','Start feeder and separators'],[.3,'Motors','Feeder disc and cones turning']]},
+{n:'Pull them apart',short:'Single out',d:14,flow:0,
+ t:'A turning cone carries the parts round to a curved black deflector, which pushes them out through a window. A funnel outside slides them onto the next cone. That one turns about six times faster, so parts that arrive close together end up far apart.',
+ f:[['Upper cone','0.8 rpm'],['Lower cone','5 rpm'],['Funnel slopes','39° catch, 38° hand-over'],['In this animation','Faster, with less difference']],
+ cam:[[330,-420,375],[30,-28,275]],ghost:['feedHousing','sepHousing2','sepHousing1','funnel2','funnel1'],
+ l:['Both cones keep turning','Compares each picture with the empty flap','Idle'],a:[1,1,0],
+ c:['Separators, shortened','On the Pi',['SPIN_RPM = {"upper": 0.8, "lower": 5}','while flap_is_clear():','    motor.run(SPIN_RPM)','    img = view(camera)']],
+ e:[[.05,'Motors','Both cones turning'],[.4,'Pi','Flap still empty'],[.8,'Pi','Flap still empty']]},
 {n:'Catch one part',short:'Catch',d:3.5,flow:1,
- t:'The last funnel drops the part onto a shallow V-shaped flap inside an open shaft. The V centres it, and the shaft walls keep it from bouncing away. The separators stop so nothing lands on top.',
- f:[['Flap pivot','54 mm from the centre'],['Shaft','Open only towards the middle'],['Walls','1.2 mm']],
- cam:[[315,60,262],[48,-14,172]],ghost:['camHousing','holder','gapCover','funnel1','sepHousing1','lid'],
- l:['Separators stop','Sees a part on the flap and stops the motors','Idle'],a:[1,1,0],
- c:['Detecting · Raspberry Pi','Planned',['if part_on_flap(frame):','    separators.stop()','    wait_until_still()']],
- e:[[.45,'Pi','Something landed on the flap'],[.6,'Pi → Motors','Stop the separators'],[.75,'Motors','Cones stopped']]},
+ t:'The last funnel drops the part onto a flap with a shallow dish inside a closed shaft. The dish centres it, and the shaft walls keep it from bouncing away. Both cones stop at once. The lower one then turns back a little, which pulls the next part away from the edge.',
+ f:[['Flap pivot','54 mm from the centre'],['Turn back','10°'],['Shaft','Closed, open only at the inlet']],
+ cam:[[315,60,254],[48,-14,166]],ghost:['camHousing','holder','funnel1','sepHousing1','lid'],
+ l:['Cones stop, the lower one turns back 10°','Sees a change on the flap and waits until it is still','Idle'],a:[1,1,0],
+ c:['Detecting, shortened','On the Pi',['if changed(img, empty):','    motor.stop()','    motor.back_off()   # 10 degrees','    wait_until_still()']],
+ e:[[.45,'Pi','Something landed on the flap'],[.6,'Pi → Motors','Stop the cones'],[.75,'Motors','Stopped, lower cone turns back']]},
 {n:'Take the photo',short:'Photo',d:4.5,flow:2,
- t:'The camera looks straight down on the flap from a few centimetres away, so it needs a wide-angle lens. Two infrared LED boards light the part, invisible to us. Infrared shows no colours, so the machine sorts by shape only. The inset shows the model from the position of that lens.',
- f:[['Camera','Pi NoIR, OV5647, CSI'],['Lens','M12 wide angle, 38 mm above the flap'],['Light','2 infrared LED boards, 850 nm'],['Computer','Raspberry Pi 3B, under the lid']],
- cam:[[300,75,262],[42,-12,166]],ghost:['camHousing','holder','gapCover','funnel1','sepHousing1','lid'],eye:1,
- l:['Stand still','Takes a photo and crops it to the part','Idle'],a:[0,1,0],
- c:['Photo · Raspberry Pi','Planned',['photo = camera.capture()','crop = find_part(photo)','jpg = encode(crop, "jpg")']],
- e:[[.25,'Pi','Photo taken'],[.6,'Pi','Part found and cropped']]},
+ t:'The camera looks straight down on the flap from a few centimetres away, so it needs a wide-angle lens. A single white LED in the shaft wall lights the part. The NoIR camera has no infrared filter, so colours are unreliable and the machine sorts by shape only. The inset shows the model from the position of that lens.',
+ f:[['Camera','Pi NoIR, OV5647, CSI'],['Lens','M12 wide angle, 33 mm above the flap'],['Light','1 white LED, 3 mm'],['Computer','Raspberry Pi 3B, under the lid']],
+ cam:[[300,75,254],[42,-12,160]],ghost:['camHousing','holder','funnel1','sepHousing1','lid'],eye:1,
+ l:['Stand still','Takes a photo, crops it and balances the colours','Idle'],a:[0,1,0],
+ c:['Photo, shortened','On the Pi',['photo = save(jpg)','crop = photo.crop(FLAP)','crop *= 215 / white   # remove the pink','jpg = encode(crop)']],
+ e:[[.25,'Pi','Photo taken'],[.6,'Pi','Cropped to the flap']]},
 {n:'Recognise the part',short:'Recognise',d:6,flow:3,
- t:'The Raspberry Pi sends the photo to Brickognize, a free online service that recognises LEGO parts. It answers with part numbers and a confidence for each. The Pi looks up which box belongs to that part.',
- f:[['Recognised by','Brickognize API'],['Cost','Free'],['Not in the top 7','Goes to box 8']],
- cam:[[300,75,262],[42,-12,166]],ghost:['camHousing','holder','gapCover','funnel1','sepHousing1','lid'],eye:2,
+ t:'The Raspberry Pi sends the photo to Brickognize, a free online service that recognises LEGO parts. It answers with a part number, a confidence and a frame around the part. Unsure answers go to the rest box, and so do photos with something else outside the frame.',
+ f:[['Recognised by','Brickognize API'],['Needed confidence','60%'],['Not chosen, unsure or several','Goes to box 8']],
+ cam:[[300,75,254],[42,-12,160]],ghost:['camHousing','holder','funnel1','sepHousing1','lid'],eye:2,
  l:['Stand still','Uploads the photo, then looks up the box','Compares the photo with known parts'],a:[0,1,1],
- c:['Lookup · Raspberry Pi','Planned',['r = requests.post(API, files=jpg)','part = r.json()["items"][0]','log.append(part["id"])','box = plan.get(part["id"], 8)']],
+ c:['Lookup, shortened','On the Pi',['part, score, frame = recognize(jpg)','box = boxes.get(part, REST)','if score < 0.6: box = REST','if extra_pixels(img, frame) >= 1600:','    box = REST   # several parts']],
  e:[[.1,'Pi → web','Photo of the part'],[.5,'web → Pi','ID'],[.75,'Pi','BOX']]},
 {n:'Aim the chute',short:'Aim',d:5,flow:4,
- t:'Below the flap, a sloped chute turns on its motor until the outlet points at the right window. It counts steps from its home position, which a small magnet and a Hall sensor define. The part waits on the flap meanwhile.',
- f:[['One box further','512 half-steps, 45°'],['Chute slope','34°'],['Home sensor','A3144 + 6×2 mm magnet']],
- cam:[[330,-330,390],[10,-5,55]],ghost:['camHousing','sortHousing','holder','gapCover','lid'],hide:'top',
+ t:'Below the flap, a sloped chute turns on its motor until the outlet points at the right window. It always turns forwards and passes a small magnet once per turn, where a Hall sensor corrects its position. The part waits on the flap meanwhile.',
+ f:[['One box further','512 half-steps, 45°'],['Speed','10 rpm, with a soft start'],['Home sensor','A3144 + 6×2 mm magnet']],
+ cam:[[330,-330,390],[10,-5,55]],ghost:['camHousing','sortHousing','holder','lid'],hide:'top',
  l:['Chute turns to the box','Counts the steps to the right window','Idle'],a:[1,1,0],
- c:['Chute · Raspberry Pi','Planned',['target = (box % 8) * 512','while chute.position != target:','    chute.step()','chute.off()']],
- e:[[.04,'Pi → Motors','BOXCMD'],[.2,'Motors','STEPS'],[.85,'Pi','Chute is in position']]},
+ c:['Chute, shortened','On the Pi',['chute.go(box % 8 / 8)  # part of a turn','if changed(view(camera), img):','    return   # look again']],
+ e:[[.04,'Pi → Motors','BOXCMD'],[.2,'Motors','STEPS'],[.85,'Pi','Chute is in position, flap unchanged']]},
 {n:'Tip the flap',short:'Tip',d:4,flow:5,
- t:'A small servo tips the flap 50° towards the centre. The part slides through the gap under the inner wall, falls into the open top of the chute and slides down to the outlet. Then the flap swings back.',
- f:[['Servo','MG90S'],['Recommended tilt','50°'],['Gap for the part','about 15 mm']],
- cam:[[265,-315,290],[25,-8,105]],ghost:['camHousing','sortHousing','holder','gapCover','lid','chute'],hide:'top',
+ t:'A small servo tips the flap 50° towards the centre. The part slides through the gap under the inner wall, falls into the open top of the chute and slides down to the outlet. Then the flap swings back. If the part is still there, the machine looks again and tries up to three times.',
+ f:[['Servo','MG90S'],['Tilt','50°'],['Gap for the part','about 15 mm']],
+ cam:[[265,-315,290],[25,-8,105]],ghost:['camHousing','sortHousing','holder','lid','chute'],hide:'top',
  l:['Servo tips the flap and levels it','Sends the servo signal','Idle'],a:[1,1,0],
- c:['Flap · Raspberry Pi','Planned',['flap.tilt()','time.sleep(DROP_TIME)','flap.level()']],
+ c:['Flap, shortened','On the Pi',['flap.move(open_us)','time.sleep(1.0)','flap.move(flat_us)','drops += 1   # at most 3 tries']],
  e:[[.03,'Pi → Motors','Tip the flap'],[.12,'Motors','Servo to 50°'],[.6,'Pi','Part is on the chute']]},
 {n:'Into the box',short:'Drop',d:4,flow:6,
- t:'The part leaves through the window and lands in its box. The flap is already level again, the count goes up by one, and the separators start again for the next part.',
+ t:'The part leaves through the window, slides down a slope and lands in its box. Once the camera sees the empty flap again, the part is counted and logged, and the cones start for the next one.',
  f:[['Sorting boxes','7, about 0.21 l each'],['Rest box','1, about 0.46 l'],['To empty','Lift 11 mm, take out']],
- cam:[[330,-330,390],[10,-5,45]],ghost:['camHousing','sortHousing','holder','gapCover','lid'],hide:'top',
- l:['Flap level, separators start again','Counts the part and starts the next round','Idle'],a:[1,1,0],
- c:['Main loop · Raspberry Pi','Planned',['assert flap_is_empty()','count[part["id"]] += 1','boxes[box] += 1','separators.start()   # next part']],
- e:[[.35,'Pi','Flap is empty'],[.5,'Pi','Count updated'],[.75,'Pi → Motors','Start the separators']]},
+ cam:[[330,-330,390],[10,-5,45]],ghost:['camHousing','sortHousing','holder','lid'],hide:'top',
+ l:['Flap level, cones start again','Counts the part and starts the next round','Idle'],a:[1,1,0],
+ c:['Main loop, shortened','On the Pi',['if not changed(img, empty):','    history.append(part)','    catalog.add(part)   # parts.csv','    motor.run(SPIN_RPM)   # next part']],
+ e:[[.35,'Pi','Flap is empty'],[.5,'Pi','Part counted and logged'],[.75,'Pi → Motors','Start the cones']]},
 {n:'Run the rest again',short:'Passes',d:9,flow:7,
- t:'There are more part types than boxes, so it takes several passes. The first pass logs about 150 parts, then gives the seven most common types a box each. Everything else lands in the big rest box, which you tip back in for the next pass.',
- f:[['Boxes per pass','7 types + rest'],['Parts logged first','about 150'],['Next plan','Worked out from the log']],
+ t:'There are more part types than boxes, so it takes several passes. The machine remembers every part it has seen. On its web page you choose up to seven types from that list and give each a box. Everything else lands in the big rest box, which you tip back in for the next pass.',
+ f:[['Boxes per pass','7 types + rest'],['You choose from','All parts seen so far'],['Colours','Ignored, one box per shape']],
  cam:[[300,-520,560],[0,-25,0]],hide:'top2',
- l:['Same loop for every part','Plans the boxes from the log','Same lookup for every part'],a:[1,1,1],
+ l:['Same loop for every part','Keeps the list and your choice of boxes','Same lookup for every part'],a:[1,1,1],
  c:['',''],e:[]}
 ];
 let acc=0;for(const s of S){s.t0=acc;acc+=s.d}
@@ -245,13 +245,21 @@ function part(name,g,color,parent,info,e){
 }
 const grp=mod=>{const g=new THREE.Group();g.userData.mod=mod;sc.add(g);return g};
 const LIME=0x84c80a,DG=0x3b7300,WH=0xf6f6f2,GR=0xb9c4ca,OR=0xff7f1e,BK=0x23282b,MO=0x8fa3b0;
-const sep=[1,2,3].map(i=>{const g=grp('sep'+i);g.position.z=(i-1)*60;
+const DZ=-8;                                      // separators and feeder sit 8 mm lower than in model.js (camera module 97 instead of 105 mm)
+const sep=[1,2].map(i=>{const g=grp('sep'+i);g.position.z=(i-1)*60+DZ;
  part('sepHousing'+i,geo.sepHousing,LIME,g,`Separator ${i}: housing`);part('cone'+i,geo.cone,WH,g,`Separator ${i}: turning cone`);
  part('deflector'+i,geo.deflector,BK,g,`Separator ${i}: deflector`);part('sepMotor'+i,geo.sepMotor,MO,g,`Separator ${i}: 28BYJ-48 stepper`);
  part('funnel'+i,geo.funnel,DG,g,`Separator ${i}: funnel to the next module`);part('drvHolder'+i,geo.driverHolder,DG,g,`Separator ${i}: driver holder`);return g});
+/* feeder: frame as in cad/feeder/feeder_build.py. FD(u uphill in the disc, t sideways, n out of the disc), z for the assembled machine */
+const FA=18.5*D,TA=50*D,FE=V(Math.cos(FA),Math.sin(FA),0),FY=V(-Math.sin(FA),Math.cos(FA),0),FU=FE.clone().multiplyScalar(Math.cos(TA)).add(V(0,0,Math.sin(TA))),FN=FE.clone().multiplyScalar(-Math.sin(TA)).add(V(0,0,Math.cos(TA)));
+const FW=(x,y,z)=>V(0,0,334+DZ+z).addScaledVector(FE,x).addScaledVector(FY,y),FD=(u,t,n)=>FW(28,0,62).addScaledVector(FU,u).addScaledVector(FY,t).addScaledVector(FN,n);
+const feedG=grp('sep3');feedG.position.z=120+DZ;
+part('feedHousing',geo.feedHousing,LIME,feedG,'Feeder: housing with tray');part('dropChute',geo.dropChute,DG,feedG,'Feeder: ramp to the first cone');part('feedMotor',geo.feedMotor,MO,feedG,'Feeder: 28BYJ-48 stepper');
+const fPiv=new THREE.Group();fPiv.userData.mod='sep3';fPiv.position.copy(FW(28,0,62));fPiv.position.z-=feedG.position.z;feedG.add(fPiv);
+const fIn=new THREE.Group();fIn.userData.mod='sep3';fIn.position.copy(fPiv.position).negate();fPiv.add(fIn);part('feedDisc',geo.feedDisc,OR,fIn,'Feeder: tilted disc with 8 slots');
 const cg=grp('cam'),sg=grp('sort');
-part('camHousing',geo.camHousing,GR,cg,'Camera module: housing');part('holder',geo.holder,0xdfe6ea,cg,'Shaft that holds the flap and servo');part('lid',geo.lid,GR,cg,'Camera module: lid');part('gapCover',geo.gapCover,GR,cg,'Cover for the gap above the lid');part('camera',geo.camera,0x1f9a4b,cg,'NoIR camera with two infrared LED boards');
-const piv=new THREE.Group();piv.userData.mod='cam';piv.position.copy(pol(54,ALPHA,146));cg.add(piv);
+part('camHousing',geo.camHousing,GR,cg,'Camera module: housing');part('holder',geo.holder,0xdfe6ea,cg,'Shaft that holds the flap and servo');part('lid',geo.lid,GR,cg,'Camera module: lid');part('bracket',geo.bracket,0xdfe6ea,cg,'Servo bracket, slides in from below');part('camera',geo.camera,0x1f9a4b,cg,'NoIR camera');part('led',geo.led,0xffd27a,cg,'White 3 mm LED');
+const piv=new THREE.Group();piv.userData.mod='cam';piv.position.copy(pol(54,ALPHA,143));cg.add(piv);
 const flapG=new THREE.Group();flapG.userData.mod='cam';flapG.position.copy(piv.position).negate();piv.add(flapG);part('flap',geo.flap,OR,flapG,'Tipping flap');
 part('sortHousing',geo.sortHousing,GR,sg,'Sorting module: housing');part('motorPlate',geo.motorPlate,GR,sg,'Motor plate with Hall sensor pocket');part('sortMotor',geo.sortMotor,MO,sg,'28BYJ-48 stepper for the chute');
 const turn=new THREE.Group();turn.userData.mod='sort';sg.add(turn);part('chute',geo.chute,OR,turn,'Turning chute');part('hub',geo.hub,OR,turn,'Chute hub with homing magnet');part('shaft',geo.shaft,MO,turn,'Motor shaft');
@@ -259,13 +267,13 @@ for(let i=1;i<9;i++)part('box'+i,geo['box'+i],WH,sg,i<8?`Box ${i}`:'Box 8: rest 
 /* simple stand-ins for bought parts that are not in the CAD */
 const el=new THREE.Group();el.userData.mod='cam';el.rotation.z=ALPHA*D;el.position.z=109;cg.add(el);
 const bx=(n,c,s,p,i,par=el)=>{const o=part(n,new THREE.BoxGeometry(...s),c,par,i);o.position.set(...p);return o};
-bx('pi',0x1f9a4b,[85,56,1.4],[-21.8,-16.5,73.3],'Raspberry Pi 3B (simplified)');bx('piUsb',MO,[17,46,13],[-54,-16,80],'Raspberry Pi 3B: USB and LAN');bx('piCpu',BK,[14,14,1.5],[-4,-18,74.8],'Raspberry Pi 3B: processor');
-const lens=part('lens',new THREE.CylinderGeometry(11.2,11.2,22,28).rotateX(Math.PI/2),BK,el,'M12 wide-angle lens (simplified)');lens.position.set(60.5,0,79.9);
-for(const[n,y]of[['ledA',30],['ledB',-30]])part(n,new THREE.CylinderGeometry(9.7,9.7,11,24).rotateX(Math.PI/2),0x5b3a70,el,'Infrared LED (simplified)').position.set(61.2,y,86.9);
-bx('servo',0x4a5a66,[23,23,12],[54,-39,37],'MG90S servo (simplified)');
-const glow=new THREE.PointLight(0xffffff,0,140,1.6);glow.position.set(60.5,0,72);el.add(glow);
-const drvG=new THREE.Group();drvG.userData.mod='sort';drvG.rotation.z=-11.5*D;sg.add(drvG);bx('drv',0x1f9a4b,[32,35,1.6],[50,0,8.8],'ULN2003 driver for the chute (simplified)',drvG);bx('drvPlug',WH,[8,14,7],[56,0,13],'ULN2003 driver: motor plug',drvG);
-sep.forEach((g,k)=>{const i=k+1,d=new THREE.Group();d.userData.mod='sep'+i;d.rotation.z=123.2*D;g.add(d);bx('drv'+i,0x1f9a4b,[1.6,35,32],[98.8,0,244.5],`Separator ${i}: ULN2003 driver (simplified)`,d);bx('drvPlug'+i,WH,[7,14,8],[103.1,0,250],`Separator ${i}: motor plug`,d)});
+bx('pi',0x1f9a4b,[85,56,1.4],[-21.8,-16.5,65.3],'Raspberry Pi 3B (simplified)');bx('piUsb',MO,[17,46,13],[-54,-16,72],'Raspberry Pi 3B: USB and LAN');bx('piCpu',BK,[14,14,1.5],[-4,-18,66.8],'Raspberry Pi 3B: processor');
+const lens=part('lens',new THREE.CylinderGeometry(11.2,11.2,22,28).rotateX(Math.PI/2),BK,el,'M12 wide-angle lens (simplified)');lens.position.set(57.5,0,73);
+bx('servo',0x4a5a66,[23,23,12],[54,-39,34],'MG90S servo (simplified)');
+const glow=new THREE.PointLight(0xffffff,0,140,1.6);glow.position.set(33,0,56);el.add(glow);
+const drvG=new THREE.Group();drvG.userData.mod='sort';drvG.rotation.z=168.5*D;sg.add(drvG);bx('drv',0x1f9a4b,[32,35,1.6],[50,0,8.8],'ULN2003 driver for the chute (simplified)',drvG);bx('drvPlug',WH,[8,14,7],[56,0,13],'ULN2003 driver: motor plug',drvG);
+sep.forEach((g,k)=>{const i=k+1,d=new THREE.Group();d.userData.mod='sep'+i;d.rotation.z=-120.5*D;g.add(d);bx('drv'+i,0x1f9a4b,[1.6,35,32],[98.5,0,252.5],`Separator ${i}: ULN2003 driver (simplified)`,d);bx('drvPlug'+i,WH,[7,14,8],[102.8,0,258],`Separator ${i}: motor plug`,d)});
+{const d=new THREE.Group();d.userData.mod='sep3';d.rotation.z=FA;feedG.add(d);bx('drv3',0x1f9a4b,[35,1.6,32],[34.5,-42.2,237],'Feeder: ULN2003 driver (simplified)',d);bx('drvPlug3',WH,[14,7,8],[34.5,-46.5,243],'Feeder: motor plug',d)}
 
 /* bricks */
 function merge(list){let n=0;for(const g of list)n+=g.attributes.position.count;const p=new Float32Array(n*3);let o=0;for(const g of list){p.set(g.attributes.position.array,o);o+=g.attributes.position.array.length}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.computeVertexNormals();return g}
@@ -285,6 +293,7 @@ const rod=(L,x=0)=>lay(exg(new THREE.Shape(crossPts()),L,-L/2).rotateZ(Math.PI/4
 const axle=n=>merge([rod(n*8-.2)]);
 function axlePin(){const r=rod(7.4,4.1).translate(0,0,.75),p=lathe([[1.6,-7.9],[2.75,-7.9],[2.75,-7.1],[2.4,-6.7],[2.4,-.8],[3.1,-.8],[3.1,.6],[0,.6]]);return merge([r,lay(p,3.1)])}
 function bush(h){const f=circ(3.7);f.holes.push(crossHole());const b=circ(3);b.holes.push(crossHole());return merge(h>4?[exg(f,1.8),exg(b,4.4,1.8),exg(f,1.8,6.2)]:[exg(f,2.2),exg(b,1.7,2.2)])}
+const plate=()=>merge([new THREE.BoxGeometry(7.8,7.8,3.2).translate(0,0,1.6).toNonIndexed(),new THREE.CylinderGeometry(2.4,2.4,1.7,18).rotateX(Math.PI/2).translate(0,0,4).toNonIndexed()]);
 function conn(){const f=circ(3.7);f.holes.push(crossHole());return merge([lay(exg(f,15.8,-7.9),3.7)])}
 function beam(n,x){const s=new THREE.Shape(),m=(n-1)*4;s.absarc(m,0,3.8,-Math.PI/2,Math.PI/2).absarc(-m,0,3.8,Math.PI/2,Math.PI*1.5);s.closePath();
  for(let i=0;i<n;i++)s.holes.push(x&&!i?crossHole(-m):hole(2.45,i*8-m));return merge([exg(s,7.8)])}
@@ -300,40 +309,45 @@ let hero;function mkHero(){if(hero)sc.remove(hero);hero=brick(kind)}
 
 /* ---------- motion paths ---------- */
 const quat=(u,f)=>{const z=u.clone().normalize(),x=f.clone().addScaledVector(z,-f.dot(z));if(x.lengthSq()<1e-6)x.set(1,0,0);x.normalize();const y=z.clone().cross(x);return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))};
-const UP=V(0,0,1),OM={3:30,2:60,1:90};               // cone speeds used for the animation, deg per second
-const hitS=r=>{let s=0;while(s<68&&Math.hypot(11+.647*s,-6-.765*s)<r)s+=.5;return s};
-const dp=s=>[11+.647*s,-6-.765*s];
+const UP=V(0,0,1),OM={2:34,1:125},OMF=45;               // cone speeds used for the animation, deg per second
+const hitA=r=>-47.75+.283*(r-57)-8.5/r/D;             // angle at which a part at radius r touches the curved deflector
 const key=(K,t,p,u,f,e)=>K.push({t,p,q:quat(u,f),e});
-const EXIT=[[66,-71,11.5,.18],[79,-56,-3,.28],[89.5,-40,-12.5,.25],[93,-25,-17,.22],[86,-16,-24,.22]];
-function ride(K,t,lv,r,a0){                          // returns time when the brick has left level lv
- const z0=214+(lv-1)*60,cz=q=>z0+46.2-.3625*q,nrm=a=>V(.34*Math.cos(a*D),.34*Math.sin(a*D),.94);
- const s0=hitS(r),[cx,cy]=dp(s0);let a1=Math.atan2(cy,cx)/D;while(a1<=a0+5)a1+=360;
+const EXIT=[[66,-71,4.8,.18],[79,-56,-7.6,.28],[89.5,-40,-12.7,.25],[93,-25,-17.5,.22],[86,-16,-24,.22]];
+function ride(K,t,lv,r,a0,rs=r){                          // returns time when the brick has left level lv
+ const z0=214+DZ+(lv-1)*60,cz=q=>z0+46.2-.3625*q,nrm=a=>V(.34*Math.cos(a*D),.34*Math.sin(a*D),.94);
+ let a1=hitA(r);while(a1<=a0+5)a1+=360;
  const n=Math.ceil((a1-a0)/8),T=(a1-a0)/OM[lv];
- for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;key(K,t+T*i/n,pol(r,a,cz(r)),nrm(a),pol(1,a+90,0))}
- t+=T;const f=V(.647,-.765,0);
- for(let s=s0+14;s<=85;s+=14){t+=14/75;const[x,y]=dp(s),q=Math.hypot(x,y);key(K,t,V(x,y,z0+46.2-.3625*Math.min(q,84)),nrm(Math.atan2(y,x)/D),f)}
+ for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;q=lerp(rs,r,Math.min(1,i/3));key(K,t+T*i/n,pol(q,a,cz(q)),nrm(a),pol(1,a+90,0))}
+ t+=T;for(let q=r+7;q<=88;q+=7){t+=7/75;const a=hitA(q);key(K,t,pol(q,a,cz(Math.min(q,84))),nrm(a),pol(1,a+20,0))}
  for(let i=0;i<EXIT.length;i++){const[x,y,dz,dt]=EXIT[i],nx=EXIT[i+1]||[70,-15];t+=dt;key(K,t,V(x,y,z0+dz),V(-.3,.25,1),V(nx[0]-x,nx[1]-y,-5))}
  return t}
-const FL=(r,z=140.6)=>pol(r,ALPHA,z),RAD=pol(1,ALPHA,0);
-function feeder(r,a0){const K=[];
- const a=Math.atan2(-6,11)/D;let t=ride(K,0,3,r,a0);K.l3=t;
- t+=.22;t=ride(K,t,2,71,-12);t+=.22;t=ride(K,t,1,71,-12);K.l1=t;
- key(K,t+.22,FL(64,142),UP,pol(1,ALPHA+100,0),1);key(K,t+.34,FL(62,145),V(.2,0,1),pol(1,ALPHA+80,0));key(K,t+.5,FL(61),UP,pol(1,ALPHA+62,0),1);K.end=t+.5;return K}
+const FL=(r,z=137.6)=>pol(r,ALPHA,z),RAD=pol(1,ALPHA,0);
+const HW={'94925':9.5,'2780':3.8,'32523':4.5,'3024':4.5};
+const slot=(q,n,r=70.3)=>FD(r*Math.cos(q*D),r*Math.sin(q*D),n),inw=q=>FU.clone().multiplyScalar(-Math.cos(q*D)).addScaledVector(FY,-Math.sin(q*D)),tang=q=>FU.clone().multiplyScalar(-Math.sin(q*D)).addScaledVector(FY,Math.cos(q*D));
+function feeder(m,id,off=0){                         // rides up in the m-th slot that passes the bottom of the tray, off = degrees within the slot
+ const K=[],n=.8+(HW[id]||4),q0=170+off,w=m?172+m*7%19:176,tp=(10+45*m)/OMF;
+ key(K,0,slot(w,n+2+m*4),inw(w),tang(w));if(m)key(K,tp-.4,slot(w,n+2+m*4),inw(w),tang(w));
+ let t=tp;for(let i=0;i<=18;i++){const q=q0-i*8;key(K,tp+i*8/OMF,slot(q,n),inw(q),tang(q))}
+ t+=18*8/OMF;const y=22+off*.8;
+ key(K,t+.14,FW(75,y,104),FN,FY);key(K,t+.34,FW(77,y*.8,15.5),V(0,0,1).addScaledVector(FE,-.84),FY,1);key(K,t+.56,FW(62,y*.7,2.6),V(0,0,1).addScaledVector(FE,-.84),FY);
+ const p=FW(52,y*.6,0),rs=Math.hypot(p.x,p.y),a0=Math.atan2(p.y,p.x)/D;t+=.72;K.l3=t;t=ride(K,t,2,66,a0,rs);t+=.22;t=ride(K,t,1,71,-12);K.l1=t;
+ key(K,t+.22,FL(64,139),UP,pol(1,ALPHA+100,0),1);key(K,t+.34,FL(62,142),V(.2,0,1),pol(1,ALPHA+80,0));key(K,t+.5,FL(61),UP,pol(1,ALPHA+62,0),1);K.end=t+.5;return K}
 const tq=new THREE.Quaternion();
 function pose(K,t,o){let i=1;if(t<=K[0].t){o.position.copy(K[0].p);o.quaternion.copy(K[0].q);return}
  while(i<K.length&&K[i].t<t)i++;if(i>=K.length){const k=K[K.length-1];o.position.copy(k.p);o.quaternion.copy(k.q);return}
  const a=K[i-1],b=K[i];let u=(t-a.t)/(b.t-a.t);if(b.e)u*=u;o.position.lerpVectors(a.p,b.p,u);o.quaternion.copy(a.q).slerp(b.q,cl(u))}
-const heroF=feeder(46,-128);
+let heroF=feeder(0,kind.id);
 const FEED0=S[1].t0+1.1,SCALE=(S[3].t0+2.1-FEED0)/heroF.end;     // brick settles 2.1 s into "Catch"
 S[2].t0=0;                                                        // set below from the real path
 {const t3=FEED0+heroF.l3*SCALE;S[1].d=t3-S[1].t0;S[2].t0=t3;S[2].d=S[3].t0-t3}
 const FT=T=>cl((T-FEED0)/SCALE,0,heroF.end);
-const FOL=[[2.3,52,'2780'],[4.3,40,'4519'],[4.75,60,'3713'],[8.1,56,'6558'],[8.5,34,'3647'],[9.9,62,'32523'],[10.7,44,'43093'],[11.1,66,'3648']].map(([d,r,k])=>{
- const mk=brick({id:k});return{o:mk,K:feeder(r,-128-d*30)}});      // further behind on the top cone = later at the camera
+const FOL=[[2,'3713',5],[2,'3647',-5],[3,'4519'],[4,'6558'],[5,'3024',4],[5,'6538',-4],[6,'32523'],[7,'43093'],[8,'32270'],[9,'32062'],[10,'2780']].map(([m,k,off])=>({o:brick({id:k}),K:feeder(m,k,off)}));      // two entries with the same number share a slot
+const trayG=new THREE.Group();feedG.add(trayG);
+[['2780',160,16],['32523',186,20],['94925',171,37],['43857',196,12],['6558',150,26],['4519',203,27],['3713',180,47],['3024',163,48],['2780',193,42],['32062',208,40],['43093',149,42],['32523',172,57],['94925',190,58],['3713',202,54],['4274',157,58]].forEach(([id,q,n],i)=>{const o=brick({id},trayG),f=tang(q).applyAxisAngle(inw(q),i*1.9);o.position.copy(slot(q,n));o.position.z-=feedG.position.z;o.quaternion.copy(quat(inw(q),f))});
 
 function downstream(){                                              // keyframes after the photo, in absolute time
  const K=[],t7=S[7].t0,t8=S[8].t0,phi=boxAng(kind.box),y0=62;let p0=heroF[heroF.length-1];K.push({t:S[3].t0,p:p0.p,q:p0.q});
- const ax=V(-Math.sin(ALPHA*D),Math.cos(ALPHA*D),0),pv=FL(54,146);
+ const ax=V(-Math.sin(ALPHA*D),Math.cos(ALPHA*D),0),pv=FL(54,143);
  for(let i=0;i<=24;i++){const t=.3+i*.05,an=-flap(t7+t)*D,r=lerp(61,33,cl((t-.75)/.65)**2),Q=new THREE.Quaternion().setFromAxisAngle(ax,an);
   const p=FL(r).sub(pv).applyQuaternion(Q).add(pv);K.push({t:t7+t,p,q:Q.clone().multiply(p0.q)})}
  const d=(ALPHA-phi)*D,cx=34*Math.cos(d),cy=34*Math.sin(d),cp=x=>{const f=cl((x-cx)/(83-cx)),y=cy*(1-f);return V(x*Math.cos(phi*D)-y*Math.sin(phi*D),x*Math.sin(phi*D)+y*Math.cos(phi*D),28.4+(84-x)*.6745)};
@@ -346,7 +360,7 @@ function chuteA(T){const n=kind.box%8,a=S[6].t0;if(T<S[1].t0)return HOME-160*(1-
 let down;
 
 /* ---------- passes ---------- */
-const PILE=[['2780',24],['94925',19],['3713',16],['6558',14],['4519',12],['32523',10],['3647',9],['43093',8],['32062',7],['3705',6],['32123',5],['3648',5],['3673',4],['43857',3],['3749',3],['6538',2],['60483',1],['4274',1],['4019',1]].map(([id,n])=>[id,TECH[id][0],n]);
+const PILE=[['2780',24],['94925',19],['3713',16],['6558',14],['4519',12],['32523',10],['3647',9],['43093',8],['32062',7],['32270',6],['32123',5],['3024',5],['3673',4],['43857',3],['3749',3],['6538',2],['60483',1],['4274',1],['4019',1]].map(([id,n])=>[id,TECH[id][0],n]);
 let pass=0;const heap=new THREE.Group();sc.add(heap);let drops=[];
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
 function setPass(p){pass=p;heap.clear();drops=[];const cnt={};let all=[];
@@ -373,7 +387,7 @@ function show(i,from){
  [...$('flow').children].forEach((e,k)=>e.classList.toggle('on',k===s.flow));
  s.l.forEach((x,k)=>{const l=$('l'+k);l.lastElementChild.textContent=x;l.classList.toggle('on',!!s.a[k])});
  const last=i===9;$('codew').style.display=last?'none':'';$('log').style.display=last?'none':'';$('passes').style.display=last?'flex':'none';$('bars').style.display=last?'block':'none';
- if(!last){$('codet').textContent=s.c[0];$('codes').textContent=s.c[1];$('codes').className=s.c[1]==='In the repo'?'real':'';$('code').replaceChildren(...s.c[2].map(x=>{const d=document.createElement('div');d.textContent=x;return d}))}
+ if(!last){$('codet').textContent=s.c[0];$('codes').textContent=s.c[1];$('codes').className=s.c[1]==='On the Pi'?'real':'';$('code').replaceChildren(...s.c[2].map(x=>{const d=document.createElement('div');d.textContent=x;return d}))}
  for(const b of $('steps').children){const on=+b.dataset.i===i;on?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');if(on&&from)b.parentNode.scrollLeft=b.offsetLeft-b.parentNode.offsetLeft-b.parentNode.clientWidth/2+20}
  if(i){exT=0;$('explode').value=0}
  $('next').textContent=i===9?'Start over':'Next';$('prev').disabled=!i;lastLog='';
@@ -392,21 +406,21 @@ $('reset').onclick=()=>look(false);
 $('scrub').oninput=e=>{play(false);T=S[step].t0+e.target.value*(S[step].d-.01)};
 $('explode').oninput=e=>{exT=+e.target.value;look(false)};
 $('bricks').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
-function choose(i){kind=KIND[i];mkHero();down=downstream();for(const b of $('bricks').children)b.setAttribute('aria-pressed',+b.dataset.i===i);show(step,step)}
+function choose(i){kind=KIND[i];heroF=feeder(0,kind.id);mkHero();down=downstream();for(const b of $('bricks').children)b.setAttribute('aria-pressed',+b.dataset.i===i);show(step,step)}
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go((step+1)%10);else if(e.key==='ArrowLeft')go(Math.max(0,step-1));else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}});
 ctl.addEventListener('start',()=>tween=null);
 
 /* labels in the scene */
 let TG=[];const tip=document.createElement('div');tip.className='tag hot';tip.style.display='none';
 function tags(i){const n=kind.box,L={
- 0:[['Separator 3',()=>V(-92,0,370),'sep3'],['Separator 2',()=>V(-92,0,310),'sep2'],['Separator 1',()=>V(-92,0,250),'sep1'],['Camera module',()=>V(-92,0,165),'cam'],['Sorting module',()=>V(-92,0,75),'sort'],['Rest box',()=>pol(225,281,45),'sort']],
- 1:[['Cone',()=>pol(45,100,366)],['Deflector',()=>V(30,-10,384)],['Window',()=>pol(90,-54,366)]],
- 2:[['Funnel 3',()=>V(98,-62,372)],['Funnel 2',()=>V(98,-62,312)],['Funnel 1',()=>V(98,-62,252)]],
- 3:[['Flap',()=>pol(86,ALPHA-8,143)]],
- 4:[['Camera',()=>pol(66,ALPHA,203)],['Raspberry Pi',()=>V(-25,-40,184)],['Servo',()=>pol(69,-52,146)]],
- 5:[['Camera',()=>pol(66,ALPHA,203)],['Raspberry Pi',()=>V(-25,-40,184)]],
- 6:[['Home',()=>pol(86,HOME,66)],['Motor driver',()=>pol(50,-11.5,12)]],
- 7:[['Servo',()=>pol(69,-52,146)],['Chute',()=>pol(-40,chuteA(T),122)]],8:[],9:[]}[i].slice();
+ 0:[['Feeder',()=>V(-92,0,382),'sep3'],['Separator 2',()=>V(-92,0,302),'sep2'],['Separator 1',()=>V(-92,0,242),'sep1'],['Camera module',()=>V(-92,0,160),'cam'],['Sorting module',()=>V(-92,0,75),'sort'],['Rest box',()=>pol(225,281,45),'sort']],
+ 1:[['Tray',()=>slot(215,50,62)],['Tilted disc',()=>FD(0,0,6)],['Window',()=>FD(66,-20,0)]],
+ 2:[['Upper cone',()=>pol(50,200,292)],['Lower cone',()=>pol(50,200,232)],['Deflector',()=>pol(62,-45,317)],['Funnel',()=>V(104,-66,254)]],
+ 3:[['Flap',()=>pol(86,ALPHA-8,140)]],
+ 4:[['Camera',()=>pol(62,ALPHA,195)],['LED',()=>pol(33,ALPHA,165)],['Raspberry Pi',()=>V(-25,-40,176)],['Servo',()=>pol(69,-52,143)]],
+ 5:[['Camera',()=>pol(62,ALPHA,195)],['Raspberry Pi',()=>V(-25,-40,176)]],
+ 6:[['Home',()=>pol(86,HOME,66)],['Motor driver',()=>pol(50,168.5,12)]],
+ 7:[['Servo',()=>pol(69,-52,143)],['Chute',()=>pol(-40,chuteA(T),122)]],8:[],9:[]}[i].slice();
  if(i>5)for(let b=1;b<9;b++)L.push([b===8?'8 rest':''+b,()=>pol(b===8?234:180,boxAng(b),46),0,i<9&&b===n]);
  $('tags').replaceChildren(tip);tip.style.display='none';
  TG=L.map(([x,p,m,h])=>{const d=document.createElement('div');d.className='tag'+(h?' hot':'');d.textContent=x;$('tags').append(d);return{d,p,m}})}
@@ -422,7 +436,7 @@ function free(){if(!wide())return{x:0,w:W,h:H};const l=372,r=$('soft').style.dis
 function size(){const b=$('stage').getBoundingClientRect();W=Math.max(1,b.width);H=Math.max(1,b.height);R.setSize(W,H,false);const f=free();cam.aspect=W/H;
  cam.setViewOffset(W,H,-(f.x+f.w/2-W/2),wide()?45:0,W,H);cam.updateProjectionMatrix();look(true)}
 const ro=new ResizeObserver(size);
-const eyeCam=new THREE.PerspectiveCamera(74,1,1,200);el.add(eyeCam);eyeCam.position.set(64,0,73);
+const eyeCam=new THREE.PerspectiveCamera(74,1,1,200);el.add(eyeCam);eyeCam.position.set(57.5,0,61);
 eyeCam.up.set(1,0,0);
 
 function theme(){const c=getComputedStyle(document.documentElement),d=document.createElement('canvas').getContext('2d');const q=document.createElement('i');q.style.color='var(--floor)';document.body.append(q);const v=getComputedStyle(q).color;q.remove();floorM.color.set(v).convertSRGBToLinear()}
@@ -436,8 +450,9 @@ function frame(dt){
  const s=S[step];if(playing&&dt){T+=dt*speed;if(T>=s.t0+s.d){if(auto){if(step<9){show(step+1,step);if(step===9&&!drops.length)setPass(0)}else{T=s.t0+s.d-.01;play(false)}}else{T=s.t0+s.d-.01;play(false);$('next').classList.add('pulse')}}}
  const q=S[step],pr=cl((T-q.t0)/q.d);if(document.activeElement!==$('scrub')||playing)$('scrub').value=pr;
  /* machine */
- const ft=FT(T)+(T>S[8].t0+1.8&&step===8?0:0),free0=step===0?T*.5:step===9?(T-S[9].t0):0;
- for(const i of[1,2,3]){P['cone'+i].rotation.z=(ft+free0)*OM[i]*D}
+ const ft=FT(T),back=step<9?10*ez((T-S[3].t0-2.6)/.7):0,free0=step===0?T*.5:step===9?(T-S[9].t0):0;
+ fPiv.quaternion.setFromAxisAngle(FN,-(ft+free0)*OMF*D);trayG.visible=step<6;
+ for(const i of[1,2]){P['cone'+i].rotation.z=((ft+free0)*OM[i]-(i===1?back:0))*D}
  piv.quaternion.setFromAxisAngle(v3.set(-Math.sin(ALPHA*D),Math.cos(ALPHA*D),0),-(step===9?0:flap(T))*D);
  turn.rotation.z=(chuteA(T)-11)*D;
  /* bricks */
@@ -445,15 +460,15 @@ function frame(dt){
  hero.visible=step>0&&step<9;
  if(T<S[3].t0+2.1)pose(heroF,ft,hero);else pose(down,T,hero);
  hero.position.z+=fall*fall*150;
- FOL.forEach((f,i)=>{f.o.visible=step>0&&step<6;pose(f.K,ft,f.o);f.o.position.z+=step===1?Math.max(0,1-(t2-.06*i)/.9)**2*150*(t2<.9+.06*i?1:0):0});
+ FOL.forEach((f,i)=>{f.o.visible=step>0&&step<6;pose(f.K,ft,f.o);if(back&&f.o.position.z<272+DZ&&Math.hypot(f.o.position.x,f.o.position.y)<86){f.o.position.applyAxisAngle(UP,-back*D);f.o.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(UP,-back*D))}f.o.position.z+=step===1?Math.max(0,1-(t2-.06*i)/.9)**2*150*(t2<.9+.06*i?1:0):0});
  heap.visible=step===9;if(step===9){const n={};for(const o of drops){const u=(pr*1.08-o.userData.t)*26;o.visible=u>0;if(o.visible){o.position.copy(o.userData.p);o.position.z+=70*(1-cl(u))**2;o.quaternion.copy(o.userData.q);n[o.userData.i]=(n[o.userData.i]||0)+1}}
   for(const e of $('bars').querySelectorAll('.b'))e.querySelector('.t').style.width=(+e.dataset.i<pass*7?0:(n[e.dataset.i]||0)/24*100)+'%'}
- /* infrared light: only the camera view sees it */
+ /* LED light: only the camera view sees it */
  const fl=step===4?Math.max(0,1-Math.abs(pr-.25)/.06):0;glow.intensity=0;eyeLight=.5+fl*1.6;
  /* visibility */
  ex+=(exT-ex)*(dt?Math.min(1,dt*9):1);
  const k1=dt?Math.min(1,dt*7):1;
- for(const g of[...sep,cg,sg]){const m=g.userData.mod,b=m.startsWith('sep')?(+m[3]-1)*60:0;g.position.z=b+OFF[m]*ex}
+ for(const g of[...sep,feedG,cg,sg]){const m=g.userData.mod,b=m.startsWith('sep')?(+m[3]-1)*60+DZ:0;g.position.z=b+OFF[m]*ex}
  for(const[n,o]of Object.entries(P)){const m=o.userData.mod;let a=(q.ghost||[]).includes(n)?(n==='chute'?.35:.13):1;
   if(q.hide&&m.startsWith('sep'))a=0;if(q.hide==='top2'&&m==='cam')a=0;if(step===9&&n==='sortHousing')a=.25;
   if((step===6||step===8)&&['pi','piUsb','piCpu'].includes(n))a=.13;
@@ -475,9 +490,9 @@ function draw(dt){
   for(const r of put)if(x<r[0]+r[2]+4&&x+w+4>r[0]&&y<r[1]+h&&y+h>r[1])y=r[1]+h+2;
   put.push([x,y,w]);g.d.style.visibility=inside?'':'hidden';g.d.style.transform=`translate(${x}px,${y}px)`}
  if($('eye').style.display==='block'){const a=$('eye').getBoundingClientRect(),b=$('stage').getBoundingClientRect(),x=a.left-b.left+2,y=b.bottom-a.bottom+2,w=a.width-4,h=a.height-4;
-  el.updateMatrixWorld(true);const t=el.localToWorld(V(59,0,31)),u=V(Math.cos(ALPHA*D),Math.sin(ALPHA*D),0);eyeCam.position.set(60,0,73);
-  const q=new THREE.Matrix4().lookAt(el.localToWorld(V(60,0,73)),t,u);eyeCam.quaternion.setFromRotationMatrix(q).premultiply(el.getWorldQuaternion(new THREE.Quaternion()).invert());
-  const sv=[P.lens,P.camera,P.ledA,P.ledB,P.lid,P.gapCover].map(o=>[o,o.visible]);sv.forEach(o=>o[0].visible=false);
+  el.updateMatrixWorld(true);const t=el.localToWorld(V(57,0,28)),u=V(Math.cos(ALPHA*D),Math.sin(ALPHA*D),0);eyeCam.position.set(57.5,0,61);
+  const q=new THREE.Matrix4().lookAt(el.localToWorld(V(57.5,0,61)),t,u);eyeCam.quaternion.setFromRotationMatrix(q).premultiply(el.getWorldQuaternion(new THREE.Quaternion()).invert());
+  const sv=[P.lens,P.camera,P.led,P.lid].map(o=>[o,o.visible]);sv.forEach(o=>o[0].visible=false);
   const hop=P.holder.material.opacity;P.holder.material.opacity=1;glow.intensity=eyeLight;
   R.setScissorTest(true);R.setScissor(x,y,w,h);R.setViewport(x,y,w,h);R.setClearColor(0x46535b,1);R.clear();R.render(sc,eyeCam);R.setClearColor(0,0);R.setScissorTest(false);
   sv.forEach(o=>o[0].visible=o[1]);P.holder.material.opacity=hop;glow.intensity=0}

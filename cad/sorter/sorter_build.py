@@ -14,6 +14,8 @@ H=round(TOP-16)       # Trichter ragt 16 mm ins Kameramodul (Klappe schwenkt bis
 PT=ZO+25              # Oberseite Motorplatte
 TT=PT-3               # Oberkante Motorturm
 FO=ZO+35              # Oberkante Fenster (ohne Giebel)
+PAD_D=6.; PAD_T=.6; PAD_FIT=.3   # PTFE-Gleitpunkte: Durchmesser, Dicke mit Kleber (nachmessen!), Spiel der Tasche im Durchmesser
+PAD_R=26.; PAD_OUT=.2 # Nabe: Radius der 3 Punkte (laufen auf dem Gleitring), Ueberstand unter die Nabe
 zf=lambda x: ZO+(84-x)*T               # Rutschflaeche
 ub=lambda x: zf(x)-2.4/cos(radians(A))# Unterseite
 XYp=lambda z:{"origin":[0,0,z],"x_dir":[1,0,0],"y_dir":[0,1,0]}
@@ -140,7 +142,7 @@ xz("S_Chute_front","Chute_front",[(48,TOP+1),(48,TOP),(84,ZO+36),(100,ZO+36-16*(
 cyl("Chute_Swing_Circle",166,TOP,[0,0,5],"intersect",S)
 # ---------- Nabe ----------
 N="Hub"
-poly("S_Hub",XZ,[(0,PT+1),(26,PT+1),(26,PT+5.5),(12,PT+5.5),(12,PT+10),(20,PT+18),(20,PT+55),(0,PT+55)]); rev("Hub","S_Hub","new",body=N)
+poly("S_Hub",XZ,[(0,PT+1),(PAD_R+4,PT+1),(PAD_R+4,PT+5.5),(12,PT+5.5),(12,PT+10),(20,PT+18),(20,PT+55),(0,PT+55)]); rev("Hub","S_Hub","new",body=N)
 xz("S_Hub_slanted","Hub_slanted",[(-80,ub(-80)),(100,ub(100)),(100,200),(-80,200)],"cut",N)
 cyl("Shaft_Hole_round",5.4,3,[0,0,PT],"cut",N)
 cyl("Shaft_Hole_DD",5.16,6.6,[0,0,PT+2],"new",body="DD")
@@ -148,6 +150,13 @@ for q,n in((1,1),(-1,2)):
     rpoly(f"S_DD_{n}",PT+1,[(-4,1.56*q),(4,1.56*q),(4,4*q),(-4,4*q)],0); ext(f"DD_flat_{n}",f"S_DD_{n}",9,"cut","DD")
 c("solid.combine",target=N,tools=["DD"],operation="cut",name="Shaft_Hole_Cut")
 cyl("Magnet_Pocket",6.2,3.2,pol(21,157.5)+[PT],"cut",N)
+# Gleitpunkte: 0,1 mm Luft zum Gleitring der Motorplatte, 60 Grad neben dem Magneten
+PADS=[]
+for i,a in enumerate((97.5,217.5,337.5)):
+    b=pol(PAD_R,a); z=PT+1-PAD_OUT; PADS.append(f"Glide_Pad_{i+1}")
+    cyl(f"Glide_Pad_Pocket_{i+1}",PAD_D+PAD_FIT,PAD_T+.5,b+[z-.5],"cut",N)
+    cyl(f"Glide_Pad_{i+1}",PAD_D,PAD_T,b+[z],"new",body=PADS[-1])   # Kaufteil, nicht drucken
+c("appearance.assign",bodies=PADS,color="#1a1a1a")
 nx,nz=sin(radians(A)),cos(radians(A)); ax=[-nx,0,-nz]
 for i,(px,py) in enumerate(((2,13),(2,-13),(-9,0))):
     f=lambda d:[px-nx*d,py,zf(px)-nz*d]   # d = Tiefe unter der Rutschflaeche
@@ -180,9 +189,9 @@ def box(B,W,RA):   # RA = Aussenradius
 box("Box",PHI+22.5,170)
 c("solid.pattern.circular",bodies=["Box"],axis="Z",count=8,skip=[5],name="Boxes")
 box("Rest_Box",PHI+202.5,225)   # gleiches Fenster wie die Home-Position
-c("solid.move",bodies=[S,N,"Motor_Shaft"],axis=[0,0,1],angle="phi_S",name="Chute_rotate")
-# ---------- Halter fuer die ULN2003-Platine der Schuette (flach im Ringraum, Motorseite PHI+270) ----------
-AD=PHI+270; DR,DT=27.,30.5     # Lochabstand radial / tangential (aus Foto gemessen)
+c("solid.move",bodies=[S,N,"Motor_Shaft"]+PADS,axis=[0,0,1],angle="phi_S",name="Chute_rotate")
+# ---------- Halter fuer die ULN2003-Platine der Schuette (flach im Ringraum, am Turmschlitz PHI+90, nahe der Kabeloeffnung PHI+135) ----------
+AD=PHI+90; DR,DT=27.,30.5     # Lochabstand radial / tangential (aus Foto gemessen)
 bar=lambda n,x0,x1,y,w: rpoly(n,0,[(x0,y-w/2),(x1,y-w/2),(x1,y+w/2),(x0,y+w/2)],AD)
 for i,t in enumerate((-DT/2,DT/2)):
     bar(f"S_Driver_Bar_{i+1}",25,73,t,7); ext(f"Driver_Bar_{i+1}",f"S_Driver_Bar_{i+1}",3,"join",G)
@@ -192,5 +201,15 @@ for i,t in enumerate((-DT/2,DT/2)):
 DB="Driver_ULN2003"            # Platzhalter, nicht drucken: Platine 35 x 32 und Platz fuer Stecker
 rpoly("S_Driver_Board",8,[(34,-17.5),(66,-17.5),(66,17.5),(34,17.5)],AD); ext("Driver_Board","S_Driver_Board",1.6,"new",body=DB)
 rpoly("S_Driver_Plugs",9.5,[(39,-15),(61,-15),(61,15),(39,15)],AD); ext("Driver_Plugs_Envelope","S_Driver_Plugs",21.5,"join",DB)
+# ---------- Kabelbinder-Oesen (Binder 3,6 mm) fuer das Kabel vom Pi zum Treiber der Schuette ----------
+AK=PHI+135                     # Steg mit Kabeloeffnung 3, der Kabelstrang kommt hier von oben
+for i,t in enumerate((-6,6)):  # Schlitzpaar im Steg; keine Oese aussen, sonst zu breit fuers 180er-Bett
+    poly(f"S_Tie_Wall_Slot_{i+1}",facing(AK),[(t-1,70),(t+1,70),(t+1,74.5),(t-1,74.5)])
+    ext(f"Tie_Wall_Slot_{i+1}",f"S_Tie_Wall_Slot_{i+1}",15,"cut",G,start_offset=78)
+for i,a in enumerate((AK-10,AK-23)):   # im Ringraum unter der Auslaufschwelle
+    rpoly(f"S_Tie_Ring_{i+1}",2.5,[(77,-4),(83,-4),(83,4),(77,4)],a); ext(f"Tie_Ring_{i+1}",f"S_Tie_Ring_{i+1}",5.5,"join",G)
+    poly(f"S_Tie_Ring_Slot_{i+1}",facing(a),[(-2.25,3.3),(2.25,3.3),(2.25,6),(-2.25,6)])
+    ext(f"Tie_Ring_Slot_{i+1}",f"S_Tie_Ring_Slot_{i+1}",12,"cut",G,start_offset=74)
+c("body.print_face",body=N,point=[-3.4,-13.2,PT+1])   # Nabe druckt auf der Unterseite
 print("H",H,"TOP",TOP); json.dump({"commands":C},open("sorter_build.json","w"),indent=0)
 print(len(C))

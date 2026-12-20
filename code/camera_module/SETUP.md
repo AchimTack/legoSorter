@@ -50,9 +50,34 @@ the motor wires sit in the middle of the header, not at the USB end.
 | IN3 | 15 (GPIO 22) | inner row, 8th |
 | IN4 | 19 (GPIO 10) | inner row, **10th** |
 
+### Upper disc (second separator, on top)
+
+The first separator is now the **lower** disc. The new one sits above it and uses four more pins:
+
+| Driver board | Driver cable | Extension cable | Pi pin |
+|---|---|---|---|
+| IN1 | green | green | 21 (GPIO 9) |
+| IN2 | yellow | yellow | 23 (GPIO 11) |
+| IN3 | blue | orange | 33 (GPIO 13) |
+| IN4 | purple | blue | 35 (GPIO 19) |
+
+With two motors, the drivers get 5 V from their own supply. Its GND must also be connected to a GND pin of the Pi.
+
 - Pin 17 (inner row, 9th) carries 3.3 V and stays empty.
 - Plug the motor into the white socket and leave the small jumper next to + and − in place.
 - Plug or unplug the motor only with the power off.
+
+### Feeder (inclined disc on top)
+
+| Driver board | Pi pin |
+|---|---|
+| IN1 | 16 (GPIO 23) |
+| IN2 | 18 (GPIO 24) |
+| IN3 | 22 (GPIO 25) |
+| IN4 | 32 (GPIO 12) |
+| + and − | external 5 V supply, **not the Pi** |
+
+All four are in the outer row: 8th, 9th, 11th and 16th from the SD card end. Pins 14, 20, 30 and 34 between them are GND.
 
 ### Before switching on
 
@@ -134,11 +159,25 @@ If the horn is already fitted correctly, skip this step: the servo would jump to
 Keep the cone free and fingers away:
 
 ```bash
-python3 separator.py 1
+python3 separator.py lower 1
 ```
 
-The motor turns at 1 rpm until you press Ctrl+C. `python3 separator.py -1` turns the other way.
+The motor turns at 1 rpm until you press Ctrl+C. `python3 separator.py lower -1` turns the other way, `upper` selects the upper disc,
+`feeder` the feeder,
+and `python3 separator.py all` runs all three at the automatic speeds.
 If it only buzzes, check the order of IN1 to IN4. If it says `No module named 'lgpio'`, run step 5 again.
+
+### Sorter module: chute and Hall sensor
+
+Chute driver IN1 to IN4 go to pins 36, 38, 40, 37, the Hall sensor's OUT to pin 7. 5 V and GND come from the external supply, never from
+the Pi. No resistor is needed for this test, it uses the Pi's own pull-up.
+
+```bash
+python3 sorter_test.py hall
+python3 sorter_test.py turn
+```
+
+`hall` shows for 30 s whether the magnet is seen. `turn` turns the chute slowly once each way. Stop the web page first, it uses the same pins.
 
 ## 9. Everything together
 
@@ -156,22 +195,47 @@ The servo stays off and still until you press a button. If you stopped the progr
 2. Use -50 / +50 to tilt towards the middle of the machine. If it goes the wrong way, use the other button.
    **Stop at 50°: at 60° the flap hits the lens.** Expect roughly 500 µs from flat. **Save as tilted**.
 3. **Drop** tilts, waits and goes back. Try it with a few bricks.
-4. **Separator 1**: start with 1 rpm, bricks should move to the outlet. If not, change the sign of `DIRECTION` in `separator.py`. Any flap button stops the motor first,
+4. **Upper disc / Lower disc**: start with 1 rpm, bricks should move to the outlet. If not, change the sign for that disc in `DIRECTION` in `separator.py`. The feeder works the same way: seen from
+   the hopper it must turn clockwise. Any flap button stops the motor first,
    so both never pull power at once. Press a speed again to continue.
 5. Turn the lens until a brick on the flap is sharp. **Take photo** saves to `~/camera_module/photos`.
 
 6. **Recognise part** saves a photo, sends the flap area to the Brickognize website and shows its best match. Below 60 % it says
    "Unsure". Only press it with the flap level and one part on it.
 
-7. **Automatic mode**: empty the flap, then press **Turn on**. The first still picture counts as the empty flap, then the disc
-   turns at 1 rpm (`SPIN_RPM` in `auto.py`). When something changes, the disc stops. The Pi waits about 1 s until nothing moves,
-   asks Brickognize and opens the flap for 1 s. The disc turns again once the flap looks empty.
-   - No match, or one below 60 %: the flap stays closed and the disc stopped until you take the part away or move it.
-   - If the flap is not flat, the mode pauses. **Servo off** also turns the mode off.
-   - If a part sticks to the flap after the drop, the disc stays stopped until you take it away.
-   - The separator buttons, including **Stop**, turn automatic mode off.
-   - Every part sends one photo to Brickognize and saves it in `photos`. Sudden shadows count as a change too, so keep the light steady.
-   - The limits for "changed" and "still" are at the top of `auto.py`.
+7. **Boxes**: press **Choose parts** and click up to 7 parts from the history of everything recognised so far. Each gets its own box, the
+   rest goes to the rest box. The choice is kept after a restart. Box 1 is the next one after the rest box in the turning direction of the
+   chute. Under **Setup and tests** the chute can be sent to each box to see which is which.
+   - **Rest box not hit in the middle?** Press **Find position**, correct with the degree buttons, then **This is the rest box**. This is kept
+     for good. Check it before the first run, otherwise parts can get stuck and block the chute.
+8. **Sorting run**: empty the flap, then press **Start**. The chute first looks for its start position with the Hall sensor (up to about 15 s).
+   Then the feeder turns at 0.9 rpm, the upper disc at 1.2 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
+   and the lower one turns back by 10° (`BACK_OFF`), so the next part moves away from the edge.
+   Brickognize names the part, the chute turns to its box and the flap opens for 0.5 s (1 s if the part did not slide off, `OPEN_SECONDS` in `auto.py`). The discs go on
+   when the flap closes. If it does not look empty 0.7 s later (`EARLY_SECONDS`), they stop again. Meanwhile the chute turns to the box that most of the last parts went to.
+   - The feeder turns back by 45° against jams and quickly forwards again, if possible while the discs wait, at the latest after 180° (`SHAKE_*`). A blocked motor is not noticed.
+     To run without the feeder, set its speed in `SPIN_RPM` to 0.
+   - Parts that are unsure (below 60 %) or not recognised go to the rest box. The colour is not checked.
+   - Several parts at once go to the rest box ("several parts at once"). The software looks for something outside the frame that
+     Brickognize draws around its part. Light parts next to another one can be missed. The limit is `EXTRA_PIXELS` in `auto.py`, the log
+     shows the value for every part.
+   - If the chute loses its position, it looks for the magnet again and goes on. If that fails, the run stops with a message. Look for a
+     stuck part then. If it happens often, set `RPM` in `chute.py` back from 14 to 10.
+   - If a part sticks, the flap opens up to 3 times. After that the run waits until you take the part away.
+   - If nothing is recognised twice in a row, only the light has changed, and the picture counts as the new empty flap.
+   - The run ends by itself after 5 minutes without a part. **Continue run** keeps the counters, **New run** sets them to zero.
+   - **Stop** works at once, also while the chute turns. The disc, chute and **Servo off** buttons end the run too.
+   - No answer from Brickognize: the run waits 5, 15, 60, 120 and 300 s between the tries, then it ends with a message.
+   - Brickognize is a free service, so it is asked as little as possible: one request at a time, at least 3 s apart, none for a flap that
+     looks empty, and none again while the same part lies there (`SAME_PIXELS`). If it asks for a pause, no request is sent until it is
+     over. The log shows the number of requests at the end of each run.
+   - The chute takes the shorter way. Parts that come often belong into boxes next to the rest box.
+   - **Hall sensor does not work?** Turn the chute to the middle of the rest box with the degree buttons and press **This is the rest box**.
+     It then turns back and forth. Without the sensor, do this again after every restart.
+   - Normally every part sends one photo to Brickognize and saves it in `photos`. All sorted parts are listed in `logs/parts.csv`.
+
+The page shows the current step, the chute, all boxes and every part with its photo. **Open log** (under Setup and tests) shows every start and
+stop with its reason, and power problems.
 
 Colours look wrong (pink or purple), which is normal for a NoIR camera.
 
@@ -199,16 +263,36 @@ loginctl enable-linger
 systemctl --user enable --now ~/camera_module/legosorter.service
 ```
 
-From now on the page is there about a minute after power-on, and it comes back after a crash. Automatic mode is always off at the start.
+From now on the page is there about a minute after power-on, and it comes back after a crash. A run never starts by itself.
 **Level the flap by hand before power-on**, because the program assumes it is flat.
 
 | What | Command on the Pi |
 |---|---|
 | Restart, needed after copying new code | `systemctl --user restart legosorter` |
 | Stop, needed before running `flap.py`, `separator.py` or `camera_test.py` by hand | `systemctl --user stop legosorter` |
-| Show messages | `journalctl --user -u legosorter -e` |
+| Show messages of the last hour | `cat ~/camera_module/logs/sorter.log`, or `/log` on the page. If the program does not start at all: `journalctl --user -u legosorter -e` |
 | No longer start at boot | `systemctl --user disable --now legosorter` |
 
-## 11. Switch off
+## 11. Away from home: open Wi-Fi
+
+Once on the Pi, after copying the software:
+
+```bash
+sudo python3 ~/camera_module/open_wifi.py install
+```
+
+If no known network is in range 40 s after the start, the Pi joins the strongest Wi-Fi **without a password**. It keeps looking until it
+has a connection, so the hotspot can also be switched on later. Set the hotspot to 2.4 GHz and security "None" / "Open".
+
+- Try it at home with the hotspot on: `sudo systemd-run python3 ~/camera_module/open_wifi.py now`. This cuts the SSH connection.
+  A reboot brings the Pi back to the home network.
+- Show what it sees: `python3 ~/camera_module/open_wifi.py list`. Messages: `journalctl -u legosorter-open-wifi`.
+- Put the phone right next to the Pi. If the log says "No answer", check the signal: `/usr/sbin/iw dev wlan0 link`.
+  -60 dBm is good, -80 dBm is too weak. During a run, the live picture is smaller and pauses during recognition.
+- Networks with a login page do not work.
+- Anyone in an open network can use the sorter page and try to log in with SSH. Switch it off again with
+  `sudo python3 ~/camera_module/open_wifi.py remove`.
+
+## 12. Switch off
 
 `sudo poweroff`. Wait until the green LED stops blinking before you unplug.
