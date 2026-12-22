@@ -33,3 +33,9 @@ secrets.h
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ML: Pi-Fotos, Renderings, Checkpoints (gross, nicht ins Repo)
+ml/data/
+ml/runs/
+code/camera_module/model/
+code/camera_module/pylib/

@@ -1,0 +1,572 @@
+id,ldraw,name,category,sets,seen_on_pi,long_mm,mid_mm,thin_mm
+3023,3023,Plate 1 x 2,Plates,7736,0,16.0,8.0,4.8
+6141,6141,Plate Round 1 x 1 with Solid Stud,Plates Round Curved and Dishes,6713,13,8.0,8.0,4.8
+3022,3022,Plate 2 x 2,Plates,6500,0,16.0,16.0,4.8
+3021,3021,Plate 2 x 3,Plates,5453,0,24.0,16.0,4.8
+3069a,3069a,Tile 1 x 2 without Groove,Tiles,5313,0,16.0,8.0,3.2
+3004,3004,Brick 1 x 2,Bricks,5306,0,16.0,11.2,8.0
+54200,54200,Brick Sloped 30° 1 x 1 x 2/3 (Cheese Slope),Bricks Sloped,5044,0,8.0,8.0,6.2
+3024,3024,Plate 1 x 1,Plates,4633,12,8.0,8.0,4.8
+3005,3005,Brick 1 x 1,Bricks,4146,2,11.2,8.0,8.0
+3623,3623,Plate 1 x 3,Plates,4131,0,24.0,8.0,4.8
+4032a,4032a,Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening),Plates Round Curved and Dishes,4111,0,15.9,15.9,4.8
+2412a,2412a,Tile Special 1 x 2 Grille without Bottom Groove,Tiles Special,3930,0,16.0,8.0,3.2
+3062b,3062b,Brick Round 1 x 1 Open Stud,Bricks Round and Cones,3922,0,11.2,8.0,8.0
+3068a,3068a,Tile 2 x 2 without Groove,Tiles,3849,0,16.0,16.0,3.2
+4589,4589,Cone 1 x 1 [No Top Groove],Bricks Round and Cones,3674,0,11.2,8.0,8.0
+85984,85984,Brick Sloped 30° 1 x 2 x 2/3,Bricks Sloped,3583,0,16.0,8.0,6.2
+3070a,3070a,Tile 1 x 1 without Groove,Tiles,3487,0,8.0,8.0,3.2
+98138,98138,Tile Round 1 x 1,Tiles Round and Curved,3413,1,8.0,8.0,3.2
+11477,11477,Brick Curved 2 x 1 No Studs [1/2 Bow],Bricks Curved,3391,0,17.2,8.0,5.1
+2420,2420,Plate 2 x 2 Corner,Plates,3367,0,16.0,16.0,4.8
+2555,2555,Tile Special 1 x 1 with Clip and Straight Tips,Tiles Special,3261,0,8.0,8.0,7.2
+3040a,3040a,Brick Sloped 45° 2 x 1 without Bottom Pin,Bricks Sloped,3155,0,16.0,11.2,8.0
+15068,15068,Brick Curved 2 x 2 x 2/3,Bricks Curved,2968,0,17.2,16.0,5.1
+87580,87580,Plate Special 2 x 2 with Groove and Center Stud (Jumper),Plates Special,2923,0,16.0,16.0,4.8
+3622,3622,Brick 1 x 3,Bricks,2703,0,24.0,11.2,8.0
+2654,2654,Plate Round 2 x 2 with Rounded Bottom [Boat Stud],Plates Round Curved and Dishes,2567,0,16.0,16.0,4.8
+87087,87087,Brick Special 1 x 1 with Stud on 1 Side,Bricks Special,2566,0,11.2,9.6,8.0
+4070,4070,Brick Special 1 x 1 with Headlight,Bricks Special,2492,0,11.2,8.0,8.0
+99780,99780,Bracket 1 x 2 - 1 x 2 Inverted,Plates Special,2477,0,16.0,11.2,8.0
+85861,85861,Plate Round 1 x 1 with Open Stud,Plates Round Curved and Dishes,2460,0,8.0,8.0,4.8
+48336,48336,Plate Special 1 x 2 [Side Handle Closed Ends],Plates Special,2447,0,16.0,14.4,4.8
+11211,11211,Brick Special 1 x 2 with 2 Studs on 1 Side,Bricks Special,2389,0,16.0,11.2,9.6
+3665,3665,Brick Sloped Inverted 45° 2 x 1,Bricks Sloped,2382,0,16.0,11.2,8.0
+63864,63864,Tile 1 x 3,Tiles,2351,0,24.0,8.0,3.2
+2540,2540,Plate Special 1 x 2 Side Handle [Free Ends],Plates Special,2212,0,16.0,14.4,4.8
+61252,61252,Plate Special 1 x 1 with Clip Horizontal [Thick Open O Clip],Plates Special,2167,0,13.6,8.0,6.0
+4740,4740,Dish 2 x 2 Inverted [Radar],Plates Round Curved and Dishes,2135,0,16.0,16.0,4.8
+60478,60478,Plate Special 1 x 2 with Handle on End [Closed Ends],Plates Special,2077,0,22.4,8.0,4.8
+35480,35480,Plate Special 1 x 2 Rounded with 2 Open Studs,Plates Round Curved and Dishes,2032,0,16.0,8.0,4.8
+25269,25269,Tile Round 1 x 1 Quarter,Tiles Round and Curved,2009,0,8.0,8.0,3.2
+32028,32028,Plate Special 1 x 2 with Door Rail,Plates Special,1964,0,16.0,11.6,4.8
+18674,18674,Plate Special Round 2 x 2 with Center Stud (Jumper Plate),Plates Special,1951,0,16.0,16.0,4.8
+6091,6091,Brick Curved 1 x 2 x 1 1/3 with Curved Top,Bricks Curved,1944,0,16.0,12.8,8.0
+99781,99781,Bracket 1 x 2 - 1 x 2,Plates Special,1937,0,16.0,12.9,7.9
+92280,92280,"Plate Special 1 x 2, Top Clip [Split]",Plates Special,1875,0,16.0,8.0,7.2
+99206,99206,Plate Special 2 x 2 x 2/3 with Two Studs On Side and Two Raised [Solid Anti-stud],Plates Special,1874,0,17.6,16.0,8.0
+4865a,4865a,Panel 1 x 2 x 1 [Square Corners],Panels,1873,0,16.0,9.6,8.0
+60470a,60470a,Plate Special 1 x 2 with Clips Horizontal [Thick U-Clips],Plates Special,1841,0,16.0,13.6,6.4
+20482,20482,Tile Special Round 1 x 1 with Hollow Bar,Tiles Special,1811,0,8.0,8.0,6.4
+63868,63868,Plate Special 1 x 2 with Clip Horizontal on End,Plates Special,1780,0,21.6,8.0,6.0
+3937,3937,Hinge Brick 1 x 2 Base,"Hinges, Arms and Turntables",1756,0,16.0,8.8,8.0
+30136,30136,Brick Special 1 x 2 Palisade [aka Log],Bricks Special,1689,0,16.0,11.2,8.0
+14769,14769,Tile Round 2 x 2 with Bottom Stud Holder,Tiles Round and Curved,1679,0,16.0,16.0,3.2
+2432,2432,Tile Special 1 x 2 with Handle,Tiles Special,1660,0,16.0,12.8,8.0
+33909,33909,Plate Special 2 x 2 with Only 2 Studs,Plates Special,1629,0,16.0,16.0,4.8
+4286,4286,Brick Sloped 33° 3 x 1,Bricks Sloped,1623,0,24.0,11.2,8.0
+11476,11476,Plate Special 1 x 2 with Clip Horizontal on Side,Plates Special,1600,0,16.0,13.6,6.0
+3794a,3794a,Plate Special 1 x 2 with 1 Stud without Groove (Jumper),Plates Special,1582,0,16.0,8.0,4.8
+48729a,48729a,Bar 1L with Clip,"Bars, Ladders and Fences",1547,0,15.3,8.8,3.2
+43722,43722,Wedge Plate 3 x 2 Right,Plates Wedged,1504,0,24.0,16.0,4.8
+43723,43723,Wedge Plate 3 x 2 Left,Plates Wedged,1489,0,24.0,16.0,4.8
+4081b,4081b,"Plate Special 1 x 1 with Clip Light, Bar Hole [Thick Ring]",Plates Special,1476,0,15.2,8.0,6.4
+22885,22885,Brick Special 1 x 2 x 1 2/3 with 4 Studs on 1 Side,Bricks Special,1449,0,17.6,16.0,9.6
+24866,24866,"Plant, Flower, Plate Round 1 x 1 with 5 Petals",Plants & Trees,1443,0,7.9,7.8,4.8
+26603,26603,Tile 2 x 3,Tiles,1422,0,24.0,16.0,3.2
+87994,87994,Bar 3L,"Bars, Ladders and Fences",1384,0,24.0,3.2,3.2
+6134,6134,Hinge Brick 2 x 2 Top Plate Thin,"Hinges, Arms and Turntables",1371,0,16.0,14.9,8.6
+61409,61409,Brick Sloped 18° 2 x 1 x 2/3 with 4 Slots / Grate,Bricks Sloped,1367,0,16.0,8.0,6.2
+3829c01,3829c01,Steering Stand 1 x 2 with Black Steering Wheel,Transportation - Land,1353,0,18.7,16.0,8.1
+15672,15672,Brick Sloped 45° 2 x 1 with 2/3 Cutout [New Version],Bricks Sloped,1348,0,16.0,9.6,8.0
+2877,2877,Brick Special 1 x 2 with Grille,Bricks Special,1296,0,16.0,11.2,8.0
+15535,15535,Tile Special Round 2 x 2 with Hole,Tiles Special,1282,0,16.0,16.0,3.2
+99563,99563,Tile Special 1 x 2 with Sloped Walls AKA Money / Gold Bar [Ingot],Tiles Special,1268,0,16.0,8.0,3.2
+3245c,3245c,Brick 1 x 2 x 2 with Inside Stud Holder,Bricks,1262,0,20.8,16.0,8.0
+26601,26601,Wedge Plate 2 x 2 Cut Corner,Plates Wedged,1231,0,16.0,16.0,4.8
+24201,24201,Brick Curved Inverted 2 x 1,Bricks Curved,1219,0,17.3,8.7,6.7
+4599a,4599a,Tap 1 x 1 with Hole in Spout,Minifig Accessories,1213,0,11.2,11.2,6.4
+26047,26047,Plate Special 1 x 1 Rounded with Handle,Plates Special,1195,0,14.4,8.0,4.8
+36840,36840,Bracket 1 x 1 - 1 x 1 Inverted,Plates Special,1185,0,11.2,8.0,8.0
+23306,23306,Weapon Lightsaber Hilt without Bottom Ring,"Minifig Shields, Weapons, & Tools",1178,0,16.0,6.4,6.4
+3176,3176,"Plate Special 3 x 2 with Rounded End, Hole",Plates Special,1174,0,24.0,16.0,4.8
+29120,29120,"Brick Wedged, Curved 2 x 1 Left",Bricks Wedged,1147,0,14.8,8.0,6.4
+32828,32828,Plate Special Round 1 x 1 with Hollow Stud and Horizontal Bar 1L,Plates Special,1145,0,16.0,8.0,4.8
+32952,32952,Brick Special 1 x 1 x 1 2/3 with Studs on 1 Side,Bricks Special,1143,0,17.6,9.6,8.0
+29119,29119,"Brick Wedged, Curved 2 x 1 Right",Bricks Wedged,1142,0,14.8,8.0,6.4
+32607,32607,"Plant, Plate 1 x 1 Round with 3 Leaves",Plants & Trees,1133,0,15.1,14.3,4.8
+24246,24246,Tile Round 1 x 1 Half Circle,Tiles Round and Curved,1130,0,8.0,8.0,3.2
+64644,64644,"Equipment Telescope / Torch / Spyglass, Support Round 1 x 1 x 1 2/3",Minifig Accessories,1109,0,17.6,6.4,6.4
+27925,27925,"Tile 2 x 2 Curved, Macaroni",Tiles Round and Curved,1079,0,16.0,16.0,3.2
+88072,88072,Plate Special 1 x 2 with Bar Up [Horizontal Arm 5mm],Plates Special,1065,0,16.0,13.6,9.6
+47457,47457,Brick Curved 2 x 2 x 2/3 Two Studs and Curved Slope End,Bricks Curved,1063,0,16.0,16.0,8.0
+11090,11090,Bar Holder with Clip,"Bars, Ladders and Fences",1058,0,13.6,6.0,5.0
+2444,2444,Plate Special 2 x 2 with 1 Pin Hole [Split Underside Ribs],Plates Special,1044,0,16.0,16.0,9.2
+11212,11212,Plate 3 x 3,Plates,1039,0,24.0,24.0,4.8
+28192,28192,Brick Sloped 45° 2 x 1 with 2/3 Inverted Cutout and No Stud,Bricks Sloped,1025,0,18.7,8.2,8.0
+60475a,60475a,"Brick Special 1 x 1 with Clip Vertical [Thick U Clip, Solid Stud]",Bricks Special,1023,0,13.6,11.2,8.0
+32803,32803,Brick Curved Inverted 2 x 2 x 2/3,Bricks Curved,1017,0,18.3,17.1,6.2
+11458,11458,Plate Special 1 x 2 with Pin Hole on Top,Plates Special,1014,0,16.0,9.4,8.0
+2450,2450,Wedge Plate 3 x 3 Cut Corner,Plates Wedged,1011,0,24.0,24.0,4.8
+30357,30357,Plate Round Corner 3 x 3,Plates Round Curved and Dishes,988,0,24.0,24.0,4.8
+34103,34103,Plate Special 1 x 3 with 2 Studs with Groove and Inside Stud Holder (Jumper),Plates Special,984,0,24.0,8.0,4.8
+14719,14719,Tile 2 x 2 Corner,Tiles,983,0,16.0,16.0,3.2
+44302a,44302a,"Hinge Plate 1 x 2 Locking with 2 Fingers On End, with Groove, 9 Teeth","Hinges, Arms and Turntables",968,3,22.4,8.0,4.8
+60481,60481,Brick Sloped 65° 2 x 1 x 2,Bricks Sloped,961,0,20.8,16.0,8.0
+36841,36841,Bracket 1 x 1 - 1 x 1,Plates Special,960,0,12.8,8.4,8.0
+49668,49668,Plate Special 1 x 1 with Tooth,Plates Special,942,0,16.0,8.0,4.8
+4864a,4864a,Panel 1 x 2 x 2 [Solid Studs],Panels,936,0,20.8,16.0,8.0
+14704,14704,Plate Special 1 x 2 5.9mm Centre Side Towball Socket,Plates Special,932,0,16.0,14.0,6.3
+53451,53451,"Animal Body Part, Barb / Claw / Tooth / Talon / Horn, Small",Animal / Creature Body Parts,912,0,14.4,4.6,4.0
+37352,37352,Brick Curved 1 x 2 x 1 No Studs,Bricks Curved,895,0,16.0,9.6,8.0
+3680,3680,"Turntable 2 x 2 Plate, Base","Hinges, Arms and Turntables",875,0,16.0,16.0,3.2
+49307,49307,"Brick Curved 1 x 1 x 2/3 Double Curved Top, No Studs",Bricks Curved,871,0,8.0,8.0,6.4
+3679,3679,Turntable 2 x 2 Plate - Top,"Hinges, Arms and Turntables",860,0,14.0,14.0,4.8
+3048a,3048a,Brick Sloped 45° 2 x 1 Triple with Hollow Underside,Bricks Sloped,858,0,16.0,9.6,8.0
+3065,3065,Brick 1 x 2 without Bottom Tube,Bricks,848,0,16.0,11.2,8.0
+3899,3899,Equipment Cup / Mug [Plain],Minifig Accessories,847,0,13.6,9.6,8.0
+24307,24307,Wedge Plate 2 x 2 Right,Plates Wedged,827,0,16.0,15.4,4.8
+24299,24299,Wedge Plate 2 x 2 Left,Plates Wedged,816,0,16.0,15.4,4.8
+98283,98283,Brick Special 1 x 2 with Masonry Brick Profile,Bricks Special,816,0,16.0,11.2,8.0
+6231,6231,Panel 1 x 1 x 1 Corner,Panels,792,0,9.6,8.0,8.0
+30153,30153,Rock 1 x 1 Jewel / Gem 24 Facet,Rock,787,0,8.8,8.0,8.0
+23443,23443,Bar Holder with Hole and Bar Handle,"Bars, Ladders and Fences",786,0,14.4,5.5,5.0
+73825,73825,Bracket 1 x 1 - 1 x 2 Inverted,Plates Special,776,0,16.0,11.2,8.0
+47905,47905,Brick Special 1 x 1 with Studs on 2 Sides,Bricks Special,762,0,11.2,11.2,8.0
+43898,43898,Dish 3 x 3 Inverted [Radar],Plates Round Curved and Dishes,761,0,24.0,24.0,8.0
+18677,18677,Plate Special 1 x 2 with Pin Hole Underneath,Plates Special,733,0,16.0,9.2,8.0
+27263,27263,Tile Special 2 x 2 Corner with Cut Corner - Facet,Tiles Special,731,0,16.0,16.0,3.2
+11203,11203,Tile Special 2 x 2 Inverted,Tiles Special,720,0,16.0,16.0,4.8
+86996,86996,Plate 1 x 1 x 2/3 with Open Stud,Plates,712,0,8.0,8.0,8.0
+3938,3938,Hinge Brick 1 x 2 Top Plate Thin,"Hinges, Arms and Turntables",704,0,16.0,8.0,8.0
+2817,2817,Plate Special 2 x 2 with 2 Pin Holes,Plates Special,701,0,16.0,16.0,9.6
+14417,14417,Plate Special 1 x 2 with 5.9mm Centre Side Towball,Plates Special,687,0,16.0,15.2,6.4
+53989,53989,Arm Mechanical with Clip [Thin Support],Minifig Upper Body,686,0,21.7,9.1,5.6
+22385,22385,Tile Special 2 x 3 Pentagonal,Tiles Special,679,0,24.0,16.0,3.2
+26604,26604,Brick Special 1 x 1 with Studs on 2 Adjacent Sides,Bricks Special,678,0,11.2,9.6,9.6
+35787,35787,Tile 45° Cut 2 x 2 (Triangle),Tiles Special,675,0,14.8,14.8,3.2
+3839b,3839b,Plate Special 1 x 2 with Handles [Flat Ends / Low Attachment],Plates Special,675,0,24.0,16.0,5.6
+44301a,44301a,"Hinge Plate 1 x 2 Locking with 1 Finger On End, with Groove","Hinges, Arms and Turntables",658,0,22.1,8.0,5.4
+44567a,44567a,"Hinge Plate 1 x 2 Locking with 1 Finger on Side, with Groove","Hinges, Arms and Turntables",652,0,16.0,14.1,5.4
+30031,30031,Handlebars,Transportation - Land,647,0,24.0,10.3,5.4
+23969,23969,Panel 1 x 2 x 1 with Rounded Corners and 2 Sides,Panels,633,0,16.0,9.6,8.0
+78258,78258,Bar 2L with Stop in Center,"Bars, Ladders and Fences",625,0,16.0,4.8,4.8
+33183,33183,"Plant, Carrot Top",Plants & Trees,624,0,16.7,10.3,3.7
+30162,30162,Equipment Binoculars,Minifig Accessories,621,0,11.2,9.6,4.8
+30553,30553,"Hinge Cylinder 1 x 2 Locking with 2 Click Fingers and Axle Hole, 9 Teeth","Hinges, Arms and Turntables",620,0,14.4,7.2,7.2
+60592,60592,Window 1 x 2 x 2 Flat Front,Windows and Doors,619,0,20.8,16.0,8.0
+4697a,4697a,Pneumatic T-Piece (T Bar) [Old Style],Pneumatics,615,0,16.0,9.6,3.2
+58176,58176,Light Cover 1 x 1 Round with Internal Bar / Bionicle Barraki Eye,"Bars, Ladders and Fences",615,0,11.2,6.4,6.4
+79389,79389,Bracket 1 x 1 - 1 x 2,Plates Special,613,0,17.6,11.2,8.0
+14418,14418,Plate Special 1 x 2 5.9mm Towball Socket,Plates Special,600,0,22.0,8.0,6.3
+1748,1748,Tile Round 1 x 2 Half Circle,Tiles Round and Curved,584,0,16.0,8.0,3.2
+65578,65578,"Bar, Angled with 1 x 1 Round Plate / Stud on End","Bars, Ladders and Fences",583,0,11.8,8.0,7.6
+30602,30602,"Brick Curved 2 x 2 with Lip, No Studs",Bricks Curved,566,0,19.2,16.0,9.6
+60471,60471,"Hinge Plate 1 x 2 Locking with 2 Fingers on Side, 9 Teeth","Hinges, Arms and Turntables",565,0,16.0,14.4,4.8
+2343,2343,Equipment Goblet / Glass,Minifig Accessories,561,0,16.0,8.0,8.0
+37762,37762,Equipment Candlestick,Minifig Accessories,549,0,15.8,5.8,5.8
+42610,42610,Wheel 11 x 8 with Center Groove,Wheels and Tyres,537,0,11.2,11.2,8.0
+2921,2921,Brick Special 1 x 1 with Handle,Bricks Special,534,0,13.6,11.2,8.0
+64647,64647,"Flame / Headwear Accessory Plume / Feather, Triple Point",Minifig Headwear Accessories,533,0,16.5,9.5,3.2
+30383,30383,Hinge Plate 1 x 2 Locking with 1 Finger On Top,"Hinges, Arms and Turntables",531,0,16.0,8.0,7.7
+3386,3386,Plate Special 1 x 1 x 2/3 Half Round with Side Stud,Plates Special,522,0,9.6,8.0,8.0
+4287a,4287a,Brick Sloped Inverted 34° 3 x 1 without Internal Stopper,Bricks Sloped,508,0,24.0,11.2,8.0
+77850,77850,Plate Special 1 x 3 Rounded with 3 Open Studs,Plates Round Curved and Dishes,489,0,24.0,8.0,4.8
+15070,15070,Plate Special 1 x 1 with Vertical Tooth,Plates Special,487,0,11.2,11.2,8.0
+22388,22388,Brick Sloped 45° 1 x 1 x 2/3 Quadruple Convex [Pyramid],Bricks Sloped,484,0,8.0,8.0,6.4
+30377,30377,Arm Mechanical with 2 Clips [Battle Droid],Minifig Upper Body,478,0,20.8,7.1,3.4
+93095,93095,Panel 1 x 2 x 1 with Rounded Corners and Central Divider,Panels,477,0,16.0,9.6,8.0
+18653,18653,Brick Curved 1 x 3 x 2 Inverted [Inside Bow],Bricks Curved,472,0,24.0,20.8,8.0
+2335,2335,Flag 2 x 2 Square [Thin Clips],"Flags, Banners and Signs",469,0,21.6,16.0,5.2
+33291,33291,"Plant, Flower, Plate Round 1 x 1 with 4 Petals",Plants & Trees,464,0,9.6,9.6,4.8
+11610,11610,Cone 1 x 1 Inverted with Bar at Bottom (Ice Cream Cone),Bricks Round and Cones,459,0,14.6,8.0,8.0
+2496,2496,Wheel Skateboard / Trolley,Wheels and Tyres,458,0,19.2,8.0,8.0
+60601,60601,Glass for Window 1 x 2 x 2 Flat,Windows and Doors,455,0,15.6,13.2,1.6
+4349,4349,"Equipment Weapon, Loudhailer / Speaker / Blaster / Space Gun",Minifig Accessories,435,0,17.6,12.0,8.0
+15392,15392,"Launcher Trigger, Weapon Gun Trigger",Projectiles / Launchers,431,0,11.7,6.9,6.3
+4624,4624,Wheel 8 x 6,Wheels and Tyres,429,1,8.0,8.0,6.4
+30663,30663,"Steering Wheel Small, 2 x 2",Transportation - Land,427,0,16.0,16.0,6.4
+67329,67329,Brick Special 1 x 2 x 1 2/3 with 8 Studs on 3 Sides,Bricks Special,424,0,19.2,17.6,9.6
+53923,53923,Hinge Cylinder 1 x 2 Locking with 1 Finger and Axle Hole On Ends [No Side Slots],"Hinges, Arms and Turntables",418,0,14.1,7.2,7.2
+4346,4346,Box 2 x 2 x 2 Door with Slot,Containers,415,0,19.2,16.0,5.6
+92690,92690,Bar 1L with Top Stud and Two Side Studs,"Bars, Ladders and Fences",415,0,15.0,6.4,6.0
+44676,44676,Flag 2 x 2 Trapezoid with Flat Area between Clips,"Flags, Banners and Signs",413,0,21.6,16.0,5.2
+87747,87747,"Animal Body Part, Barb / Claw / Tooth / Talon / Horn, Medium",Animal / Creature Body Parts,408,0,21.9,9.2,6.0
+78256,78256,Plate Special 1 x 2 with Clip Vertical on End,Plates Special,406,0,21.6,8.0,4.8
+92582,92582,Hinge Plate 2 x 2 Locking with 1 Finger on Top,"Hinges, Arms and Turntables",404,0,16.0,16.0,7.7
+86876,86876,"Brick Special 1 x 2 with 1 Center Stud on 1 Side, Bottom Stud Holder",Bricks Special,400,0,16.0,11.2,9.6
+78666,78666,Brick Curved 2 x 1 with Inverted Cutout,Bricks Curved,396,0,16.0,11.2,8.0
+15208,15208,Plate Special 1 x 2 with Three Teeth [Tri-Tooth],Plates Special,394,0,16.0,12.4,4.8
+37775,37775,Wave / Flame Small with Pin,Energy Effects,393,0,12.9,5.9,3.2
+77844,77844,Plate 3 x 3 Corner,Plates,393,0,24.0,24.0,4.8
+4185,4185,Technic Wedge Belt Wheel [aka Pulley],Wheels and Tyres,381,0,24.0,24.0,4.0
+1745,1745,Plate Special Round 1 x 2 Half Circle with Stud (Jumper),Plates Special,373,0,16.0,8.0,4.8
+25214,25214,Brick Round 1 x 1 Diameter Tube with 90 Degree Elbow (2 x 2 x 1) and Axle Holes (Crossholes) at Each End,Bricks Round and Cones,373,0,16.0,16.0,8.0
+4150,4150,Tile Round 2 x 2 with Bottom Cross,Tiles Round and Curved,373,0,16.0,16.0,3.2
+30089a,30089a,Equipment Camera Handheld with Right-Aligned Viewfinder,Minifig Accessories,366,0,15.2,8.8,6.8
+4488,4488,Plate Special 2 x 2 with Wheel Holder,Plates Special,362,0,21.6,16.0,8.0
+5092,5092,Wedge Tile 1 x 2 Right,Tiles Special,350,0,14.8,8.0,3.2
+3139,3139,Tyre 14 x 4 Smooth Small Single,Wheels and Tyres,346,0,14.2,14.2,4.4
+22890,22890,Plate Special 1 x 2 with End Towball,Plates Special,345,0,23.2,8.0,6.4
+5091,5091,Wedge Tile 1 x 2 Notch Left,Tiles Special,343,0,14.8,8.0,3.2
+11253,11253,Sports Roller Skate,Minifig Accessories,342,0,11.2,8.0,4.8
+95344,95344,Bucket 1 x 1 x 1 Handle,Containers,337,0,12.8,10.0,3.2
+22484,22484,Bar 2L with Towball,"Bars, Ladders and Fences",330,0,15.2,6.4,6.4
+15470,15470,Plate Round 1 x 1 Swirled Top,Plates Round Curved and Dishes,326,0,8.0,8.0,7.2
+25893,25893,Plate Special Round 1 x 1 with Hollow Stud and Bar on Underside,Plates Special,325,0,8.0,8.0,7.2
+4490,4490,Brick Arch 1 x 3,Bricks Curved,323,0,24.0,11.2,8.0
+68568,68568,Plate Round Corner 3 x 3 with 2 x 2 Round Cutout,Plates Round Curved and Dishes,321,0,24.0,24.0,4.8
+64648,64648,"Animal, Fish [Hollow Stud Mouth]",Animals / Creatures,320,0,24.4,10.2,6.0
+33320,33320,"Animal, Frog",Animals / Creatures,319,0,13.3,9.0,7.2
+60476,60476,Brick Special 1 x 1 with Clip Horizontal,Bricks Special,318,0,13.6,11.2,8.0
+33172,33172,"Plant, Carrot",Plants & Trees,317,0,19.2,6.4,6.3
+4528,4528,Equipment Frying Pan,Minifig Accessories,317,0,18.0,12.0,4.8
+4533,4533,Cupboard 2 x 3 x 2 Door,Containers,303,0,20.8,15.2,3.2
+30385,30385,Rock 1 x 1 Crystal 5 Point,Rock,302,0,16.2,11.3,9.6
+58247,58247,Weapon Gun / Blaster Short (Star Wars),"Minifig Shields, Weapons, & Tools",302,0,24.1,13.7,3.2
+4595,4595,Brick Special 1 x 2 x 2/3 with Studs on Sides,Bricks Special,301,0,24.2,11.2,8.6
+22667,22667,"Plant, Cherries",Plants & Trees,297,0,10.8,9.2,4.4
+71752,71752,Plate Special 2 x 2 x 2/3 with Axle Hole and Grill on Sides (Haybale),Plates Special,292,0,16.0,16.0,8.0
+85975,85975,Cone 1.17 x 1.17 x 2/3 (Fez),Bricks Round and Cones,291,0,9.0,9.0,8.0
+30395,30395,Hook with Towball,"Supports, Girders and Cranes",287,0,24.0,9.3,6.4
+33078,33078,Food Hot Dog / Sausage,Minifig Accessories,287,0,20.1,6.0,3.2
+5841,5841,Brick Curved 1 x 2 x 1 with Curved Top,Bricks Curved,287,0,16.0,9.6,8.0
+61482,61482,Equipment Handcuffs,Minifig Accessories,287,0,24.4,10.6,3.2
+47458,47458,"Brick Wedged, Curved 1 x 2 x 2/3 No Studs, Wing End",Bricks Wedged,285,0,16.0,12.0,6.4
+35464,35464,Brick Sloped Double 45° 1 x 1 x 2/3,Bricks Sloped,284,0,8.0,8.0,6.4
+36752a,36752a,Equipment Wand [Individual],Minifig Accessories,282,0,19.2,3.2,3.2
+11609,11609,"Tile, Star with Stud Holder, Pin Hole",Tiles Special,281,0,10.4,10.0,3.2
+20310,20310,Brick Special 1 x 1 with Scroll with Open Stud,Bricks Special,280,0,16.0,11.2,8.0
+6254,6254,Food Ice Cream Scoops,Minifig Accessories,280,0,12.9,9.0,8.9
+68013,68013,"Brick Round, Half 1 x 2",Bricks Round and Cones,275,0,16.0,11.2,8.0
+79491,79491,Plate Round Corner 2 x 2 with 1 x 1 Cutout,Plates Round Curved and Dishes,274,0,16.0,16.0,4.8
+66956,66956,"Brick Wedged, Curved 2 x 2 x 2/3 45°",Bricks Wedged,272,0,17.2,16.0,5.1
+4522,4522,Tool Hammer / Mallet Large,"Minifig Shields, Weapons, & Tools",268,0,24.0,9.6,3.2
+3852b,3852b,Equipment Hairbrush Short Handle [10mm],Minifig Accessories,265,0,25.0,8.0,4.0
+77808,77808,Brick Special 1 x 2 Rounded with Center Bars,Bricks Special,264,0,16.0,11.2,8.0
+67095,67095,Tile Round 3 x 3,Tiles Round and Curved,260,0,24.0,24.0,3.2
+92738,92738,Weapon Gun / Blaster Small (Star Wars),"Minifig Shields, Weapons, & Tools",255,0,15.1,13.4,3.4
+1126,1126,Tile Round 1 x 2,Tiles Round and Curved,254,0,16.0,8.0,3.2
+35459,35459,Tile Special 1 x 3 Inverted with Center Hole,Tiles Special,254,0,24.0,8.0,4.8
+4216,4216,Brick Special 1 x 2 with Groove,Bricks Special,252,0,16.0,11.2,8.0
+60602,60602,Glass for Window 1 x 2 x 3 Flat Front,Windows and Doors,248,0,25.2,13.2,1.6
+95343,95343,Bucket 1 x 1 x 1,Containers,247,0,11.8,10.4,9.6
+2310,2310,Brick Sloped Inverted 45° 2 x 1 with 2/3 Cutout,Bricks Sloped,246,0,18.5,8.0,7.9
+66909,66909,Weapon Hilt Symmetric,"Minifig Shields, Weapons, & Tools",245,0,19.2,4.8,4.8
+63082,63082,"Plate Special 2 x 2 with Towball Socket, Short, Flattened with Holes and Axle Hole in Center",Plates Special,242,0,23.2,16.0,8.0
+50951,50951,Tyre 14 x 6 Solid Smooth,Wheels and Tyres,241,0,15.3,15.3,6.5
+93160,93160,"Animal Body Part, Dog Bone [Short]",Animal / Creature Body Parts,241,0,15.4,7.3,3.2
+30028,30028,Tyre 14 x 9 Smooth Small Wide Slick,Wheels and Tyres,240,0,14.4,14.4,8.0
+30027a,30027a,Wheel 8 x 9 with Round Hole for Wheel Holder Pin,Wheels and Tyres,238,0,8.0,7.9,7.9
+53119,53119,Plate Round 1 x 1 Swirled Top / Poo,Plates Round Curved and Dishes,237,0,8.0,8.0,8.0
+30340,30340,Equipment Flotation Ring [Life Preserver],Minifig Accessories,236,0,20.4,19.2,4.8
+3044a,3044a,Brick Sloped 45° 2 x 1 Double without Bottom Pin,Bricks Sloped,236,0,16.0,9.6,8.0
+15403,15403,"Launcher, Plate Special 1 x 2 with Mini Blaster",Projectiles / Launchers,235,0,24.0,11.2,8.0
+4623,4623,Plate Special 1 x 2 with Bar Up [Horizontal Arm 6mm],Plates Special,235,0,16.0,14.4,9.6
+4735,4735,Bar 1 x 3 [Clip / Anti-Stud],"Bars, Ladders and Fences",235,0,21.0,8.0,6.4
+93609,93609,Arm Skeleton [Bent / 2 Clips],Minifig Upper Body,235,0,17.1,8.5,3.8
+15397,15397,Plate 3 x 3 Cross,Plates,233,0,24.0,24.0,4.8
+3822,3822,Door 1 x 3 x 1 Left,Windows and Doors,233,0,24.5,11.5,8.0
+23950,23950,Panel 1 x 3 x 1,Panels,232,0,24.0,9.6,8.0
+89522,89522,"Creature Body Part, Horn (Unicorn)",Animal / Creature Body Parts,231,0,14.9,4.6,4.5
+3821,3821,Door 1 x 3 x 1 Right,Windows and Doors,228,0,24.5,11.5,8.0
+41532,41532,Hinge Cylinder 1 x 3 Locking with 1 Finger and Technic Friction Pin with Round Hole,"Hinges, Arms and Turntables",228,0,22.1,7.2,7.2
+33085,33085,"Plant, Banana",Plants & Trees,227,0,22.2,11.2,5.3
+56902,56902,Wheel 18 x 8 with Fake Bolts and Shallow Spokes,Wheels and Tyres,227,0,16.6,16.6,8.0
+95228,95228,Equipment Bottle,Minifig Accessories,227,0,20.8,8.0,8.0
+2655,2655,"Wheel Holder, Plate, Round 2 x 2 Thin with Clips",Transportation - Land,224,0,15.9,15.9,8.8
+27261,27261,Plate Special 2 x 3 with Rocks,Plates Special,224,0,20.4,16.0,8.0
+39739,39739,Tile 1 x 1 Heart,Tiles Round and Curved,220,0,9.2,9.2,3.2
+30365,30365,"Hinge Brick 1 x 2 Locking with 2 Fingers Vertical End, 9 Teeth","Hinges, Arms and Turntables",217,0,22.4,11.2,8.0
+85543,85543,Rubber Belt Small [15mm ID] [Round Cross Section],"String, Bands and Reels",215,0,16.6,16.6,1.6
+5404,5404,Brick Sloped 18° 2 x 1 x 2/3,Bricks Sloped,214,0,16.0,8.0,6.3
+26597,26597,Brick Special 1 x 2 with Vertical Closed Handle Inset from Edge,Bricks Special,212,0,22.4,11.2,8.0
+4449,4449,Bag / Briefcase,Minifig Accessories,211,0,16.0,13.2,6.4
+69755,69755,"Launcher Trigger, Weapon Gun Trigger",Projectiles / Launchers,210,0,14.3,8.5,5.8
+92692,92692,Plate Special 1 x 2 with Angled Handles on Side,Plates Special,209,0,23.2,22.4,5.2
+3641,3641,Tyre 15 x 6 Offset Tread Small,Wheels and Tyres,204,0,14.4,14.4,6.4
+6256,6256,Equipment Dish / Plate / Bowl 3 x 3 [Plain],Minifig Accessories,204,0,23.9,23.9,7.6
+57467,57467,Weapon Harpoon [4 Grooves on Shaft],"Minifig Shields, Weapons, & Tools",203,0,23.8,6.3,6.3
+33057,33057,Food Turkey Drumstick [Short] - 20mm Round Opening,Minifig Accessories,201,0,19.9,9.3,7.5
+15210,15210,Road Sign Clip-on 2 x 2 Square [Thick Open O Clip],"Flags, Banners and Signs",200,0,16.0,16.0,6.8
+30046,30046,Window 1 x 2 x 2 2/3 Pane Lattice Diamond with Rounded Top,Windows and Doors,200,0,21.1,13.4,1.6
+4536,4536,Cupboard 2 x 3 Drawer,Containers,195,0,20.8,16.0,7.2
+24093,24093,Book Cover [Plain],Minifig Accessories,193,0,19.2,15.2,3.2
+15391,15391,"Launcher, Weapon Gun / Blaster / Shooter Mini",Projectiles / Launchers,192,0,17.9,14.2,8.0
+13564,13564,"Animal Body Part, Horn (Cattle) / Tentacle / Vine / Branch / Tongue - Long",Animal / Creature Body Parts,191,0,22.5,5.3,4.2
+33243,33243,Brick Curved 1 x 3 x 2,Bricks Curved,189,0,24.0,20.8,8.0
+5264,5264,Plate Special Round 1 x 1 with Hollow Stud and Underside Clip,Plates Special,189,0,8.0,8.0,7.2
+95199,95199,"Weapon Gun / Pistol Two Barrel, 10 Ribs","Minifig Shields, Weapons, & Tools",188,0,18.0,12.8,4.7
+68211,68211,Bar 1L / Stem with 3 Sprouts/Prongs,Plants & Trees,187,0,12.2,8.0,6.9
+98585,98585,"Large Figure Weapon, Barrel with 2 Pin Holes and 3 Axle Holes",Large Buildable Figures,184,0,23.4,23.4,8.0
+27448,27448,Turntable 2 x 2 Female,"Hinges, Arms and Turntables",182,0,16.0,16.0,4.8
+50861,50861,Tyre 21 x 6 City Motorcycle,Wheels and Tyres,181,0,21.3,21.2,6.0
+51011,51011,Tyre 17.5 x 6 with Shallow Staggered Treads,Wheels and Tyres,181,0,17.5,17.5,6.4
+6190,6190,"Bar 1 x 3 (Radio Handle, Phone Handset)","Bars, Ladders and Fences",181,0,22.4,6.4,6.4
+90195,90195,Window 1 x 2 x 2 Castle,Windows and Doors,178,0,20.8,16.0,8.0
+80178,80178,"Brick Wedged, Curved 3 x 2 Right",Bricks Wedged,174,0,23.4,16.0,9.6
+80177,80177,"Brick Wedged, Curved 3 x 2 Left",Bricks Wedged,173,0,23.4,16.0,9.6
+87989,87989,Equipment Medical Syringe,Minifig Accessories,173,0,18.8,5.2,5.2
+24324,24324,Book Binding with Two Studs,Minifig Accessories,172,0,19.2,15.6,7.6
+98139,98139,Weapon Sai,"Minifig Shields, Weapons, & Tools",167,0,23.8,11.1,3.2
+3172,3172,Plate Special 1 x 2 with Pin Hole On Side,Plates Special,164,0,23.9,8.2,8.0
+5520,5520,Tile Round 2 x 2 Half Circle,Tiles Round and Curved,163,0,16.0,16.0,3.2
+3563,3563,"Brick Curved 1 x 2 x 2/3 Double Curved Top, No Studs",Bricks Curved,161,0,16.0,8.0,6.4
+21445,21445,"Plate Special 1 x 2 with Wheel Holder, Single Slit",Plates Special,160,0,16.0,13.6,5.6
+3043,3043,Brick Sloped 45° 2 x 2 Double,Bricks Sloped,159,0,16.0,16.0,9.6
+38014,38014,Equipment Cup / Teacup,Minifig Accessories,159,0,12.5,9.0,6.4
+5852,5852,"Brick Round Corner, Curved 2 x 2 x 2/3 Quarter Circle With 1 x 1 Bottom Cutout",Bricks Round and Cones,159,0,16.0,16.0,6.4
+76797,76797,"Brick Round Corner, Curved 3 x 3 x 1 Quarter Circle",Bricks Round and Cones,159,0,24.0,24.0,9.6
+3245a,3245a,Brick 1 x 2 x 2 with Center Pin [Plain],Bricks,157,0,20.8,16.0,8.0
+3959,3959,Weapon Gun / Torch (Space) [with Grooves],"Minifig Shields, Weapons, & Tools",157,0,20.8,10.4,8.0
+39262,39262,Crown / Flower / Egg Shell Half,Minifig Headwear,156,0,14.2,14.0,9.6
+78257,78257,Plate Special 1 x 1 with Handle on 2 Ends,Plates Special,156,0,20.8,8.0,4.8
+11618,11618,"Headwear Accessory Bow with Heart, Long Ribbon and Pin",Minifig Headwear Accessories,153,0,11.3,9.6,4.7
+15209,15209,Tile Special 1 x 2 with Two Vertical Teeth / Tooth,Tiles Special,153,0,16.0,11.2,8.0
+33125,33125,Food Croissant - Rounded Ends,Minifig Accessories,152,0,19.8,11.7,7.2
+3835,3835,Weapon Axe,"Minifig Shields, Weapons, & Tools",152,0,24.8,9.6,3.2
+4529,4529,Equipment Saucepan,Minifig Accessories,149,0,17.2,10.4,9.6
+6266,6266,Leg Skeleton,Minifig Lower Body,148,0,13.4,7.2,6.4
+38320,38320,Window Pane Latticed 1 x 2 x 2,Windows and Doors,145,0,15.2,13.2,1.6
+73831,73831,Plate 2 x 3 with 1 x 1 Cutout,Plates,145,0,24.0,16.0,4.8
+3854,3854,Window 1 x 2 x 3 Pane,Windows and Doors,144,0,24.8,14.4,1.6
+91501,91501,Panel 2 x 2 x 1 Corner,Panels,144,0,16.0,16.0,9.6
+24946,24946,Food Egg with 1.5mm Hole [Plain],Minifig Accessories,143,0,12.8,9.6,9.6
+3742,3742,"Plant, Flower - Small",Plants & Trees,141,0,9.3,8.8,2.4
+61254,61254,Tyre Offset Tread with Center Band 23 x 7,Wheels and Tyres,141,0,23.7,23.7,7.2
+18853,18853,"Plant, Flower with 5 Pointed Petals and Pin",Plants & Trees,139,0,9.7,9.2,4.7
+2341,2341,Brick Sloped Inverted 45° 3 x 1 Double with 2 Completely Open Studs,Bricks Sloped,139,0,24.0,11.2,8.0
+16770,16770,"Creature Body Part, Barb Large (Claw, Talon) with Clip",Animal / Creature Body Parts,138,0,24.7,11.4,4.2
+3464,3464,Wheel Centre Small with Stub Axles (Pulley Wheel),Wheels and Tyres,138,0,9.6,7.9,7.9
+7126,7126,Brick Curved 1 x 1,Bricks Curved,137,0,9.6,8.0,8.0
+3300,3300,Brick Sloped 33° 2 x 2 Double,Bricks Sloped,136,0,16.0,16.0,5.6
+5095,5095,"Brick Wedged, Curved 2 x 2 Left",Bricks Wedged,136,0,16.0,15.3,6.4
+60032,60032,"Window 1 x 2 x 2 Plane, Hollow Studs, Single Hole Top and Bottom for Glass",Windows and Doors,136,0,20.8,16.0,8.0
+92946,92946,Brick Sloped 45° 2 x 1 with 2/3 Cutout [Original Version],Bricks Sloped,136,0,16.0,9.6,8.0
+2447,2447,Headwear Accessory Visor For Standard Helmet,Minifig Headwear Accessories,135,0,13.7,9.6,6.8
+3171,3171,"Animal / Creature Body Part, Claw with Clip",Animal / Creature Body Parts,135,0,19.9,9.7,3.2
+64728,64728,Equipment Dynamite Sticks,Minifig Accessories,135,0,23.6,10.3,9.6
+18920,18920,Equipment Scissors,Minifig Accessories,134,0,18.8,10.5,4.0
+29111,29111,"Insect, Spider with Elongated Tail Section",Animals / Creatures,133,0,20.3,18.7,7.0
+33121,33121,"Animal, Crab",Animals / Creatures,133,0,22.8,18.9,8.0
+5093,5093,"Brick Wedged, Curved 2 x 2 Right",Bricks Wedged,133,0,16.0,15.3,6.4
+30259,30259,Road Sign Clip-on 2.2 x 2.667 Triangular,"Flags, Banners and Signs",132,0,17.6,15.5,5.2
+5907,5907,Brick Curved 1 x 2 x 1 2/3 with 1 Cutout,Bricks Curved,131,0,22.6,10.1,8.0
+90370,90370,Musical Instrument Microphone [Plain],Minifig Accessories,130,0,12.3,5.6,5.6
+11208,11208,"Wheel 14mm D. x 9.9mm with Centre Groove, Fake Bolts and 6 Spokes",Wheels and Tyres,129,0,14.6,14.6,10.0
+38799,38799,Equipment Cup / Teacup Saucer with Recessed Stud on Top [Plain],Minifig Accessories,129,0,11.2,11.2,4.8
+5904,5904,"Plant, Flower, Peony Rose with 2 Layers",Plants & Trees,129,0,10.2,9.8,5.2
+20952,20952,Brick Round 1.5 x 1.5 Dome Top [Plain],Bricks Round and Cones,127,0,11.2,11.2,8.0
+30554b,30554b,"Hinge Cylinder 1 x 3 Locking with 1 Finger and 2 Fingers On Ends, with Hole, 9 Teeth","Hinges, Arms and Turntables",127,0,20.5,7.2,7.2
+30540,30540,"Hinge Brick 1 x 2 Locking with 2 Fingers Horizontal End, 9 Teeth","Hinges, Arms and Turntables",121,0,22.4,11.2,8.0
+30238,30238,"Insect, Spider",Animals / Creatures,118,0,21.8,17.1,6.4
+65617,65617,Brick Round Corner 3 x 3 x 1 No Studs,Bricks Round and Cones,118,0,24.0,24.0,9.6
+39613,39613,Plate Angled 3 x 3 with Heart Shape,Plates Round Curved and Dishes,116,0,24.0,24.0,4.8
+44300,44300,Hinge Tile 1 x 3 Locking with 1 Finger on Top,"Hinges, Arms and Turntables",116,0,24.0,8.0,7.7
+2529,2529,Window 1 x 2 x 3 Pane Latticed,Windows and Doors,115,0,24.8,14.4,1.6
+4585,4585,Bracket 1 x 2 with 1 x 2 Vertical Studs,Plates Special,115,0,19.2,16.0,8.0
+11209,11209,Tyre 21 x 9.9,Wheels and Tyres,114,0,21.0,21.0,10.0
+93061,93061,Arm Skeleton Bent with Clips at 90° [Vertical Grip],Minifig Upper Body,114,0,18.4,7.5,5.2
+24482,24482,Weapon Spear Tip with Fins,"Minifig Shields, Weapons, & Tools",113,0,22.2,7.7,7.7
+30364,30364,Hinge Brick 1 x 2 Locking with 1 Finger Vertical End,"Hinges, Arms and Turntables",113,0,22.1,11.2,8.0
+55295,55295,Tool Hammer Cross Pein [6-Rib Handle],"Minifig Shields, Weapons, & Tools",113,0,18.4,7.6,3.2
+55300,55300,"Tool Wrench / Spanner, Box [6-Rib Handle]","Minifig Shields, Weapons, & Tools",113,0,19.2,7.2,3.2
+34172,34172,Equipment Dish / Bowl [Plain],Minifig Accessories,112,0,11.6,11.6,6.4
+55298,55298,Tool Screwdriver with Narrow Head [6-Rib Handle],"Minifig Shields, Weapons, & Tools",112,0,19.2,3.2,3.2
+55296,55296,Tool Oil Can [Smooth Handle],"Minifig Shields, Weapons, & Tools",111,0,19.1,16.2,7.6
+55299,55299,Tool Wrench / Spanner Open End [6-Rib Handle],"Minifig Shields, Weapons, & Tools",111,0,19.2,7.2,3.2
+33492,33492,Cone 1 1/2 x 1 1/2 x 2/3,Bricks Round and Cones,110,0,10.9,10.9,8.0
+30103,30103,"Animal, Bat",Animals / Creatures,109,0,22.6,15.8,6.5
+10187,10187,Weapon Bladed Claw Spread,"Minifig Shields, Weapons, & Tools",108,0,14.3,7.6,6.1
+15745,15745,Rock - Heart Jewel with Shaft,Rock,107,0,12.8,10.5,4.4
+30132,30132,"Weapon Gun / Pistol / Revolver Large Barrel, Long Grip","Minifig Shields, Weapons, & Tools",106,0,16.2,8.7,4.8
+30375,30375,"Torso Mechanical, Battle Droid",Minifig Upper Body,106,0,17.2,16.0,8.0
+3661,3661,Plate Special Round 1 x 1 with Vertical Bar,Plates Special,106,0,13.6,11.2,8.0
+62808,62808,Equipment Key,Minifig Accessories,106,0,20.8,9.7,4.5
+65092,65092,Plate Special 8-Sided Crystal/Gem 1 x 1 x 2/3,Rock,106,0,7.4,7.4,4.8
+12885,12885,Equipment Paint Roller Brush Handle Edge On Handle,Minifig Accessories,105,0,20.8,15.7,5.6
+93058,93058,Weapon Throwing Star / Shuriken with Smooth Grips,"Minifig Shields, Weapons, & Tools",104,0,16.0,15.3,3.2
+25386,25386,Food Hot Dog Bun,Minifig Accessories,101,0,15.3,8.8,7.7
+93555,93555,Sports Ice Skate,Minifig Accessories,100,0,15.6,5.9,4.8
+30222,30222,Food Popsicle / Lollipop,Minifig Accessories,99,0,19.2,8.0,3.2
+6908,6908,Dome 1 x 1 x 2/3,Bricks Round and Cones,99,0,8.0,8.0,6.4
+79741,79741,Equipment Cutlery - Fork,Minifig Accessories,97,0,15.8,4.8,3.2
+87993,87993,Weapon Gun Ray / Sci Fi,"Minifig Shields, Weapons, & Tools",96,0,16.7,13.6,7.2
+10172,10172,Equipment Trophy Cup Small,Minifig Accessories,95,0,19.2,19.2,8.0
+80431,80431,Brick Special 1 x 2 x 1 1/3 with Rotation Joint Socket,Bricks Special,95,0,16.0,14.4,9.6
+92851,92851,"Wheel Bicycle, Fixed Black Tire",Wheels and Tyres,95,0,17.0,17.0,5.2
+46303,46303,"Helmet, Sports, with Vent Holes [Plain]",Minifig Headwear,94,0,13.1,12.4,8.1
+98369,98369,"Equipment Cleaver, No Holes",Minifig Accessories,94,0,18.9,9.0,3.2
+64847,64847,"Animal Body Part, Horn (Cattle)",Animal / Creature Body Parts,91,0,9.3,8.7,4.0
+36017,36017,Weapon Sword Hilt with Dragon Head,"Minifig Shields, Weapons, & Tools",90,0,23.5,8.3,6.0
+44709,44709,Weapon Gun / Blaster with Studs on Side,"Minifig Shields, Weapons, & Tools",90,0,17.5,11.4,8.0
+79743,79743,Food Cupcake with Stud,Minifig Accessories,90,0,11.1,11.1,8.0
+3396,3396,Tile Special 2 x 2 with 2 Quarter Round Cutouts,Tiles Special,89,0,16.0,16.0,3.2
+30304,30304,Equipment Space Binoculars / Scanner / Electrobinoculars,Minifig Accessories,88,0,14.2,10.0,5.2
+38583,38583,Brick Arch 1 x 2 Jumper,Bricks Curved,88,0,16.0,11.2,8.0
+90202,90202,Technic Pin Connector Round with 4 Clips,Technic Connectors,87,0,19.2,19.2,8.0
+20612,20612,"Plate Special 1 x 1 with Stud, 3 Bars and 3 Bar Holes",Plates Special,86,0,16.6,15.6,5.4
+44675,44675,Brick Curved 2 x 2 No Studs - 3 Recessed Side Ports,Bricks Curved,86,0,16.0,16.0,9.6
+35485,35485,Weapon Chakram / Hoop Blade / Ring,"Minifig Shields, Weapons, & Tools",84,0,19.1,19.0,3.2
+71682,71682,Technic Panel Fairing 2 x 3 x 1,Technic Panels,84,0,24.0,15.9,7.2
+87693,87693,Headwear Accessory Plume / Feather Small with Pin,Minifig Headwear Accessories,83,0,12.3,6.7,3.2
+60176,60176,"Technic Axle Connector 2 x 3 with Ball Socket, Closed Sides, Squared Ends",Technic Connectors,83,0,23.7,16.0,8.0
+80179,80179,"Equipment Cutlery - Spoon, Flat Bottom",Minifig Accessories,82,0,15.8,5.3,3.5
+30228,30228,Tool Jackhammer / Motor Hammer,"Minifig Shields, Weapons, & Tools",81,0,23.6,20.0,6.4
+66858,66858,"Feet, 2 x 2 x 2/3 with 4 Studs on Top",Minifig Lower Body,80,0,18.1,16.0,8.0
+2927,2927,Train Wheel Small,Wheels and Tyres,79,0,14.4,14.4,4.8
+18946,18946,Technic Gear 16 Tooth with Clutch on Both Sides,Technic Gears,78,0,17.4,17.4,8.0
+30261,30261,Road Sign Clip-on 2 x 2 Round,"Flags, Banners and Signs",77,0,16.0,16.0,5.2
+37,37,Weapon Dagger / Knife,"Minifig Shields, Weapons, & Tools",77,0,18.6,6.0,4.0
+59230,59230,Arm Mechanical Straight (Droid) [2 Clips at 90°],Minifig Upper Body,77,0,20.0,5.3,5.3
+6901,6901,"Plant, Sunflower 2 x 2 with 16 Petals",Plants & Trees,77,0,15.6,15.6,5.0
+2562,2562,Weapon Gun / Pistol Flintlock,"Minifig Shields, Weapons, & Tools",76,0,20.5,10.6,4.8
+30154,30154,Equipment Sextant,Minifig Accessories,76,0,19.6,18.0,5.6
+30541,30541,Hinge Brick 1 x 2 Locking with 1 Finger Horizontal End,"Hinges, Arms and Turntables",75,0,22.1,11.2,8.0
+2389,2389,"Technic Panel Fairing #8 3L Very Small Smooth, Side B",Technic Panels,75,0,22.4,15.9,7.2
+2393,2393,Technic Pin Connector Hub Perpendicular 3L with 2 Pins,Technic Connectors,75,0,23.2,16.0,8.0
+2387,2387,"Technic Panel Fairing #7 3L Very Small Smooth, Side A",Technic Panels,74,0,22.4,15.9,7.2
+33322,33322,Headwear Accessory Crown / Tiara,Minifig Headwear Accessories,72,0,14.5,10.5,3.7
+1871,1871,Brick Round Curved 1 x 1 x 1 1/3 Quarter Dome,Bricks Round and Cones,71,0,12.8,8.0,8.0
+3878,3878,Top Hat,Minifig Headwear,69,0,16.0,16.0,8.4
+62810,62810,"Hair Short, Tousled with Side Part",Minifig Headwear,69,0,13.9,11.8,9.5
+75904,75904,Tool Hammer / Sledgehammer,"Minifig Shields, Weapons, & Tools",69,0,19.4,12.0,6.8
+18948,18948,Technic Driving Ring Connector,Technic Connectors,69,0,24.0,7.0,7.0
+1566,1566,"Plant, with Bar and Off-shoot with Stud",Plants & Trees,68,0,13.8,12.8,6.0
+98577,98577,Technic Beam 1 x 3 with Ball Joint in Middle,Technic Beams Special,68,0,23.2,10.2,8.0
+87407,87407,Technic Gear 20 Tooth Bevel with Pin Hole,Technic Gears,67,0,20.8,20.8,8.0
+69767,69767,"Launcher, Weapon Gun / Blaster / Shooter Square",Projectiles / Launchers,66,0,22.8,14.4,8.0
+93594,93594,Wheel 11 x 6 with Smooth Hubcap,Wheels and Tyres,63,0,11.2,11.2,6.4
+80674,80674,"Insect, Butterfly",Animals / Creatures,62,0,15.4,11.5,6.2
+5565,5565,Technic Brick 1 x 3 [3 Pin Holes],Technic Bricks,62,0,24.0,11.2,8.0
+55707a,55707a,Weapon Gun Semiautomatic Pistol,"Minifig Shields, Weapons, & Tools",61,0,18.2,12.0,4.0
+7904,7904,Plate Round Corner 2 x 2,Plates Round Curved and Dishes,61,0,16.0,16.0,4.8
+30229,30229,Equipment Zip Line Handle,Minifig Accessories,60,0,16.0,8.0,6.4
+3189,3189,Door 1 x 3 x 2 Left,Windows and Doors,60,0,24.0,20.8,10.0
+55297,55297,"Tool Drill, Electric","Minifig Shields, Weapons, & Tools",60,0,19.7,10.4,4.8
+72869,72869,Bar Holder with Clip and 90° Angle (Mechanical Leg),"Bars, Ladders and Fences",60,0,15.0,12.6,5.0
+15460,15460,"Technic Steering Gear with 3 Towball Joints, Compact","Technic Steering, Suspension and Engine",60,0,22.4,14.8,8.0
+34173,34173,"Equipment Cutlery - Spoon, Rounded Bottom",Minifig Accessories,59,0,17.2,5.2,4.1
+90826,90826,Equipment Broom End,Minifig Accessories,59,0,17.6,11.5,7.6
+93059,93059,"Hat, Conical Asian Style",Minifig Headwear,59,0,24.0,24.0,6.0
+41855,41855,Brick Curved 2 x 2 x 2/3 Two Studs and Lip End,Bricks Curved,58,0,16.0,16.0,8.0
+98375,98375,Equipment Winder Key [Toy],Minifig Accessories,58,0,14.0,9.6,6.4
+3873,3873,Technic Link Tread,Technic Special,58,0,20.8,10.4,5.2
+48496,48496,Technic Pin Connector Toggle Joint Smooth Double with 2 Pins,Technic Connectors,58,0,24.0,23.6,7.2
+27257,27257,Weapon Pike / Spear Tip with Bar,"Minifig Shields, Weapons, & Tools",57,0,18.5,7.8,4.1
+33009,33009,Book 2 x 3 [Plain],Minifig Accessories,57,0,21.6,15.2,5.6
+79808,79808,Equipment Whisk with Thick Ring with Anti-roll Notch,Minifig Accessories,56,0,17.0,5.7,5.7
+11272,11272,Technic Axle Connector 2 x 3 Quadruple,Technic Connectors,55,0,23.2,16.0,7.2
+4485,4485,Hat / Cap Long Peak [Plain],Minifig Headwear,54,0,16.8,11.2,8.0
+604615,604615,Tool Ratchet / Socket Wrench,"Minifig Shields, Weapons, & Tools",54,0,22.8,5.6,5.2
+604553,604553,Tool Wrench 4-Way Lug,"Minifig Shields, Weapons, & Tools",53,0,23.8,23.8,3.2
+47994,47994,Technic Pin Double Triangle 1 x 3 with 2 Clips Completely Round Pinholes,Technic Pins,53,0,23.4,22.4,7.4
+6641,6641,Technic Changeover Catch - + Opening,Technic Special,53,0,20.8,8.0,7.2
+31990,31990,Equipment Oar / Paddle End,Minifig Accessories,52,0,19.7,7.5,5.1
+46296,46296,"Clikits Bead, Ring, Thick Small with Hole",Clikits,52,0,10.0,10.0,4.0
+4862,4862,Glass for Window 1 x 2 x 2 Plane,Windows and Doors,52,0,14.4,12.8,3.2
+604549,604549,"Tool Drill / Impact Wrench, Cordless Electric","Minifig Shields, Weapons, & Tools",52,0,20.0,15.2,5.0
+604614,604614,Tool Wrench / Spanner Adjustable,"Minifig Shields, Weapons, & Tools",52,0,21.6,8.2,3.2
+66788,66788,"Arm, Long, with Technic Pin",Minifig Upper Body,52,0,19.3,10.5,6.4
+79757,79757,"Brick Curved 2 x 2 x 2/3 Double, Corner, No Studs",Bricks Curved,52,0,16.0,16.0,6.4
+10170,10170,Food Pretzel,Minifig Accessories,51,0,15.9,14.0,3.8
+30193,30193,Tool Ice Axe [6-Rib Handle],"Minifig Shields, Weapons, & Tools",51,0,17.6,14.8,3.2
+5846,5846,"Brick Round, Curved 2 x 2 x 1, Corner",Bricks Round and Cones,51,0,16.0,16.0,9.6
+5848,5848,Brick Round Curved 1 x 1 x 1 Quarter Dome,Bricks Round and Cones,51,0,9.6,8.0,8.0
+92906,92906,Technic Steering / CV Joint Axle,"Technic Steering, Suspension and Engine",51,0,22.2,8.0,8.0
+2377,2377,"Window 1 x 2 x 2 Plane, Solid Studs",Windows and Doors,49,0,20.8,16.0,8.0
+6546,6546,Door 1 x 2 x 3 with Vertical Handle,Windows and Doors,48,0,24.8,14.4,4.8
+32068,32068,Technic Axle and Pin Connector Perpendicular 3L with Pin Hole,Technic Connectors,48,0,23.6,10.4,8.0
+32494,32494,Technic Steering / CV Joint,"Technic Steering, Suspension and Engine",48,0,24.0,7.2,7.2
+1762,1762,Brick Sloped 33° 2 x 2 Double / Inverted,Bricks Sloped,47,0,16.0,14.6,6.4
+3483,3483,Tyre Offset Tread 24 x 8,Wheels and Tyres,47,0,24.8,24.8,7.2
+51266,51266,Glass For Frame 1 x 3 x 3,Windows and Doors,47,0,24.6,20.8,1.6
+73092,73092,Magnet Cylindrical,Magnets and Holders,47,0,14.4,12.0,6.4
+3567,3567,Tile Special Round 2 x 2 Inverted,Tiles Special,46,0,16.0,16.0,4.8
+54568,54568,Propeller with Pin,Transportation - Sea and Air,46,0,15.2,5.0,3.5
+61975,61975,Equipment Whip [Coiled],Minifig Accessories,46,0,18.8,18.5,3.6
+68212,68212,Hair Small Tuft,Minifig Headwear,46,0,7.7,7.7,4.7
+79987,79987,Plate Special 1 x 3 with 2 Clips on Top,Plates Special,46,0,24.0,8.0,7.2
+91884,91884,Shield Round with Stud and Raised Rim [Plain],"Minifig Shields, Weapons, & Tools",46,0,20.0,20.0,8.4
+69778,69778,Technic Gear 12 Tooth with Axle Hole,Technic Gears,46,0,14.0,14.0,8.0
+65700,65700,Plate Special Round 2 x 2 with Melting Drops/Icing on Sides,Plates Special,45,0,20.0,20.0,9.2
+3711a,3711,Technic Link,Technic Special,45,0,10.4,7.8,4.0
+11437,11437,"Headwear Accessory Ninja Helmet Horn/Antlers, Elaborate",Minifig Headwear Accessories,43,0,21.1,12.2,3.2
+3167,3167,Technic Beam 2 x 3 Thick [90° Offset Centre Beam Hole],Technic Beams Special,43,0,23.2,15.6,8.0
+6542a,6542a,Technic Gear 16 Tooth with Clutch [Toothed],Technic Gears,43,0,17.5,17.5,8.0
+25892,25892,Equipment Boomerang,Minifig Accessories,42,0,24.0,10.2,4.8
+11092,11092,Gorilla Fist / Hand,Minifig Accessories,41,0,14.8,9.4,8.4
+3131,3131,Panel 2 x 2 x 1 Corner Posts with Centre Stud,Panels,41,0,16.0,16.0,9.6
+3846,3846,Shield Triangular,"Minifig Shields, Weapons, & Tools",41,0,18.5,16.0,9.6
+42074,42074,"Large Figure Weapon, Claw / Tooth / Hook 2 x 3 with Axle and Hole",Large Buildable Figures,41,0,23.4,15.4,8.0
+94161,94161,Window 1 x 2 x 2 2/3 Shutter with Rounded Top,Windows and Doors,41,0,21.1,13.4,1.8
+3898,3898,"Hat, Chef / Baker",Minifig Headwear,40,0,14.4,14.4,9.8
+5518,5518,Plate Special 2 x 3 with Cloud Edge,Plates Special,40,0,20.0,16.0,4.8
+56903,56903,Wheel 18 x 8 with Fake Bolts and Shallow Spokes and Axle Hole,Wheels and Tyres,40,0,16.7,16.7,8.0
+73117,73117,Candlestick,Minifig Accessories,40,0,21.6,17.6,6.4
+4450,4450,Technic Axle and Pin Connector Angled #7 - 168.75°,Technic Connectors,40,0,24.6,8.4,8.3
+18854,18854,Headwear Accessory Glasses with Pin,Minifig Headwear Accessories,39,0,11.3,4.8,4.1
+7052,7052,"Bar, Curved U-Shape 2 x 3","Bars, Ladders and Fences",39,0,19.2,9.6,3.2
+80477,80477,"Technic Pin with Friction, Bar 2L and Towball",Technic Pins,39,0,23.2,6.4,6.4
+15429,15429,"Animal Body Part, Cat Tail",Animal / Creature Body Parts,38,0,18.2,15.4,8.0
+28588,28588,"Animal, Snake Head with Open Mouth, Fangs and Curved Neck with Bar",Animals / Creatures,38,0,23.8,9.7,4.4
+98368,98368,Toolbox,"Minifig Shields, Weapons, & Tools",38,0,24.0,13.6,8.0
+3730,3730,"Plate Special 2 x 2 with Towball Socket, Short, 4 Slots",Plates Special,37,0,23.0,16.0,9.1
+93593,93593,Wheel 11 x 6 with 8 Spokes,Wheels and Tyres,37,0,11.2,11.2,6.4
+32175,32175,"Technic Connector Block 3 x 3 Triangular with Axle, and Pin Hole",Technic Connectors,37,0,23.2,23.2,8.0
+11303,11303,Hat / Cap Short Curved Bill with Seams and Hole on Top,Minifig Headwear,34,0,17.2,12.0,7.5
+15407,15407,Equipment Hand Armor,Minifig Accessories,34,0,15.1,12.4,9.0
+15496,15496,Equipment Cup with Take Out Lid Without Drinking Hole [Plain],Minifig Accessories,34,0,11.3,7.8,7.8
+28660,28660,"Arm, Short, with Technic Pin",Minifig Upper Body,34,0,17.5,9.3,6.4
+30045,30045,Window 1 x 2 x 2 & 2/3 Pane Twisted Bar with Rounded Top,Windows and Doors,34,0,21.2,13.6,1.6
+30090,30090,Headwear Accessory Visor / Diver's Mask,Minifig Headwear Accessories,34,0,16.1,15.1,7.2
+30126,30126,Headwear Accessory Plume / Feathers with Pin,Minifig Headwear Accessories,34,0,16.8,12.0,3.2
+68504,68504,Equipment Ice Cream Sundae Glass,Minifig Accessories,33,0,11.2,9.6,9.6
+65826,65826,Technic Pin 1/2 with Anti-Stud,Technic Pins,33,0,11.2,6.4,6.4
+69779,69779,Technic Gear 20 Tooth with Axle Hole [+ Opening],Technic Gears,33,0,22.1,22.1,8.0
+7229,7229,Technic Beam 1 x 3 Thick with Center Axle Hole,Technic Beams,33,0,23.2,8.0,7.2
+62701,62701,Wheel Cover 9 Spoke - 24mm D.,Wheels and Tyres,32,0,24.0,23.9,8.8
+7729,7729,Brick Special 1 x 1 x 1 2/3 with 6 Studs on 3 Sides,Bricks Special,32,0,17.6,11.2,9.6
+79735,79735,Equipment Chopsticks,Minifig Accessories,32,0,15.8,6.4,3.2
+80677,80677,"Tile Special, Splat with Rounded Sides",Tiles Special,32,0,22.1,20.2,3.2
+93595,93595,Wheel 11 x 6 with 8 'Y' Spokes [Plain],Wheels and Tyres,32,0,11.2,11.2,6.4
+98383,98383,Equipment Genie Lamp,Minifig Accessories,32,0,19.0,8.2,8.0
+35185,35185,Technic Gear 20 Tooth Double Bevel with Clutch on Both Sides,Technic Gears,32,0,21.6,21.6,8.0
+7244,7244,Technic Beam 1 x 2 with Axle on Side,Technic Beams Special,32,0,15.4,15.2,8.0
+3581,3581,Brick Special 1 x 1 x 2 with Shutter Holder,Bricks Special,31,0,20.8,10.4,8.0
+4190,4190,"Plate Special 2 x 2 with Double Inverted Curve, 1 Stud",Plates Special,31,0,16.0,16.0,7.2
+50903,50903,Large Figure Spinner Rod 2.5L with Gear 8 Tooth (Rhotuka),Projectiles / Launchers,31,0,19.2,5.6,5.6
+77813,77813,Tile Special Round 1 x 1 Special with Clip-Bar,Tiles Special,31,0,8.0,8.0,7.2
+93091,93091,Bag / Handbag / Purse Angular with Zipper [Plain],Minifig Accessories,31,0,15.2,13.0,7.8
+24131,24131,"Headwear Accessory Hat with Small Pin, Clown / Party with Pin",Minifig Headwear Accessories,30,0,13.1,8.0,8.0
+3049c,3049c,Brick Sloped 45° 2 x 1 Double / Inverted with Hollow Bottom,Bricks Sloped,30,0,16.0,16.0,9.6
+30603,30603,"Brick Sloped 2 x 2 No Studs, with 3 Side Pistons Raised Edges",Bricks Sloped,30,0,16.0,16.0,9.2
+4275a,4275a,Hinge Plate 1 x 2 with 3 Fingers [Solid Studs],"Hinges, Arms and Turntables",30,0,21.6,8.0,4.8
+47973,47973,"Hinge 1 x 3 Triangle with Two Pins, 1 Locking Finger, Round Pin Holes","Hinges, Arms and Turntables",30,0,23.2,22.1,7.2
+24375,24375,Technic Tread Attachment,Technic Special,29,0,7.2,7.2,5.6
+27938,27938,Technic Worm Gear Short,Technic Gears,24,0,14.2,14.2,8.0
+51149,51149,Technic Changeover Catch - New Style,Technic Special,22,0,20.8,8.0,7.2
+72008,72008,Technic Connector 2 x 2 with 1 x 1 Cut-Out with Axle Holes,Technic Connectors,22,0,16.0,15.2,7.2
+7329,7329,Technic Axle and Pin Connector Angled Triple - 60°,Technic Connectors,20,0,24.0,15.7,8.0
+81346,81346,Technic Gear 20 Tooth with Clutch on Both Sides,Technic Gears,20,0,22.1,22.1,8.0
+52731,52731,Technic Steering / CV Ball Joint Male 3L,"Technic Steering, Suspension and Engine",16,0,23.7,8.0,7.6
+6611,6611,Technic Axle and Pin Connector Angled Quadruple - 60°,Technic Connectors,16,0,24.0,15.7,8.0
+58177,58177,"Technic Connector Block 3 x 3 Triangular with Axle, and Axle Hole",Technic Connectors,15,0,23.2,23.2,8.0
+32172,32172,Technic Pin Connector Block 3 x 3 x 1,Technic Connectors,13,0,24.0,24.0,9.6
+2907,2907,Technic Ball with 8 Grooves,Technic Gears,12,0,11.9,11.9,9.6
+5997,5997,Technic Steering Arm 3 x 1 with Towball Socket,"Technic Steering, Suspension and Engine",12,0,23.6,8.0,7.2
+69762,69762,Technic Gear 14 Tooth Bevel with Axle Hole,Technic Gears,12,0,21.6,21.6,8.0
+32060,32060,Technic Gear Timing Wheel 8 Tooth,Technic Gears,11,0,16.0,16.0,8.0
+5405,5405,Technic Knob Wheel 45° Offset,Technic Gears,10,0,18.8,18.8,8.0
+87745,87745,Technic Pin Connector Round Curved with Fin and Hole,Technic Connectors,10,0,24.8,19.1,8.0
+6571,6571,Technic Steering Arm Small with Towball,"Technic Steering, Suspension and Engine",9,0,23.6,16.5,8.0
+11955,11955,Technic Gear 8 Tooth No Friction,Technic Gears,8,0,9.9,9.9,8.0
+44852,44852,"Technic Axle Connector Rectangular Triple Spring-Loaded, 2 x 3","Technic Steering, Suspension and Engine",7,0,24.0,16.0,8.0
+7791,7791,Technic Axle with Oval Panel,Technic Special,7,0,23.4,7.2,5.3
+41680,41680,Technic Pin with Friction with Click Rotation Ring,Technic Pins,6,0,22.8,13.7,8.0
+424,424,Technic Hub / Handle 1 x 1,Technic Special,5,0,8.0,8.0,7.2
+49731,49731,Technic Pin with Foil Connector,Technic Pins,4,0,12.0,8.0,8.0
+6574,6574,Technic Gear Rack 1 x 2 with Ball Joints,Technic Gears,4,0,22.4,15.2,7.2
+7335,7335,"Pulley, 2-Stage",Technic Special,4,0,20.0,20.0,8.0
+14149,14149,Technic Tread Attachment 1 x 3,Technic Special,3,0,23.2,7.6,7.2
+4261,4261,Technic Steering Arm,"Technic Steering, Suspension and Engine",3,0,24.0,17.6,8.0
+3651,3651,Technic Axle and Pin Connector,Technic Connectors,2,0,15.6,11.2,8.0
+4265a,4265a,Technic Bush 1/2 Toothed Type I [+ Opening],Technic Bushes,2,0,7.2,7.2,4.0
+47972,47972,Towball 1 x 3 Triangle with Two Pins,"Technic Steering, Suspension and Engine",2,0,23.2,23.2,7.2
+3249,3249,"Technic Link, Reinforced, with Bar",Technic Special,1,0,19.9,10.4,4.0
+3803,3803,"Technic Pin Connector Hub with 4 Bars at 90°, Through Pin Hole",Technic Connectors,1,0,24.0,24.0,8.0
+4143,4143,Technic Gear 14 Tooth Bevel,Technic Gears,1,0,14.4,14.3,2.8
+5794,5794,Technic Axle Pin without Friction Ridges Lengthwise with Squared Hole,Technic Pins,1,0,15.8,6.4,6.4
+62519,62519,Technic Universal Joint 3L Centre,"Technic Steering, Suspension and Engine",1,0,7.0,7.0,3.2
+62520,62520,"Technic, Universal Joint, 3L","Technic Steering, Suspension and Engine",1,0,14.0,7.2,7.2
+83497,83497,"Hook Round 2 x 2 with Axle Hole, Bottom Stud Holder",Technic Special,1,0,23.8,16.0,8.0

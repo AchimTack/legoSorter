@@ -1,0 +1,102 @@
+id,ldraw,name,category,sets,seen_on_pi,long_mm,mid_mm,thin_mm,confusable_with
+2780,2780,Technic Pin with Friction Ridges Lengthwise and Center Slots,Technic Pins,3526,314,16.0,6.4,6.2,43093 3673 3749 6628
+3704,3704,Technic Axle 2,Technic Axles,2967,22,15.6,4.8,4.8,
+3700,3700,Technic Brick 1 x 2 [1 Pin Hole],Technic Bricks,2772,0,16.0,11.2,8.0,32064a 32000
+43093,43093,Technic Axle Pin with Friction Ridges Lengthwise,Technic Pins,2478,80,15.8,6.4,6.4,2780 3673 3749 6628 2736
+4274,4274,Technic Pin 1/2 without Friction Ridges,Technic Pins,2331,0,9.6,6.4,6.4,89678
+4519,4519,Technic Axle 3,Technic Axles,2191,16,23.6,4.8,4.8,
+32064a,32064a,Technic Brick 1 x 2 with Axle Hole Type 1 [+ Opening] and Bottom Pin,Technic Bricks,2012,0,16.0,11.2,8.0,3700 32000
+32123a,32123a,Technic Bush 1/2 Smooth with Axle Hole Reduced,Technic Bushes,1911,15,7.2,7.2,4.0,
+6558,6558,"Technic Pin Long with Friction Ridges Lengthwise, 2 Center Slots",Technic Pins,1824,128,24.0,6.3,6.3,32054 11214 18651 32556 39888 65249 77765 32556a
+3713,3713,Technic Bush,Technic Bushes,1714,23,8.0,7.2,7.2,
+6541,6541,Technic Brick 1 x 1 with Pin Hole,Technic Bricks,1683,1,11.2,8.0,8.0,73230
+3673,3673,Technic Pin without Friction Ridges Lengthwise,Technic Pins,1650,5,16.0,6.4,6.4,2780 43093 3749 6628
+59443,59443,Technic Axle Connector Smooth [with x Hole + Orientation],Technic Connectors,1626,2,16.0,7.0,6.8,32013 32039 22961 15100 24122 32126 49283
+3749,3749,Technic Axle Pin without Friction Ridges Lengthwise,Technic Pins,1599,24,15.8,6.4,6.4,2780 43093 3673 6628 2736
+32000,32000,Technic Brick 1 x 2 [2 Pin Holes],Technic Bricks,1412,0,16.0,11.2,8.0,3700 32064a
+62462,62462,Technic Pin Connector Round [Slotted],Technic Connectors,1374,0,16.0,8.0,8.0,32013 32039 6536 22961 15100 6538a 24122 32126 75535 49283
+32013,32013,Technic Axle and Pin Connector Angled #1,Technic Connectors,1356,11,15.6,8.0,7.2,59443 62462 32039 6536 22961 15100 6538a 24122 32126 75535 49283
+32054,32054,"Technic Pin Long with Friction Ridges Lengthwise and Stop Bush [3 Lateral Holes, Big Pin Hole]",Technic Pins,1276,29,24.0,7.2,7.2,6558 11214 18651 32556 65249 77765 32556a
+32523,32523,Technic Beam 1 x 3 Thick,Technic Beams,1051,1,23.2,8.0,7.2,
+32039,32039,Technic Axle Connector with Axle Hole,Technic Connectors,1006,0,15.6,8.0,7.2,59443 62462 32013 6536 22961 15100 6538a 24122 32126 75535 49283
+6536,6536,Technic Axle and Pin Connector Perpendicular,Technic Connectors,970,0,15.2,8.0,8.0,62462 32013 32039 22961 15100 6538a 24122 32126 75535 49283
+18654,18654,Technic Pin Connector Round 1L [Beam],Technic Connectors,912,2,8.0,7.2,7.2,
+41677,41677,Technic Beam 1 x 2 Thin,Technic Beams,892,3,15.2,7.2,4.0,
+32034,32034,Technic Axle and Pin Connector Angled #2 - 180°,Technic Connectors,870,1,24.0,8.0,7.2,32184 42003 6553 26287 44874 27940
+6628,6628,Technic Pin with Friction Ridges Lengthwise and Towball,Technic Pins,834,0,15.2,6.4,6.4,2780 43093 3673 3749 2736
+6632,6632,Technic Beam 1 x 3 Thin,Technic Beams,798,3,23.2,7.2,4.0,
+60483,60483,Technic Beam 1 x 2 Thick with Pin Hole and Axle Hole,Technic Beams,770,0,15.2,8.0,7.2,43857
+32270,32270,Technic Gear 12 Tooth Double Bevel,Technic Gears,768,16,13.3,13.3,8.0,
+11214,11214,Technic Axle Pin 3L with Friction Ridges Lengthwise and 1L Axle,Technic Pins,758,9,23.8,6.4,6.4,6558 32054 18651 32556 39888 65249 77765 32556a
+18651,18651,Technic Axle Pin 3L with Friction Ridges Lengthwise and 2L Axle,Technic Pins,749,2,23.8,6.4,6.4,6558 32054 11214 32556 39888 65249 77765 32556a
+32184,32184,Technic Axle and Pin Connector Perpendicular 3L with Centre Pin Hole,Technic Connectors,740,22,23.2,8.0,8.0,32034 42003 6553 26287 44874 27940
+42003,42003,Technic Axle and Pin Connector Perpendicular 3L with 2 Pin Holes,Technic Connectors,736,12,23.2,8.0,8.0,32034 32184 6553 26287 44874 27940
+89678,89678,Technic Pin 1/2 with Friction,Technic Pins,686,0,9.6,6.4,6.4,4274
+32016,32016,Technic Axle and Pin Connector Angled #3 - 157.5°,Technic Connectors,680,13,25.0,9.4,9.1,
+32002,32002,Technic Pin 3/4,Technic Pins,675,5,12.0,6.4,6.4,
+6553,6553,Technic Axle 1.5 with Perpendicular Axle Connector (Technic Pole Reverser Handle),Technic Connectors,648,0,23.4,8.0,7.2,32034 32184 42003 26287 44874 27940
+32474,32474,Technic Ball Joint,Technic Special,617,0,10.2,10.2,8.8,
+32530,32530,Technic Pin Connector Plate 1 x 2 x 1 2/3 [Two Holes On Top],Technic Connectors,603,0,16.0,15.6,8.0,32291 32014 41678 10197 44809 69819 32529
+2736,2736,Technic Axle Towball,Technic Pins,597,0,14.8,6.4,6.4,43093 3749 6628
+73230,73230,Technic Brick 1 x 1 with Axle Hole,Technic Bricks,545,0,11.2,8.0,8.0,6541
+22961,22961,Technic Pin Connector Hub with 1 Axle,Technic Connectors,541,0,15.4,8.0,7.2,59443 62462 32013 32039 6536 15100 6538a 24122 32126 75535 49283
+3647,3647,Technic Gear 8 Tooth,Technic Gears,528,0,9.9,9.9,8.0,
+24316,24316,Technic Axle 3 with Stop,Technic Axles,521,0,23.8,6.4,6.4,
+6589,6589,Technic Gear 12 Tooth Bevel,Technic Gears,520,2,12.8,12.8,4.0,
+32192,32192,Technic Axle and Pin Connector Angled #4 - 135°,Technic Connectors,506,0,24.9,11.6,8.4,
+32015,32015,Technic Axle and Pin Connector Angled #5 - 112.5°,Technic Connectors,486,0,19.8,16.0,8.0,
+15100,15100,Technic Pin Connector Hub with 1 Pin with Friction Ridges Lengthwise,Technic Connectors,485,26,15.6,8.0,7.2,59443 62462 32013 32039 6536 22961 6538a 24122 32126 75535 49283
+32174,32174,"Technic Axle Connector 2 x 3 with Ball Socket, Open Sides",Technic Connectors,476,0,23.6,16.0,8.0,63869 32557
+32291,32291,Technic Axle and Pin Connector Perpendicular Double,Technic Connectors,461,0,15.2,15.2,8.0,32530 32014 41678 10197 44809 69819 32529
+32014,32014,Technic Axle and Pin Connector Angled #6 - 90°,Technic Connectors,436,0,15.6,15.6,8.0,32530 32291 41678 10197 44809 69819 32529
+41669,41669,Technic Tooth 1 x 3 with Axle Hole [Rounded Underside],Technic Special,434,0,22.8,8.0,7.2,
+43857,43857,Technic Beam 1 x 2 Thick,Technic Beams,431,0,15.2,8.0,7.2,60483
+60484,60484,Technic Beam 3 x 3 T-Shape Thick,Technic Beams,421,0,23.2,23.2,8.0,39793
+32269,32269,Technic Gear 20 Tooth Double Bevel with Axle Hole Type 2 [X Opening],Technic Gears,418,0,21.6,21.6,8.0,
+32556,32556,Technic Pin Long without Friction Ridges,Technic Pins,394,8,24.0,6.4,6.2,6558 32054 11214 18651 39888 65249 77765 32556a
+26287,26287,Technic Driving Ring Connector Smooth [4 Rounded Side Walls],Technic Connectors,349,0,24.0,7.0,7.0,32034 32184 42003 6553 44874 27940
+32056,32056,Technic Beam 3 x 3 L-Shape Thin,Technic Beams,349,0,23.2,23.2,4.0,32249
+41678,41678,Technic Axle and Pin Connector Perpendicular Double Split,Technic Connectors,340,0,16.0,15.6,8.0,32530 32291 32014 10197 44809 69819 32529
+44874,44874,Technic Pin Connector Hub with 2 Pins with Friction Ridges Lengthwise [Small Squared Pin Holes],Technic Connectors,340,0,24.0,8.0,7.2,32034 32184 42003 6553 26287 27940
+63869,63869,Technic Axle and Pin Connector Perpendicular Triple,Technic Connectors,338,0,23.2,15.2,8.0,32174 32557 15461
+48989,48989,Technic Pin Connector Hub Perpendicular 3L with 4 Pins,Technic Connectors,336,0,24.0,23.2,8.0,87408
+6538a,6538a,Technic Axle Connector Ridged [with + Hole + Orientation],Technic Connectors,333,0,16.0,8.0,8.0,62462 32013 32039 6536 22961 15100 24122 32126 75535 49283
+32138,32138,Technic Pin Double with Axle Hole,Technic Pins,326,0,24.0,15.2,7.2,
+10197,10197,Technic Pin Connector Hub with 2 Perpendicular Axles,Technic Connectors,322,0,15.4,15.4,8.0,32530 32291 32014 41678 44809 69819 32529
+2723,2723,Technic Disc 3 x 3,Technic Special,310,0,24.0,24.0,4.0,
+27940,27940,Technic Pin Connector Hub with 2 Axles,Technic Connectors,275,0,23.6,8.0,7.2,32034 32184 42003 6553 26287 44874
+53585,53585,Technic Ball Joint with Through Axle Hole,Technic Special,275,0,10.2,10.2,7.7,
+33299a,33299a,Technic Beam 3 x 0.5 Liftarm with Boss and Pin / Crank,Technic Beams Special,265,0,22.8,16.0,7.2,
+32072,32072,Technic Knob Wheel,Technic Gears,249,0,24.0,24.0,8.0,
+39888,39888,"Technic Pin Long without Friction Ridges, with Anti-Roll Notch",Technic Pins,248,0,24.0,6.4,5.9,6558 11214 18651 32556 65249 77765 32556a
+57585,57585,Technic Axle Connector Hub with 3 Axles at 120°,Technic Connectors,246,0,22.1,19.4,8.0,
+24122,24122,Large Figure Weapon Lightsaber Hilt with Axle Hole and Two Bar Holders,Technic Connectors,238,0,16.0,8.0,7.0,59443 62462 32013 32039 6536 22961 15100 6538a 32126 75535 49283
+94925,94925,Technic Gear 16 Tooth Reinforced [New Style],Technic Gears,219,1,17.3,17.3,8.0,4019
+65249,65249,Technic Axle Pin 3L without Friction Ridges and 2L Axle,Technic Pins,200,0,23.8,6.4,6.4,6558 32054 11214 18651 32556 39888 77765 32556a
+32557,32557,Technic Pin Connector Perpendicular Long,Technic Connectors,199,0,23.2,15.2,8.0,32174 63869 15461
+2853,2853,Technic Engine Crankshaft,"Technic Steering, Suspension and Engine",191,0,15.8,11.2,7.2,
+15461,15461,Technic Pin Connector 3L with 2 Pins and Center Hole,Technic Connectors,171,0,22.4,16.0,7.2,63869 32557
+44809,44809,Technic Pin Connector Perpendicular 2 x 2 Bent,Technic Connectors,161,0,15.6,15.6,8.0,32530 32291 32014 41678 10197 69819 32529
+32126,32126,Technic Axle and Pin Connector Toggle Joint Smooth,Technic Connectors,150,0,15.6,7.6,7.2,59443 62462 32013 32039 6536 22961 15100 6538a 24122 75535 49283
+6575,6575,Technic Cam,Technic Special,150,0,23.2,15.2,4.0,
+32198,32198,Technic Gear 20 Tooth Bevel,Technic Gears,148,0,20.8,20.8,4.0,
+77765,77765,Technic Pin Long 3l with Stop and Hole,Technic Pins,148,0,24.0,6.4,6.4,6558 32054 11214 18651 32556 39888 65249 32556a
+61903,61903,Technic Universal Joint 3L [Complete Assembly],"Technic Steering, Suspension and Engine",143,0,24.0,7.2,7.2,2852
+75535,75535,Technic Pin Connector Round [No Slot],Technic Connectors,143,0,16.0,8.0,8.0,62462 32013 32039 6536 22961 15100 6538a 24122 32126 49283
+69819,69819,Technic Axle and Pin Connector Perpendicular Double Split [Reinforced],Technic Connectors,120,0,16.0,15.2,8.0,32530 32291 32014 41678 10197 44809 32529
+32556a,32556a,Technic Pin Long without Friction Ridges - Single Slot,Technic Pins,119,0,24.0,6.4,6.2,6558 32054 11214 18651 32556 39888 65249 77765
+87408,87408,Technic Pin Connector Toggle Joint Smooth Double with Axle and Pin Holes,Technic Connectors,119,0,24.0,23.6,7.2,48989
+71708,71708,Technic Beam 2 x 3 L-Shape with Quarter Ellipse Thick,Technic Beams,116,0,23.2,15.2,8.0,
+32249,32249,Technic Beam 3 x 3 L-Shape with Quarter Ellipse Thin,Technic Beams,111,0,23.2,23.2,4.0,32056
+2854,2854,Technic Engine Crankshaft Center,"Technic Steering, Suspension and Engine",110,0,15.2,8.0,7.2,
+32529,32529,Technic Pin Connector Plate with One Hole (Single on Bottom),Technic Connectors,109,0,16.0,16.0,8.0,32530 32291 32014 41678 10197 44809 69819
+85940,85940,Technic Pin Connector Double with Bar [2 Holes],Technic Beams Special,107,0,22.2,11.5,8.0,
+39793,39793,Technic Connector Beam 3 x 3,Technic Beams,106,0,24.0,23.2,8.0,60484
+48723,48723,Technic Axle Connector Hub with 4 Bars at 90°,Technic Connectors,106,0,24.0,24.0,9.6,
+2851,2851,Technic Engine Piston Round,"Technic Steering, Suspension and Engine",102,0,9.6,9.6,9.6,
+2852,2852,Technic Engine Connecting Rod,"Technic Steering, Suspension and Engine",102,0,23.5,8.0,6.4,61903
+89679,89679,Technic Panel Fairing 2 x 1 x 1,Technic Panels,93,0,15.5,8.0,7.2,
+68888,68888,"Technic Axle Connector Hub with 4 Bars at 90°, Reinforced Axle Hole",Technic Connectors,88,0,19.2,19.2,8.0,
+10288,10288,Technic Axle and Pin Connector Angled Triple [120° Offset],Technic Connectors,87,0,24.3,21.0,8.0,
+4019,4019,Technic Gear 16 Tooth with Round Holes [Old Style],Technic Gears,87,0,17.3,17.3,8.0,94925
+49283,49283,Wire Clip with Axle Hole,Technic Connectors,29,8,15.2,8.0,7.2,59443 62462 32013 32039 6536 22961 15100 6538a 24122 32126 75535

@@ -11,6 +11,7 @@ import numpy as np
 import requests
 
 import recognize as brickognize
+import recognize_local
 from boxes import COUNT, DEFAULT, REST, choose
 from chute import Aborted, ChuteError
 from recognize import FLAP, Pause, describe, recognize
@@ -47,6 +48,7 @@ STALL_SECONDS = 30  # only after the first part of a run; discs turning so long 
 UNJAM_PAUSE = 2     # seconds until they go forwards again, the turn back takes 1 s
 MAX_DROPS = 3       # tries to get a part off the flap
 ANSWERS_LOG = Path(__file__).resolve().parent / "logs" / "answers.csv"   # first three answers of every request, kept for good
+ANSWERS_LOCAL = ANSWERS_LOG.with_name("answers_local.csv")              # the same for the own model, kept apart
 CLOSE_SECOND = 0.05 # second answer so close to the first gets a line in the log. Only noted, nothing decided with it yet
 WAIT_HISTORY = 30   # last parts that decide where the chute waits for the next one
 PLACES = 16         # waiting places to choose from: every box and halfway between two
@@ -127,6 +129,7 @@ class Auto:
         self.last_stop = None   # for the page: when and how fast a change in the picture stopped the discs
         self.seconds = 0.0      # duration of the run, without the pauses
         self.started = 0.0
+        self.gaps, self.gap_seconds = 0, 0.0     # from one recognised part to the next, for the parts per minute
         self.sent = 0           # requests to Brickognize before this run
         self.run = str(time.time_ns())    # changes with every new run, so the page knows when its history is out of date
         self.ahead = None       # thread that turns the chute to the likely next box while the discs turn
@@ -147,6 +150,8 @@ class Auto:
     def _fresh(self):
         self.drops = 0          # tries with what lies on the flap now
         self.pending = None     # dropped, but the flap has not been seen empty yet
+        self.seen = 0.0         # when that part was recognised
+        self.last_seen = None   # the same for the last counted part since this start
         self.last_part = time.monotonic()
         self.asked = None       # (picture, answer) of the part on the flap, so it is not asked for twice
         self.failed = 0         # requests without an answer in a row
@@ -162,6 +167,7 @@ class Auto:
         if new:
             self.stale = False
             self.history, self.run, self.seconds, self.last_stop = [], str(time.time_ns()), 0.0, None
+            self.gaps, self.gap_seconds = 0, 0.0
             self.sent = brickognize.sent
         log.info("New run" if new else "Run continues")
         self.started, self.error = time.monotonic(), ""
@@ -202,6 +208,12 @@ class Auto:
             counts[part["bin"]] += 1
         return counts
 
+    def per_minute(self):
+        """Parts per minute from the first to the last recognised part, so without the lead-up and the wait at the end.
+
+        After Continue run it is measured again from the first part, the pause and the new lead-up do not count. None if too short."""
+        return None if self.stale or self.gap_seconds <= 20 else round(self.gaps / self.gap_seconds * 60, 1)
+
     def status(self, run="", have=0):
         """run and have: which run the page shows and how many of its parts it already has.
 
@@ -212,8 +224,11 @@ class Auto:
         return {"on": on, "step": self.step, "text": self.text, "error": self.error, "counts": self.counts(),
                 "boxes": self.boxes, "stale": self.stale,
                 "seconds": round(self.seconds + (time.monotonic() - self.started if on else 0)),
+                "per_minute": self.per_minute(),
                 "history": history[first:], "first": first, "run": self.run, "discs": self.motor.status(),
-                "chute": self.chute.status(), "last_stop": self.last_stop}
+                "chute": self.chute.status(), "last_stop": self.last_stop,
+                "recognizer": "local" if recognize_local.active(self.settings) else "brickognize",
+                "local_ok": recognize_local.available()}
 
     def _is_flat(self):
         return self.flap.us == self.settings["flat"]
@@ -225,6 +240,10 @@ class Auto:
             return
         self.history = self.history + [part]
         self.got_part = True
+        if self.last_seen is not None:
+            self.gaps += 1
+            self.gap_seconds += self.seen - self.last_seen
+        self.last_seen = self.seen
         self.catalog.add(self.run, part)
 
     def _spin(self, catch_up=False):
@@ -427,25 +446,27 @@ class Auto:
         while self.on.is_set() and time.monotonic() < end:
             time.sleep(0.1)
 
-    def _note_answer(self, photo, top, box, why):
+    def _note_answer(self, photo, top, box, why, local=False):
         """Keep the first three answers of a request with the box chosen, for good: the hourly log is gone too soon.
 
-        Shows later how often the second answer was close to the first and would have meant another box."""
+        Shows later how often the second answer was close to the first and would have meant another box.
+        Answers of the own model go to answers_local.csv, so answers.csv stays Brickognize only."""
         if top is None:
             return
         if len(top) > 1 and top[0][1] - top[1][1] < CLOSE_SECOND:
             log.info("Second answer close to the first: %s", ", ".join(f"{part} {score:.0%}" for part, score in top))
+        path = ANSWERS_LOCAL if local else ANSWERS_LOG
         try:
-            ANSWERS_LOG.parent.mkdir(exist_ok=True)
-            new = not ANSWERS_LOG.exists()
-            with ANSWERS_LOG.open("a", newline="", encoding="utf-8") as f:
+            path.parent.mkdir(exist_ok=True)
+            new = not path.exists()
+            with path.open("a", newline="", encoding="utf-8") as f:
                 out = csv.writer(f)
                 if new:
                     out.writerow(["run", "time", "photo", "box", "why", "id1", "score1", "id2", "score2", "id3", "score3"])
                 answers = [value for part, score in top for value in (part, round(score, 3))]
                 out.writerow([self.run, time.strftime("%H:%M:%S"), photo.name, "" if box is None else box, why, *answers])
         except OSError:                 # a full card must not stop the run
-            log.exception("Could not write %s", ANSWERS_LOG.name)
+            log.exception("Could not write %s", path.name)
 
     def _handle(self, watcher, jpg, img):
         if self.drops >= MAX_DROPS:
@@ -457,15 +478,20 @@ class Auto:
             return
         top = None                      # first three answers of a new request, for logs/answers.csv
         if self.asked and same(img, self.asked[0]):
-            _, photo, result = self.asked
-            log.info("Same picture as before, not asking again: %s", describe(result))
+            _, photo, result, local = self.asked
+            log.info("Same picture as before, not asking again%s: %s", " (own model)" if local else "",
+                     (recognize_local.describe if local else describe)(result))
         else:
-            self.say("recognise", "Asking Brickognize which part this is.")
+            local = recognize_local.active(self.settings)   # chosen on the page: own model or Brickognize
+            self.say("recognise", "Recognising the part (own model)." if local else "Asking Brickognize which part this is.")
             photo = self.save(jpg)
             t0 = time.monotonic()
             try:
                 top = []
-                result = recognize(jpg, top)
+                if local:
+                    result = recognize_local.recognize(jpg, top, empty=watcher.empty, view=img)
+                else:
+                    result = recognize(jpg, top)
             except Exception as e:
                 if isinstance(e, (requests.RequestException, Pause)):   # no internet or too slow: one line is enough
                     log.warning("No answer for %s after %.1f s: %s", photo.name, time.monotonic() - t0, e)
@@ -473,18 +499,20 @@ class Auto:
                     log.exception("Recognition of %s failed", photo.name)
                 self._wait_after_failure()
                 return
-            self.asked, self.failed = (img, photo, result), 0
-            log.info("Recognised %s in %.1f s: %s", photo.name, time.monotonic() - t0, describe(result))
+            self.asked, self.failed = (img, photo, result, local), 0
+            log.info("Recognised %s in %.1f s%s: %s", photo.name, time.monotonic() - t0, " (own model)" if local else "",
+                     (recognize_local.describe if local else describe)(result))
         if result is None and self.drops:
             # The flap was opened and still nothing is recognised, so only the light changed (sun, shadow).
             # Take this picture as the new empty flap, otherwise the discs would never start again.
             log.info("No part found, taking this picture as the new empty flap")
-            self._note_answer(photo, top, None, "empty flap")
+            self._note_answer(photo, top, None, "empty flap", local)
             if self.pending and not self.pending["id"]:
                 self.pending = None     # it never was a part
             watcher.accept(img)
             self._clear(watcher, img)
             return
+        seen = time.monotonic()
         box, why = choose(result, self.boxes)
         part, name, score, frame = result or ("", "Not recognised", 0, None)
         if frame and watcher.empty is not None:
@@ -492,7 +520,7 @@ class Auto:
             if extra >= EXTRA_PIXELS:
                 box, why = REST, "several parts at once"
             log.info("%d pixels outside the frame of the part (limit %d)", extra, EXTRA_PIXELS)
-        self._note_answer(photo, top, box, why)
+        self._note_answer(photo, top, box, why, local)
         with self.lock:
             if not self.on.is_set() or not self._is_flat():
                 return
@@ -512,7 +540,9 @@ class Auto:
             self.early = early and self.on.is_set()
         if self.pending and self.pending["id"] != part:
             self._count()               # the one before is gone, this is another part
+        if not self.pending:            # not for another try with the same part
+            self.seen = seen
         self.pending = {"time": time.strftime("%H:%M:%S"), "id": part, "name": name, "score": round(score, 3),
-                        "bin": box, "why": why, "photo": photo.name}
+                        "bin": box, "why": why, "photo": photo.name, "local": local}
         self.drops += 1
         self._reset(watcher.empty)      # the discs start again when the flap looks like this

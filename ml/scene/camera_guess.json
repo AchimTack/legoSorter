@@ -1,0 +1,20 @@
+{
+  "note": "Best guess, fitted 2026-12-22 to 231 photos of black 2780 pins taken with camera module v1 (no checkerboard). Recheck with v2.",
+  "sensor_mode": [1296, 972],
+  "pixel_pitch_mm": 0.0028,
+  "model": "equidistant fisheye, r = f * theta",
+  "f_px": 720,
+  "f_px_range": [660, 800],
+  "f_mm": 2.0,
+  "principal_point_px": [660, 486],
+  "v1_pupil_to_pin_axis_mm": 48,
+  "v1_scale_center_px_per_mm": 15.0,
+  "pupil_above_lens_tip_mm": 12,
+  "v2_pupil_to_floor_mm": 45,
+  "v2_scale_center_px_per_mm_at_pin_axis": 17,
+  "checks": [
+    "v1 flap floor width 37.6 mm predicted 508 px, measured ~500 px in the median photo",
+    "v1 flap wall tops predicted ~665 px apart, measured ~655 px",
+    "v1 flap floor length 49.6 mm predicted 52-54 mm from image: about 6 % off, f could be a bit higher"
+  ]
+}

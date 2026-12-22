@@ -25,7 +25,8 @@ from picamera2 import Picamera2
 from picamera2.encoders import JpegEncoder
 from picamera2.outputs import FileOutput
 
-from auto import Auto
+import recognize_local
+from auto import Auto, view
 from boxes import COUNT, REST, Catalog, choose
 from chute import Aborted, Chute, ChuteError
 from flap import Flap
@@ -246,6 +247,13 @@ def command(path, flap, motor, chute, frames, settings, auto):
             auto.stale = bool(auto.history)
             log.info("Boxes: %s", [b and b["id"] for b in boxes])
         return "Boxes saved."
+    if name == "recognizer" and arg in ("local", "brickognize"):     # works during a run too, from the next part
+        if arg == "local" and not recognize_local.available():
+            raise ValueError("No own model on the Pi (model/model.onnx), see ml/pi/install_local.sh")
+        settings["recognizer"] = arg
+        save_settings(settings)
+        log.info("Recognition: %s", arg)
+        return "Recognition: own model." if arg == "local" else "Recognition: Brickognize."
     if name == "turn":
         auto.stop()             # otherwise automatic mode would change the speed again
         disc, _, rpm = arg.partition("/")
@@ -390,9 +398,16 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
                     text = "Automatic white balance on."
                 elif self.path == "/recognise":   # without the lock, so Servo off works meanwhile
                     photo = save_photo(frames.next(), auto)
-                    result = recognize(photo.read_bytes())
+                    jpg = photo.read_bytes()
+                    if recognize_local.active(settings):
+                        empty = getattr(getattr(auto, "watcher", None), "empty", None)
+                        result = recognize_local.recognize(jpg, empty=empty, view=view(jpg) if empty is not None else None)
+                        said = "Own model: " + recognize_local.describe(result)
+                    else:
+                        result = recognize(jpg)
+                        said = "Brickognize: " + describe(result)
                     box, why = choose(result, auto.boxes)
-                    text = f"{describe(result).rstrip('.')}. Would go to {box_name(box)}: {why}."
+                    text = f"{said.rstrip('.')}. Would go to {box_name(box)}: {why}."
                 else:
                     if self.path in ("/stop", "/auto/off", "/off"):
                         chute.abort()       # at once, the lock may be held by a move of up to 25 s

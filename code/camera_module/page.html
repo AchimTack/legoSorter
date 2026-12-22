@@ -176,7 +176,8 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 <p id="reply" role="status">Keep your fingers away from discs, flap and chute.</p>
 <div class="tools" style="margin-top:24px">
 <section class="tool"><h2>Camera</h2><img class="cam" alt="Live picture of the flap">
-<p class="small">"Recognise" sends one photo to Brickognize and moves nothing.</p>
+<div class="row" role="group" aria-label="Recognition"><b>Recognition</b><button class="btn" data-r="brickognize" aria-pressed="false">Brickognize</button><button class="btn" data-r="local" aria-pressed="false">Own model</button></div>
+<p class="small">Used for the run from the next part on. "Recognise" checks one photo with it and moves nothing.</p>
 <div class="row"><button class="btn" data-a="recognise">Recognise</button><button class="btn" data-a="photo">Take photo</button>
 <button class="btn" data-a="white">Calibrate white (empty flap)</button><button class="btn" data-a="awb">Auto white balance</button></div></section>
 <section class="tool"><h2>Chute</h2><p class="small">If it does not point to the middle of a box: press "Find position", correct it with the degree buttons, then press "This is the rest box". This is kept for good.</p>
@@ -231,8 +232,9 @@ $("main").className="btn big "+(on?"stop":"primary");
 $("resume").hidden=on||a.stale||!(a.first+a.history.length);$("edit").hidden=on;$("lock").hidden=!on;$("edit").disabled=false;
 for(const li of $("steps").children)li.classList.toggle("on",on&&li.dataset.s===a.step);
 note("error",[a.error&&a.error.replace(/[.?]?$/,m=>m||"."),a.discs.error&&"Disc motor: "+a.discs.error+".",/Hall|position/.test(a.error)&&"Look for a stuck part first. The position can also be set by hand under Setup and tests."].filter(Boolean).join(" "));
+for(const b of document.querySelectorAll("[data-r]")){b.setAttribute("aria-pressed",b.dataset.r===a.recognizer);if(b.dataset.r==="local")b.disabled=a.local_ok===false}
 note("power",a.power?"Power: "+a.power+". Motors can lose steps, check the Pi's power supply and cable.":"");
-parts(a);const n=a.counts.reduce((x,y)=>x+y,0);const s=a.seconds;set("np",String(n));set("rt",Math.floor(s/60)+":"+String(s%60).padStart(2,"0"));set("pm",n&&s>20?(n/s*60).toFixed(1):"\u2013");
+parts(a);const n=a.counts.reduce((x,y)=>x+y,0);const s=a.seconds;set("np",String(n));set("rt",Math.floor(s/60)+":"+String(s%60).padStart(2,"0"));set("pm",a.per_minute==null?"\u2013":a.per_minute.toFixed(1));
 set("df",disc(a.discs.feeder));set("du",disc(a.discs.upper));set("dl",disc(a.discs.lower));set("stopfact",a.last_stop?"Discs stopped "+a.last_stop.ms+" ms after the last part was seen":"");
 const c=a.chute,known=c.mode!=="",nr=Math.round(c.angle/45)%8,off=Math.abs(c.angle-Math.round(c.angle/45)*45);
 const here=known&&!c.moving&&off<8?nr:-1;
@@ -273,6 +275,7 @@ if(r.ok){$("dlg").close();poll()}else set("de",await r.text())}catch(e){set("de"
 async function poll(){try{const r=await fetch("/status?run="+run+"&have="+hist.length,{signal:AbortSignal.timeout(8000)});show(await r.json())}
 catch(e){set("text","No connection to the Pi");if(ready)$("main").disabled=!on}}
 for(const b of document.querySelectorAll("[data-a]"))b.onclick=()=>send(b.dataset.a);
+for(const b of document.querySelectorAll("[data-r]"))b.onclick=async()=>{await send("recognizer/"+b.dataset.r);poll()};
 for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>{tab=b.dataset.t;for(const x of document.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",x===b);list()};
 $("main").onclick=()=>send(on?"auto/off":"auto/on");
 (async()=>{let url;for(;;){try{const r=await fetch("/frame?"+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;

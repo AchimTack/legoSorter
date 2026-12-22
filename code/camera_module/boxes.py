@@ -14,6 +14,7 @@ COUNT = 7
 REST = 0
 SAME = {"4459": "2780", "61332": "2780"}    # older moulds of the standard pin
 PARTS_LOG = Path(__file__).resolve().parent / "logs" / "parts.csv"     # every sorted part, kept for good
+PARTS_LOCAL = PARTS_LOG.with_name("parts_local.csv")                   # the same for the own model, kept apart
 PIN = {"id": "2780", "name": "Technic, Pin with Short Friction Ridges", "photo": ""}
 DEFAULT = [None, None, None, PIN, None, None, None]     # the first plan: pins opposite the rest box
 log = logging.getLogger("boxes")
@@ -51,7 +52,7 @@ class Catalog:
                         continue
 
     def _add(self, part, name, score, photo):
-        if not part or score < MIN_SCORE:
+        if not part or part == "other" or score < MIN_SCORE:    # "other": the own model's rest-box class
             return
         known = self.parts.setdefault(same(part), {"id": same(part), "name": name, "count": 0, "score": 0, "photo": ""})
         known["count"] += 1
@@ -59,19 +60,26 @@ class Catalog:
             known.update(score=score, photo=photo)
 
     def add(self, run, entry):
-        """Count a sorted part and write it to the log."""
-        with self.lock:
-            self._add(entry["id"], entry["name"], entry["score"], entry["photo"])
+        """Count a sorted part and write it to the log.
+
+        Parts recognised by the own model go to parts_local.csv and are not counted: parts.csv stays Brickognize only,
+        because the box choice and the real test photos of the model (ml/train/real_testset.py) rely on it."""
+        entry = dict(entry)
+        local = entry.pop("local", False)
+        path = PARTS_LOCAL if local else PARTS_LOG
+        if not local:
+            with self.lock:
+                self._add(entry["id"], entry["name"], entry["score"], entry["photo"])
         try:
-            PARTS_LOG.parent.mkdir(exist_ok=True)
-            new = not PARTS_LOG.exists()
-            with PARTS_LOG.open("a", newline="", encoding="utf-8") as f:
+            path.parent.mkdir(exist_ok=True)
+            new = not path.exists()
+            with path.open("a", newline="", encoding="utf-8") as f:
                 out = csv.writer(f)
                 if new:
                     out.writerow(["run", *entry])
                 out.writerow([run, *entry.values()])
         except OSError:                 # a full card must not stop the run
-            log.exception("Could not write %s", PARTS_LOG.name)
+            log.exception("Could not write %s", path.name)
 
     def list(self):
         """Most frequent first."""
