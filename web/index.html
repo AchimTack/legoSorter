@@ -125,7 +125,7 @@ h2{font-size:22px}#num{font-size:52px}}
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="model.js?v=4"></script>
+<script src="model.js?v=5"></script>
 <script>
 {
 const $=s=>document.getElementById(s),D=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),pol=(r,a,z)=>V(r*Math.cos(a*D),r*Math.sin(a*D),z);
@@ -145,24 +145,24 @@ let kind=KIND[0];
 const S=[
 {n:'The whole machine',short:'Overview',d:9,flow:-1,
  t:'Loose Technic parts go into the tray at the top, sorted parts come out in eight boxes at the bottom. Five printed modules stack on pegs: a feeder, two identical separators, a camera module and the sorting module. Drag to look around, or tap any part to see its name.',
- f:[['Height','446 mm'],['Motors','4 steppers, 1 servo'],['Printer','Bambu A1 mini'],['Status','First sorting run worked, feeder not printed yet']],
+ f:[['Height','456 mm'],['Motors','4 steppers, 1 servo'],['Printer','Bambu A1 mini'],['Status','First sorting run worked, new feeder not printed yet']],
  cam:[[640,-620,530],[0,-10,215]],
  l:['Chute turns to its home position','Opens the camera and reads the Hall sensor','Not used yet'],a:[1,1,0],
  c:['Start-up, shortened','On the Pi',['chute.home()      # find the magnet','img = view(camera)','if flap_is_still(img):','    empty = img   # to compare with']],
  e:[[.1,'Pi → Motors','Turn the chute until the magnet passes the Hall sensor'],[.55,'Pi','Home position found'],[.75,'Pi','Flap is empty, picture saved']]},
 {n:'Lift parts out of the pile',short:'Lift',d:6,flow:0,
- t:'The parts slide down the tray against a tilted disc. Slots in its rim are only one pin deep, so each takes one or a few small parts along and the rest rolls back. At the top they fall through a window, land on a ramp and slide onto the first cone.',
- f:[['Disc','Ø 140 mm, tilted 50°'],['Slots','8, each 26 × 8.8 mm'],['Largest part','about 24 mm long, 8 mm thick'],['Status','Designed, not printed yet']],
+ t:'The parts slide down the tray against a tilted disc. Slots in its rim take one or a few parts along and the rest rolls back. Near the top a slanted window edge lets them drop one after the other. Two ramps facing each other break the fall, so the parts slide gently onto the first cone instead of bouncing.',
+ f:[['Disc','Ø 148 mm, tilted 50°'],['Slots','12 small, 2 long'],['Tray','about 0.3 litres'],['Largest part','about 40 × 14 mm'],['Status','Simulated, not printed yet']],
  cam:[[-330,-190,600],[14,4,382]],ghost:['feedHousing'],
- l:['Feeder disc turns slowly','Will run the feeder like the cones','Idle'],a:[1,1,0],
- c:['Feeder · Raspberry Pi','Planned',['feeder.run(rpm)','# now and then a short turn back,','# so that jammed parts come free']],
+ l:['Feeder disc turns slowly','Runs the feeder in step with the upper cone','Idle'],a:[1,1,0],
+ c:['Feeder, shortened','On the Pi',['def feeder_rpm(upper_rpm):','    pocket = 360 / POCKETS','    return upper_rpm * pocket / DROP_EVERY','# now and then a short turn back,','# so that jammed parts come free']],
  e:[[.05,'Pi → Motors','Start feeder and separators'],[.3,'Motors','Feeder disc and cones turning']]},
 {n:'Pull them apart',short:'Single out',d:14,flow:0,
  t:'A turning cone carries the parts round to a curved black deflector, which pushes them out through a window. A funnel outside slides them onto the next cone. That one turns about six times faster, so parts that arrive close together end up far apart.',
- f:[['Upper cone','0.8 rpm'],['Lower cone','5 rpm'],['Funnel slopes','39° catch, 38° hand-over'],['In this animation','Faster, with less difference']],
+ f:[['Upper cone','1.2 rpm'],['Lower cone','7 rpm'],['Funnel slopes','39° catch, 38° hand-over'],['In this animation','Faster, with less difference']],
  cam:[[330,-420,375],[30,-28,275]],ghost:['feedHousing','sepHousing2','sepHousing1','funnel2','funnel1'],
  l:['Both cones keep turning','Compares each picture with the empty flap','Idle'],a:[1,1,0],
- c:['Separators, shortened','On the Pi',['SPIN_RPM = {"upper": 0.8, "lower": 5}','while flap_is_clear():','    motor.run(SPIN_RPM)','    img = view(camera)']],
+ c:['Separators, shortened','On the Pi',['SPIN_RPM = {"upper": 1.2, "lower": 7}','while flap_is_clear():','    motor.run(SPIN_RPM)','    img = view(camera)']],
  e:[[.05,'Motors','Both cones turning'],[.4,'Pi','Flap still empty'],[.8,'Pi','Flap still empty']]},
 {n:'Catch one part',short:'Catch',d:3.5,flow:1,
  t:'The last funnel drops the part onto a flap with a shallow dish inside a closed shaft. The dish centres it, and the shaft walls keep it from bouncing away. Both cones stop at once. The lower one then turns back a little, which pulls the next part away from the edge.',
@@ -252,11 +252,11 @@ const sep=[1,2].map(i=>{const g=grp('sep'+i);g.position.z=(i-1)*60+DZ;
  part('funnel'+i,geo.funnel,DG,g,`Separator ${i}: funnel to the next module`);part('drvHolder'+i,geo.driverHolder,DG,g,`Separator ${i}: driver holder`);return g});
 /* feeder: frame as in cad/feeder/feeder_build.py. FD(u uphill in the disc, t sideways, n out of the disc), z for the assembled machine */
 const FA=18.5*D,TA=50*D,FE=V(Math.cos(FA),Math.sin(FA),0),FY=V(-Math.sin(FA),Math.cos(FA),0),FU=FE.clone().multiplyScalar(Math.cos(TA)).add(V(0,0,Math.sin(TA))),FN=FE.clone().multiplyScalar(-Math.sin(TA)).add(V(0,0,Math.cos(TA)));
-const FW=(x,y,z)=>V(0,0,334+DZ+z).addScaledVector(FE,x).addScaledVector(FY,y),FD=(u,t,n)=>FW(28,0,62).addScaledVector(FU,u).addScaledVector(FY,t).addScaledVector(FN,n);
+const FW=(x,y,z)=>V(0,0,334+DZ+z).addScaledVector(FE,x).addScaledVector(FY,y),FD=(u,t,n)=>FW(5,0,62.9).addScaledVector(FU,u).addScaledVector(FY,t).addScaledVector(FN,n);
 const feedG=grp('sep3');feedG.position.z=120+DZ;
-part('feedHousing',geo.feedHousing,LIME,feedG,'Feeder: housing with tray');part('dropChute',geo.dropChute,DG,feedG,'Feeder: ramp to the first cone');part('feedMotor',geo.feedMotor,MO,feedG,'Feeder: 28BYJ-48 stepper');
-const fPiv=new THREE.Group();fPiv.userData.mod='sep3';fPiv.position.copy(FW(28,0,62));fPiv.position.z-=feedG.position.z;feedG.add(fPiv);
-const fIn=new THREE.Group();fIn.userData.mod='sep3';fIn.position.copy(fPiv.position).negate();fPiv.add(fIn);part('feedDisc',geo.feedDisc,OR,fIn,'Feeder: tilted disc with 8 slots');
+part('feedHousing',geo.feedHousing,LIME,feedG,'Feeder: housing with tray');part('dropChute',geo.dropChute,DG,feedG,'Feeder: two ramps that slow the parts down');part('feedMotor',geo.feedMotor,MO,feedG,'Feeder: 28BYJ-48 stepper');
+const fPiv=new THREE.Group();fPiv.userData.mod='sep3';fPiv.position.copy(FW(5,0,62.9));fPiv.position.z-=feedG.position.z;feedG.add(fPiv);
+const fIn=new THREE.Group();fIn.userData.mod='sep3';fIn.position.copy(fPiv.position).negate();fPiv.add(fIn);part('feedDisc',geo.feedDisc,OR,fIn,'Feeder: tilted disc with 14 slots');
 const cg=grp('cam'),sg=grp('sort');
 part('camHousing',geo.camHousing,GR,cg,'Camera module: housing');part('holder',geo.holder,0xdfe6ea,cg,'Shaft that holds the flap and servo');part('lid',geo.lid,GR,cg,'Camera module: lid');part('bracket',geo.bracket,0xdfe6ea,cg,'Servo bracket, slides in from below');part('camera',geo.camera,0x1f9a4b,cg,'NoIR camera');part('led',geo.led,0xffd27a,cg,'White 3 mm LED');
 const piv=new THREE.Group();piv.userData.mod='cam';piv.position.copy(pol(54,ALPHA,143));cg.add(piv);
@@ -273,7 +273,7 @@ bx('servo',0x4a5a66,[23,23,12],[54,-39,34],'MG90S servo (simplified)');
 const glow=new THREE.PointLight(0xffffff,0,140,1.6);glow.position.set(33,0,56);el.add(glow);
 const drvG=new THREE.Group();drvG.userData.mod='sort';drvG.rotation.z=168.5*D;sg.add(drvG);bx('drv',0x1f9a4b,[32,35,1.6],[50,0,8.8],'ULN2003 driver for the chute (simplified)',drvG);bx('drvPlug',WH,[8,14,7],[56,0,13],'ULN2003 driver: motor plug',drvG);
 sep.forEach((g,k)=>{const i=k+1,d=new THREE.Group();d.userData.mod='sep'+i;d.rotation.z=-120.5*D;g.add(d);bx('drv'+i,0x1f9a4b,[1.6,35,32],[98.5,0,252.5],`Separator ${i}: ULN2003 driver (simplified)`,d);bx('drvPlug'+i,WH,[7,14,8],[102.8,0,258],`Separator ${i}: motor plug`,d)});
-{const d=new THREE.Group();d.userData.mod='sep3';d.rotation.z=FA;feedG.add(d);bx('drv3',0x1f9a4b,[35,1.6,32],[34.5,-42.2,237],'Feeder: ULN2003 driver (simplified)',d);bx('drvPlug3',WH,[14,7,8],[34.5,-46.5,243],'Feeder: motor plug',d)}
+{const d=new THREE.Group();d.userData.mod='sep3';d.rotation.z=FA;feedG.add(d);bx('drv3',0x1f9a4b,[35,1.6,32],[42,-42.2,242],'Feeder: ULN2003 driver (simplified)',d);bx('drvPlug3',WH,[14,7,8],[42,-46.5,248],'Feeder: motor plug',d)}
 
 /* bricks */
 function merge(list){let n=0;for(const g of list)n+=g.attributes.position.count;const p=new Float32Array(n*3);let o=0;for(const g of list){p.set(g.attributes.position.array,o);o+=g.attributes.position.array.length}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.computeVertexNormals();return g}
@@ -323,14 +323,15 @@ function ride(K,t,lv,r,a0,rs=r){                          // returns time when t
  return t}
 const FL=(r,z=137.6)=>pol(r,ALPHA,z),RAD=pol(1,ALPHA,0);
 const HW={'94925':9.5,'2780':3.8,'32523':4.5,'3024':4.5};
-const slot=(q,n,r=70.3)=>FD(r*Math.cos(q*D),r*Math.sin(q*D),n),inw=q=>FU.clone().multiplyScalar(-Math.cos(q*D)).addScaledVector(FY,-Math.sin(q*D)),tang=q=>FU.clone().multiplyScalar(-Math.sin(q*D)).addScaledVector(FY,Math.cos(q*D));
-function feeder(m,id,off=0){                         // rides up in the m-th slot that passes the bottom of the tray, off = degrees within the slot
- const K=[],n=.8+(HW[id]||4),q0=170+off,w=m?172+m*7%19:176,tp=(10+45*m)/OMF;
+const slot=(q,n,r=69.3)=>FD(r*Math.cos(q*D),r*Math.sin(q*D),n),inw=q=>FU.clone().multiplyScalar(-Math.cos(q*D)).addScaledVector(FY,-Math.sin(q*D)),tang=q=>FU.clone().multiplyScalar(-Math.sin(q*D)).addScaledVector(FY,Math.cos(q*D));
+const SLOT=[213.4,0,304,360,393.4,438.7,484,540,573.4,618.7,664];   // disc angle of the slots used, about 45 degrees apart (360 and 540 are the long ones)
+function feeder(m,id,off=0){                         // rides up in slot SLOT[m], off = degrees within the slot
+ const K=[],n=.8+(HW[id]||4),q0=170+off,w=m?172+m*7%19:176,tp=(SLOT[m]-170)/OMF;
  key(K,0,slot(w,n+2+m*4),inw(w),tang(w));if(m)key(K,tp-.4,slot(w,n+2+m*4),inw(w),tang(w));
- let t=tp;for(let i=0;i<=18;i++){const q=q0-i*8;key(K,tp+i*8/OMF,slot(q,n),inw(q),tang(q))}
- t+=18*8/OMF;const y=22+off*.8;
- key(K,t+.14,FW(75,y,104),FN,FY);key(K,t+.34,FW(77,y*.8,15.5),V(0,0,1).addScaledVector(FE,-.84),FY,1);key(K,t+.56,FW(62,y*.7,2.6),V(0,0,1).addScaledVector(FE,-.84),FY);
- const p=FW(52,y*.6,0),rs=Math.hypot(p.x,p.y),a0=Math.atan2(p.y,p.x)/D;t+=.72;K.l3=t;t=ride(K,t,2,66,a0,rs);t+=.22;t=ride(K,t,1,71,-12);K.l1=t;
+ let t=tp;for(let i=0;i<=21;i++){const q=q0-i*8;key(K,tp+i*8/OMF,slot(q,n),inw(q),tang(q))}
+ t+=21*8/OMF;const y=69.3*Math.sin((q0-168)*D),nu=V(0,0,1).addScaledVector(FE,-.84),nl=V(0,0,1).addScaledVector(FE,.84),h=(HW[id]||4)*1.2;      // out of the window, down the upper ramp, back over the lower one
+ key(K,t+.12,FW(57,y,110),FN,FY);key(K,t+.32,FW(68,y,50.7+h),nu,FY,1);key(K,t+.46,FW(59,y,43+h),nu,FY);key(K,t+.6,FW(37,y,11.4+h),nl,FY,1);key(K,t+.76,FW(53,y,-2+h),nl,FY);
+ const p=FW(62,y,0),rs=Math.hypot(p.x,p.y),a0=Math.atan2(p.y,p.x)/D;t+=.92;K.l3=t;t=ride(K,t,2,66,a0,rs);t+=.22;t=ride(K,t,1,71,-12);K.l1=t;
  key(K,t+.22,FL(64,139),UP,pol(1,ALPHA+100,0),1);key(K,t+.34,FL(62,142),V(.2,0,1),pol(1,ALPHA+80,0));key(K,t+.5,FL(61),UP,pol(1,ALPHA+62,0),1);K.end=t+.5;return K}
 const tq=new THREE.Quaternion();
 function pose(K,t,o){let i=1;if(t<=K[0].t){o.position.copy(K[0].p);o.quaternion.copy(K[0].q);return}
@@ -343,7 +344,7 @@ S[2].t0=0;                                                        // set below f
 const FT=T=>cl((T-FEED0)/SCALE,0,heroF.end);
 const FOL=[[2,'3713',5],[2,'3647',-5],[3,'4519'],[4,'6558'],[5,'3024',4],[5,'6538',-4],[6,'32523'],[7,'43093'],[8,'32270'],[9,'32062'],[10,'2780']].map(([m,k,off])=>({o:brick({id:k}),K:feeder(m,k,off)}));      // two entries with the same number share a slot
 const trayG=new THREE.Group();feedG.add(trayG);
-[['2780',160,16],['32523',186,20],['94925',171,37],['43857',196,12],['6558',150,26],['4519',203,27],['3713',180,47],['3024',163,48],['2780',193,42],['32062',208,40],['43093',149,42],['32523',172,57],['94925',190,58],['3713',202,54],['4274',157,58]].forEach(([id,q,n],i)=>{const o=brick({id},trayG),f=tang(q).applyAxisAngle(inw(q),i*1.9);o.position.copy(slot(q,n));o.position.z-=feedG.position.z;o.quaternion.copy(quat(inw(q),f))});
+[['2780',160,16],['32523',186,20],['94925',171,37],['43857',196,12],['6558',150,26],['4519',203,27],['3713',180,47],['3024',163,48],['2780',193,42],['32062',208,40],['43093',149,42],['32523',172,57],['94925',190,58],['3713',202,54],['4274',157,58]].forEach(([id,q,n],i)=>{const o=brick({id},trayG),f=tang(q).applyAxisAngle(inw(q),i*1.9);o.position.copy(slot(q,n*.75));o.position.z-=feedG.position.z;o.quaternion.copy(quat(inw(q),f))});
 
 function downstream(){                                              // keyframes after the photo, in absolute time
  const K=[],t7=S[7].t0,t8=S[8].t0,phi=boxAng(kind.box),y0=62;let p0=heroF[heroF.length-1];K.push({t:S[3].t0,p:p0.p,q:p0.q});
@@ -414,7 +415,7 @@ ctl.addEventListener('start',()=>tween=null);
 let TG=[];const tip=document.createElement('div');tip.className='tag hot';tip.style.display='none';
 function tags(i){const n=kind.box,L={
  0:[['Feeder',()=>V(-92,0,382),'sep3'],['Separator 2',()=>V(-92,0,302),'sep2'],['Separator 1',()=>V(-92,0,242),'sep1'],['Camera module',()=>V(-92,0,160),'cam'],['Sorting module',()=>V(-92,0,75),'sort'],['Rest box',()=>pol(225,281,45),'sort']],
- 1:[['Tray',()=>slot(215,50,62)],['Tilted disc',()=>FD(0,0,6)],['Window',()=>FD(66,-20,0)]],
+ 1:[['Tray',()=>slot(215,50,62)],['Tilted disc',()=>FD(0,0,6)],['Window',()=>FD(66,8,0)],['Ramps',()=>FW(48,0,24)]],
  2:[['Upper cone',()=>pol(50,200,292)],['Lower cone',()=>pol(50,200,232)],['Deflector',()=>pol(62,-45,317)],['Funnel',()=>V(104,-66,254)]],
  3:[['Flap',()=>pol(86,ALPHA-8,140)]],
  4:[['Camera',()=>pol(62,ALPHA,195)],['LED',()=>pol(33,ALPHA,165)],['Raspberry Pi',()=>V(-25,-40,176)],['Servo',()=>pol(69,-52,143)]],

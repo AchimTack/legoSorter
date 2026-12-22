@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>legoSorter feeder simulation</title>
+<style>
+:root{--bg:#f3f3ef;--ink:#17181a;--mute:#6b6d70;--line:#d6d6d0;--card:#fff;--ok:#3f8f1f;--bad:#c8322a}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--ink:#ecece8;--mute:#9a9ca0;--line:#303236;--card:#1c1e21;--ok:#7ccf4f;--bad:#ff6b60}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+header,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}footer{border:0;border-top:1px solid var(--line)}
+h1{font-size:15px;margin:0;font-weight:650}select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+main{position:relative;min-height:0}canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#stats{position:absolute;left:16px;top:14px;display:grid;grid-template-columns:auto auto;gap:2px 14px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-variant-numeric:tabular-nums;max-width:min(330px,80vw)}#stats span{color:var(--mute)}#stats b{text-align:right;font-weight:600}
+#log{position:absolute;right:16px;top:14px;width:230px;max-height:60%;overflow:auto;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px}#log div{display:flex;gap:8px;padding:2px 0}#log i{font-style:normal;color:var(--mute);min-width:44px;font-variant-numeric:tabular-nums}.bad{color:var(--bad);font-weight:600}
+#bar{flex:1 1 260px;position:relative;height:30px;min-width:200px}#bar input{position:absolute;inset:0;width:100%;margin:0;accent-color:var(--ink)}#marks{position:absolute;left:8px;right:8px;bottom:-2px;height:7px}#marks i{position:absolute;width:2px;height:7px;background:var(--ok)}#marks i.b{background:var(--bad);width:3px;height:11px;bottom:0}
+@media(max-width:760px){#log{display:none}}
+</style></head><body>
+<header><h1>Feeder simulation</h1><label>Run <select id="run"></select></label><span id="views"></span><span id="shows"></span></header>
+<main><canvas id="c"></canvas><div id="stats"></div><div id="log"></div></main>
+<footer><button id="play" aria-label="Play or pause">Pause</button><select id="speed" aria-label="Playback speed"><option value=".1">0.1x</option><option value=".3">0.3x</option><option value="1" selected>1x</option><option value="3">3x</option><option value="8">8x</option><option value="25">25x</option></select><div id="bar"><input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Time"><div id="marks"></div></div><span id="time" style="font-variant-numeric:tabular-nums"></span></footer>
+<script type="module">
+import * as THREE from "./lib/three.module.js"; import { OrbitControls } from "./lib/OrbitControls.js"; import { ConvexGeometry } from "./convex.mjs";
+import { PARTS, axleHull } from "./parts.mjs"; import { cone, pieces, CURRENT } from "./disc.mjs"; import { centre, TILTQ, Zof, mesh, CAMERA_TURN } from "./machine-geometry.mjs";
+const $ = i => document.getElementById(i), EMB = window.EMBED, q = new URLSearchParams(location.search);
+const meshes = EMB ? EMB.meshes : Object.fromEntries(await Promise.all(["feeder", "separator", "camera_module"].map(async n => [n, await (await fetch(`meshes/${n}.json`)).json()])));
+const R = new THREE.WebGLRenderer({ canvas: $("c"), antialias: true, preserveDrawingBuffer: true }), S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 5, 4000); cam.up.set(0, 0, 1);
+const ctl = new OrbitControls(cam, $("c")); ctl.enableDamping = true; S.add(new THREE.HemisphereLight(0xffffff, 0x8a8d92, 2.2)); const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(-200, -300, 600); S.add(sun);
+const dark = matchMedia("(prefers-color-scheme:dark)"), bg = () => S.background = new THREE.Color(dark.matches ? 0x141517 : 0xe9e9e4); bg(); dark.onchange = bg;
+const geo = (m, z, t) => { const { v, i } = mesh(m, z, t), g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(v, 3)); g.setIndex(new THREE.BufferAttribute(i, 1)); const n = g.toNonIndexed(); n.computeVertexNormals(); return n; };
+const shell = {}; function still(k, m, z, col, op, t = 0) { const a = new THREE.Mesh(geo(m, z, t), new THREE.MeshLambertMaterial({ color: col, transparent: op < 1, opacity: op, side: THREE.DoubleSide, depthWrite: op == 1 })); a.renderOrder = op < 1 ? 5 : 0; S.add(a); (shell[k] ||= []).push(a); }
+still("Housings", meshes.feeder.Feeder_Housing, Zof.feeder, 0x7fb82a, .16); still("Chute + funnels", meshes.feeder.Drop_Chute, Zof.feeder, 0xf0a030, .55);
+for (const z of [Zof.upper, Zof.lower]) { still("Housings", meshes.separator.Housing, z, 0x9aa4ad, .13); still("Chute + funnels", meshes.separator.Funnel, z, 0x4a90d9, .35); still("Chute + funnels", meshes.separator.Deflector, z, 0xd9534a, .9); }
+still("Camera", meshes.camera_module.Flap_Holder, Zof.camera, 0x9aa4ad, .3, CAMERA_TURN); still("Camera", meshes.camera_module.Flap, Zof.camera, 0xf2f2ee, .95, CAMERA_TURN); still("Camera", meshes.camera_module.Camera, Zof.camera, 0x2a7f4f, .9, CAMERA_TURN);
+const hulls = (ps, mat) => { const g = new THREE.Group(); for (const p of ps) g.add(new THREE.Mesh(ConvexGeometry(p), mat)); return g; };
+const rot = [new THREE.Group(), new THREE.Group(), new THREE.Group()]; rot.forEach(g => S.add(g)); rot[1].position.z = Zof.upper;
+rot[1].add(hulls(cone(), new THREE.MeshLambertMaterial({ color: 0xc9cdd1 }))); rot[2].add(hulls(cone(), new THREE.MeshLambertMaterial({ color: 0xaeb4ba })));
+const q0 = new THREE.Quaternion(...TILTQ), dq = new THREE.Quaternion(), zz = new THREE.Vector3(0, 0, 1);
+let D = null, meshesP = [], ti = 0, playing = true, cache = {};
+function shapes(kind) { return PARTS[kind][3].map(([t, z, p, ax]) => { let g; if (t == "cyl") { g = new THREE.CylinderGeometry(z[0], z[0], z[1], 20); if (ax == 0) g.rotateZ(-Math.PI / 2); if (ax == 2) g.rotateX(Math.PI / 2); } else if (t == "box") g = new THREE.BoxGeometry(...z); else { const a = new THREE.BoxGeometry(z[0], 4.8, 1.8), b = new THREE.BoxGeometry(z[0], 1.8, 4.8); b.translate(...p); a.translate(...p); return [a, b]; } g.translate(...p); return [g]; }).flat().map(g => g.toNonIndexed()); }
+function geomOf(kind) { if (cache[kind]) return cache[kind]; const gs = shapes(kind), n = gs.reduce((s, g) => s + g.attributes.position.count, 0), pos = new Float32Array(3 * n), nor = new Float32Array(3 * n); let k = 0; for (const g of gs) { pos.set(g.attributes.position.array, k); nor.set(g.attributes.normal.array, k); k += g.attributes.position.array.length; } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); return cache[kind] = g; }
+async function load(name) {
+  let buf = EMB ? Uint8Array.from(atob(EMB.runs[name]), c => c.charCodeAt(0)).buffer : await (await fetch(`runs/${name}.run.gz`, { cache: "no-store" })).arrayBuffer();
+  buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let o = 4 + n;
+  const tab = new Float32Array(buf, o, 7 * h.frames); o += tab.byteLength; const ids = new Uint16Array(buf, o, h.poses); o += ids.byteLength; const pos = new Int16Array(buf.slice(o, o + 12 * h.poses));
+  meshesP.forEach(m => S.remove(m)); meshesP = h.kinds.map(k => { const m = new THREE.Mesh(geomOf(k), new THREE.MeshLambertMaterial({ color: PARTS[k][2] })); m.visible = false; S.add(m); return m; });
+  // poses of every part over time
+  const tr = h.kinds.map(() => ({ t: [], k: [] })); let k = 0; for (let f = 0; f < h.frames; f++) for (let j = 0; j < tab[7 * f + 6]; j++, k++) { const i = ids[k] & 0x7fff; tr[i].t.push(tab[7 * f]); tr[i].k.push(ids[k] & 0x8000 ? -1 : k); }
+  D = { h, tab, pos, tr, cur: tr.map(() => 0), end: tab[7 * (h.frames - 1)], start: tab[0] }; rot[0].position.set(...centre(h.disc)); rot[0].clear(); rot[0].add(hulls(pieces({ ...CURRENT, ...h.disc }), new THREE.MeshLambertMaterial({ color: 0xe8e8e4 })));
+  ti = D.start; $("marks").innerHTML = h.result.L.map(l => `<i class="${l.kinds.length > 1 ? "b" : ""}" style="left:${(l.t - D.start) / (D.end - D.start) * 100}%" title="${l.kinds.join(" + ")}"></i>`).join(""); lastN = -1;
+}
+const va = new THREE.Vector3(), vb = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(); let lastN = -1;
+function pose(k, v, qq) { const p = D.pos, o = 6 * k, x = p[o + 3] / 30000, y = p[o + 4] / 30000, z = p[o + 5] / 30000; v.set(p[o] / 50, p[o + 1] / 50, p[o + 2] / 50); qq.set(x, y, z, Math.sqrt(Math.max(0, 1 - x * x - y * y - z * z))); }
+function show(t) {
+  const { tab, h } = D; let a = 0, b = h.frames - 1; while (b - a > 1) { const m = a + b >> 1; tab[7 * m] <= t ? a = m : b = m; } const f = Math.min(1, Math.max(0, (t - tab[7 * a]) / (tab[7 * b] - tab[7 * a] || 1)));
+  rot.forEach((g, i) => { const an = tab[7 * a + 2 + i] * (1 - f) + tab[7 * b + 2 + i] * f; dq.setFromAxisAngle(zz, an); i == 0 ? g.quaternion.copy(q0).multiply(dq) : g.quaternion.copy(dq); });
+  D.tr.forEach((r, i) => { const m = meshesP[i], T = r.t; let c = D.cur[i]; if (!T.length || t < T[0]) { m.visible = false; D.cur[i] = 0; return; } if (T[c] > t) c = 0; while (c + 1 < T.length && T[c + 1] <= t) c++; D.cur[i] = c;
+    if (r.k[c] < 0) { m.visible = false; return; } m.visible = true; pose(r.k[c], va, qa); if (c + 1 < T.length && r.k[c + 1] >= 0) { const g0 = Math.max(T[c], T[c + 1] - .026), g = Math.min(1, Math.max(0, (t - g0) / (T[c + 1] - g0 || 1))); pose(r.k[c + 1], vb, qb); va.lerp(vb, g); qa.slerp(qb, g); } m.position.copy(va); m.quaternion.copy(qa); });
+  const L = h.result.L.filter(l => l.t <= t), multi = L.filter(l => l.kinds.length > 1).length, clock = tab[7 * a + 1];
+  $("time").textContent = `${t.toFixed(1)} / ${D.end.toFixed(0)} s`; $("seek").value = (t - D.start) / (D.end - D.start);
+  if (L.length != lastN || Math.random() < .2) { const r = h.result, all = r.landings; $("stats").innerHTML = [["Parts filled in", h.kinds.length], ["Fill height", Math.round(h.level) + " mm"], ["Pockets", h.disc.pockets.length], ["Degrees per pocket", h.control.dropEvery + "°"], ["Machine time", clock.toFixed(0) + " s"], ["Landings", L.length], ["Several at once", multi ? `<em class="bad" style="font-style:normal">${multi} (${Math.round(100 * multi / L.length)} %)</em>` : "0"], ["Single parts per hour", L.length > 2 ? Math.round(3600 * (L.length - multi - 1) / Math.max(1, clock - L[0].clock)) : "–"]].map(([x, y]) => `<span>${x}</span><b>${y}</b>`).join(""); }
+  if (L.length != lastN) { lastN = L.length; $("log").innerHTML = "<strong>Landed on the flap</strong>" + L.slice(-40).reverse().map(l => `<div class="${l.kinds.length > 1 ? "bad" : ""}"><i>${l.t.toFixed(0)} s</i>${l.kinds.join(" + ")}</div>`).join(""); }
+}
+const VIEWS = { Machine: [[-360, -330, 330], [0, 0, 90]], Hopper: [[260, -60, 420], [0, 0, 190]], Chute: [[-120, -330, 230], [-50, 0, 145]], "Upper spreader": [[-60, 170, 330], [-10, 0, 80]], "Lower spreader": [[-120, 330, 110], [-20, 40, 40]], Flap: [[-190, 230, 10], [-40, 50, -40]] };
+for (const [n, [p, t]] of Object.entries(VIEWS)) { const b = document.createElement("button"); b.textContent = n; b.onclick = () => { cam.position.set(...p); ctl.target.set(...t); }; $("views").append(b, " "); } $("views").firstChild.click(); if (q.get("view")) [...$("views").children].find(b => b.textContent == q.get("view"))?.click();
+for (const n of Object.keys(shell)) { const b = document.createElement("button"); b.textContent = n; b.setAttribute("aria-pressed", true); b.onclick = () => { const v = !shell[n][0].visible; shell[n].forEach(m => m.visible = v); b.setAttribute("aria-pressed", v); }; $("shows").append(b, " "); }
+const names = EMB ? Object.keys(EMB.runs) : await (await fetch("runs/index.json", { cache: "no-store" })).json(); $("run").innerHTML = names.map(n => `<option value="${n}">${EMB?.titles?.[n] || n.replaceAll("_", " ")}</option>`).join(""); if (names.includes(q.get("run"))) $("run").value = q.get("run");
+$("run").onchange = () => load($("run").value); $("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; }; $("seek").oninput = e => { ti = D.start + e.target.value * (D.end - D.start); D && show(ti); };
+addEventListener("keydown", e => { if (e.code == "Space" && e.target == document.body) { e.preventDefault(); $("play").click(); } });
+await load($("run").value); if (q.get("t")) { ti = +q.get("t"); playing = !q.has("pause"); $("play").textContent = playing ? "Pause" : "Play"; } let w = 0; window.goto = t => { ti = t; playing = false; $("play").textContent = "Play"; };
+R.setAnimationLoop(now => { const dt = Math.min(.1, (now - w) / 1000); w = now; const c = $("c"), W = c.clientWidth, H = c.clientHeight, pr = Math.min(2, devicePixelRatio); if (c.width != (W * pr | 0) || c.height != (H * pr | 0)) { R.setPixelRatio(pr); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); } if (playing) { ti += dt * $("speed").value; if (ti > D.end) ti = D.start; } show(ti); ctl.update(); R.render(S, cam); });
+</script></body></html>

@@ -22,6 +22,7 @@ def load(mod):
     assert len(names)==len(L),(mod,names,len(L))
     return dict(zip(names,L))     # gleiche Reihenfolge wie im STEP
 with ThreadPoolExecutor() as ex: M=dict(zip(("separator","feeder","camera_module","sorter"),ex.map(load,("separator","feeder","camera_module","sorter"))))
+M["camera_module"]["LED"]=trimesh.util.concatenate([M["camera_module"].pop(n) for n in ("LED_1","LED_2")])     # ein Teil in index.html
 out={}
 def take(mod,z,rot,**names):
     T=trimesh.transformations.rotation_matrix(np.radians(rot),[0,0,1]); T[2,3]=z

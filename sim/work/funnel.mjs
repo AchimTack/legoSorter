@@ -1,0 +1,6 @@
+// single parts through the funnel between the spreaders: how many rest longer than 3 s, and where
+import { Machine } from "../machine.mjs"; import { readMeshes } from "../io.mjs"; import { PARTS } from "../parts.mjs";
+const ph = JSON.parse(process.argv[2] || "{}"); await Machine.init(); const meshes = readMeshes(); delete meshes.camera_module; const names = Object.keys(PARTS), kinds = []; for (let i = 0; i < 160; i++) kinds.push(names[i % names.length]);
+const m = new Machine({ meshes, kinds, phys: { exitZ: -34, ...ph }, seed: 3 }); m.mode = "run"; m.spin(0, 0, 7); const W = Date.now(); let n = 0, st = [], T = [];
+for (let i = 0; i < m.n && Date.now() - W < 28000; i++) { const a = (82 + 24 * m.rnd()) * Math.PI / 180, r = 100; m.put(i, [r * Math.cos(a), r * Math.sin(a), 60 + 26]); m.stage[i] = 4; const t0 = m.t; while (m.t - t0 < 3 && m.stage[i] == 4) m.advance(); n++; if (m.stage[i] == 4) { const q = m.body[i].translation(); st.push(`${kinds[i]} r${Math.hypot(q.x, q.y).toFixed(0)} az${(Math.atan2(q.y, q.x) * 57.3).toFixed(0)} z${(q.z - 60).toFixed(0)}`); } else T.push(m.t - t0); if (m.stage[i] < 8) m.store(i, 8); }
+T.sort((a, b) => a - b); console.log(JSON.stringify(ph), "n", n, "stuck", st.length, "median s", T[T.length >> 1]?.toFixed(2), "p90", T[T.length * .9 | 0]?.toFixed(2), st.slice(0, 5).join("; "));

@@ -30,10 +30,22 @@ DIRECTION = {"feeder": -1, "upper": -1, "lower": -1}
 # The gap must be longer than the way the lower disc still turns after a part was seen, about 0.5 s (estimate).
 # Worst case, two 8 mm parts (1 x 1) at 1.2 : 7 rpm: gap 39 mm, way 31 mm. At 1 : 5 it was 32 mm and 22 mm,
 # with 3 of 19 landings having two parts (2026-12-20).
-# The feeder has 8 pockets. At 0.5 rpm and 15 degrees back every 90 it brought about 3 parts per minute of turning (2026-12-20).
-# It also goes on while the other discs wait for the flap, but by one pocket at most: two pockets must never be emptied onto the
-# same spot of the upper disc. 0 = run without the feeder.
-SPIN_RPM = {"feeder": 0.9, "upper": 1.2, "lower": 7}
+# The feeder is coupled to the upper disc: it turns only while the upper disc turns, at a fixed ratio, so the upper disc always
+# turns DROP_EVERY degrees from one pocket to the next. Until 2026-12-21 it ran on at 0.9 rpm while the upper disc waited:
+# in the run of 21:00 the upper disc turned only 60 % of the time, 36 degrees per pocket on average, but after two waits
+# with a short turn between them two pockets could land a few mm apart and reach the camera together.
+POCKETS = 8                 # pockets of the printed feeder disc; 12 for the 12-pocket disc (2026-12-21), its speed follows by itself
+DROP_EVERY = 36             # degrees of the upper disc between two pockets (53 mm at the rim). 36 = the same pockets per minute
+                            # as in the run of 2026-12-21 21:00. Smaller = more parts, but closer together
+
+
+def feeder_rpm(upper_rpm):
+    """Feeder speed that goes with this speed of the upper disc. 0 if the upper disc stands or turns back."""
+    return round(max(upper_rpm, 0) * 360 / POCKETS / DROP_EVERY, 3)
+
+
+UPPER_RPM = 1.2
+SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 1.5 with 8 pockets
 BACK_OFF = 10               # degrees the lower disc turns back after a part was seen, pulls the next one away from the edge
 # Against jams the feeder turns back now and then and quickly forwards again, so it loses only about 5 s and no pocket.
 # If possible it does this while the other discs wait anyway. The Pi cannot notice a blocked motor, so it does this always.
@@ -41,7 +53,15 @@ SHAKE_AFTER = 90            # degrees forwards, from then on it uses the next wa
 SHAKE_LATEST = 180          # degrees forwards, then it does not wait any longer
 SHAKE_BACK = 45             # degrees back. 15 was not enough, pins stuck end-first in a pocket were carried up as a bundle
 SHAKE_RPM = 3
-FEED_ON = 45                # degrees the feeder goes on while the other discs wait, one pocket
+# A long gap between parts may mean a part jams at the edge of the upper or lower disc: then both turn back a little.
+UNJAM_BACK = 30             # degrees back for the upper and lower disc
+UNJAM_RPM = 5               # 30 degrees take 1 s
+# Long gaps: after so many seconds of turning without a part the upper disc goes faster until the next part comes.
+# Its parts need most of a turn to the outlet, so it is the store; the feeder is too far away to help quickly.
+# In the run of 2026-12-21 21:00 (182 parts) the discs turned 3.7 s median until the next part, but 25 % over 6.8 s and 10 % over 10.6 s.
+CATCH_UP_AFTER = 6
+CATCH_UP_RPM = 1.8          # upper; lower stays at 7, so touching parts get 4 x 8 mm less gap than at 1.2 (more double landings possible).
+                            # The feeder goes faster with it (feeder_rpm), the pockets stay DROP_EVERY apart
 
 STEPS_PER_REV = 4096        # half-steps, nominal
 MAX_RPM = 10
@@ -126,20 +146,30 @@ class Separators:
         self.run(dict.fromkeys(self.discs, 0), reason)
 
     def wait(self, reason=""):
-        """Stop the upper and lower disc. The feeder goes on by one pocket at most and uses the time to turn back."""
+        """Stop the upper and lower disc and the feeder with them, so no pocket lands on a standing upper disc.
+
+        If the feeder is due to turn back against jams, it does that now and stops by itself afterwards, where it was."""
         with self._changed:
-            self.run({"upper": 0, "lower": 0}, reason)
             feeder = self.discs["feeder"]
-            if feeder.rpm > 0:
-                feeder.left = steps(FEED_ON)
-                if feeder.ahead >= steps(SHAKE_AFTER):
-                    self._shake(feeder)
+            if feeder.rpm > 0 and not (feeder.back or feeder.again) and feeder.ahead >= steps(SHAKE_AFTER):
+                self._shake(feeder)
+            shaking = feeder.rpm > 0 and bool(feeder.back or feeder.again)
+            self.run({"upper": 0, "lower": 0} if shaking else {"feeder": 0, "upper": 0, "lower": 0}, reason)
+            if shaking:
+                feeder.left = 0     # no step forwards after turning back and forwards again
 
     def back_off(self):
         """Turn the lower disc back a little. Returns at once, the disc stops by itself."""
         with self._changed:
             self.run({"lower": -SPIN_RPM["lower"]}, "back off")
             self.discs["lower"].left = steps(BACK_OFF)
+
+    def unjam(self, reason=""):
+        """Stop the feeder, turn the upper and lower disc back a little. Returns at once, the discs stop by themselves."""
+        with self._changed:
+            self.run({"feeder": 0, "upper": -UNJAM_RPM, "lower": -UNJAM_RPM}, reason or "unjam")
+            for name in ("upper", "lower"):
+                self.discs[name].left = steps(UNJAM_BACK)
 
     def status(self):
         with self._changed:
@@ -176,6 +206,10 @@ class Separators:
         if now < disc.due:
             return
         disc.late = max(disc.late, now - disc.due)
+        if disc.left is not None and disc.left <= 0 and not (disc.back or disc.again):
+            disc.rpm, disc.left = 0, None
+            lgpio.group_write(self.chip, disc.leader, 0)
+            return
         rpm, shaking = self._speed(disc)
         disc.phase = (disc.phase + (disc.direction if rpm > 0 else -disc.direction)) % 8
         lgpio.group_write(self.chip, disc.leader, SEQ[disc.phase])

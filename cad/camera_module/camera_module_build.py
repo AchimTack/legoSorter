@@ -23,10 +23,12 @@ YW=21.6; T=2.         # Seitenwand innen, Wandstaerke
 LENS_X=57.5; LENS_D=22.; LENS_Z=LID-28   # Objektiv: Mitte, Durchmesser, Spitze
 PCB_X=LENS_X-3.7; PCB_Z=LID-4.2          # Kameraplatine 25 x 30: Mitte, Unterseite
 RAMP=60.; RAMP_P=(84.7,60.)              # Einlauframpe: Neigung, Punkt auf der Flaeche
-# Eine LED 3 mm, vorverdrahtet (PATIKIL, 3-6 V, 20 mA): mittig in der inneren Wand, waagerecht nach aussen
-LED_Z=56.; LED_BORE=3.2; LED_SEAT=4.6; LED_REAR=6.6   # Hoehe; Bohrung; Laenge bis zum Bund; hinten fuer den Schrumpfschlauch
-LED_IN=2.5            # so weit liegt die Spitze hinter der Wandflaeche, damit die Kamera nicht direkt hineinsieht
-LED_XB=24.            # Hinterkante des Blocks
+# Zwei LEDs 3 mm, vorverdrahtet (PATIKIL, 3-6 V, 20 mA): in der inneren Wand neben dem Objektiv, schraeg nach oben.
+# Sie beleuchten Decke und Waende, auf die Klappe faellt nur gestreutes Licht. Bis 2026-12-22: eine LED, y 0, z 56, waagerecht
+LED_Y=15.5; LED_Z=62.; LED_TILT=45.      # seitlich +/-; Austritt an der Wandflaeche (ueber der Objektivspitze); Neigung (45 druckt ohne Stuetzen)
+LED_BORE=3.2; LED_SEAT=4.6; LED_REAR=6.6 # Bohrung; Laenge bis zum Bund; hinten fuer den Schrumpfschlauch
+LED_IN=2.5            # so weit liegt die Spitze hinter der Wandflaeche (laengs der Bohrung)
+LED_BLOCK=12.; LED_W=10.                 # Blocklaenge laengs der Bohrung ab Wandflaeche; Blockbreite
 
 C=[]
 def c(cmd,**p): C.append({"command":cmd,"params":p})
@@ -151,11 +153,16 @@ for i,(x,z) in enumerate(((47.5,67),(60.5,67),(47.5,79),(60.5,79))):   # M3x10 S
     cyl(f"Bracket_Screw_{i+1}",3.4,6,L(x,-38,z),EY,"cut",SV)
     cone(f"Bracket_Screw_Head_{i+1}",3.4,1.7,1.7,L(x,-37,z),EY,"cut",SV)
     cyl(f"Bracket_Pilot_{i+1}",2.5,9,L(x,-34,z),EY,"cut",D)
-# LED-Halter aussen an der inneren Wand, oben 45 Grad (Halter wird kopfueber gedruckt)
-XW=35.5; XF=XW-LED_IN-LED_SEAT           # Wandflaeche im Schacht; Absatz fuer den Bund
-ext("LED_Block",side(5),[(33.9,LED_Z-5),(33.9,LED_Z+6+33.9-LED_XB),(LED_XB,LED_Z+6),(LED_XB,LED_Z-5)],10,"join",D)
-cyl("LED_Bore",LED_BORE,XW-XF+2,L(XF-1,0,LED_Z),EX,"cut",D)
-cyl("LED_Rear",LED_REAR,XF-LED_XB+1,L(LED_XB-1,0,LED_Z),EX,"cut",D)
+# LED-Halter aussen an der inneren Wand, laengs der Bohrung geneigt (Halter wird kopfueber gedruckt)
+XW=35.5; ca,sa=cos(radians(LED_TILT)),sin(radians(LED_TILT)); lt=LED_IN+LED_SEAT   # Wandflaeche im Schacht; Absatz fuer den Bund
+lp=lambda t,n=0:(XW+t*ca-n*sa,LED_Z+t*sa+n*ca)            # (x,z): t laengs der Bohrung ab Wandflaeche, n quer nach oben
+lw=lambda n:(33.9,lp((33.9-XW+n*sa)/ca,n)[1])            # wo die Blockkante die Wand trifft
+LA=r5([ca*ct,ca*st,sa]); LEDP=lambda t,k:L(lp(t)[0],k*LED_Y,lp(t)[1])
+for i,k in enumerate((1,-1)):
+    h=LED_W/2
+    ext(f"LED_Block_{i+1}",side(k*LED_Y+h),[lw(h),lp(-LED_BLOCK,h),lp(-LED_BLOCK,-h),lw(-h)],LED_W,"join",D)
+    cyl(f"LED_Bore_{i+1}",LED_BORE,lt+4,LEDP(-lt-1,k),LA,"cut",D)
+    cyl(f"LED_Rear_{i+1}",LED_REAR,LED_BLOCK-lt+3,LEDP(-LED_BLOCK-3,k),LA,"cut",D)
 # Kamera: Platine liegt auf den Ecken, zwei Federarme rasten ueber den Rand
 z0=PCB_Z-.1; hx,hy=12.9,15.4
 box("Camera_Recess",PCB_X-hx,PCB_X+hx,-hy,hy,z0,LID+1,"cut",D)
@@ -181,10 +188,11 @@ P="Camera"
 box("Camera_PCB",PCB_X-12.5,PCB_X+12.5,-15,15,PCB_Z,PCB_Z+1.6,"new",body=P)
 cyl("Camera_Lens",LENS_D,PCB_Z-LENS_Z+.5,L(LENS_X,0,LENS_Z),Z,"join",P)
 box("Camera_Heatsink",LENS_X-5,LENS_X+5,-5.4,5.4,PCB_Z+1,PCB_Z+8.2,"join",P)
-LEDS=["LED"]
-cyl("LED_Lens",3,LED_SEAT,L(XF,0,LED_Z),EX,"new",body="LED")
-cyl("LED_Flange",3.8,1.2,L(XF-1.2,0,LED_Z),EX,"join","LED")
-cyl("LED_Wires",5.4,8,L(XF-9,0,LED_Z),EX,"join","LED")
+LEDS=["LED_1","LED_2"]
+for b,k in zip(LEDS,(1,-1)):
+    cyl(b+"_Lens",3,LED_SEAT,LEDP(-lt,k),LA,"new",body=b)
+    cyl(b+"_Flange",3.8,1.2,LEDP(-lt-1.2,k),LA,"join",b)
+    cyl(b+"_Wires",5.4,8,LEDP(-lt-9,k),LA,"join",b)
 c("appearance.assign",bodies=[P],color="#2a7f4f"); c("appearance.assign",bodies=LEDS,color="#ffd27a")
 c("appearance.assign",bodies=[D],color="#e8e8e4"); c("appearance.assign",bodies=[SV],color="#5b9bd5"); c("appearance.assign",bodies=[F],color="#f0a030"); c("appearance.assign",bodies=[G],color="#8a9097")
 c("body.print_face",body=D,point=L(48,-29,LID)); c("body.print_face",body=SV,point=L(45,-33,50)); c("body.print_face",body=F,point=L(60,0,30+DZ)); c("body.print_face",body="Lid",point=L(60,-30,LID+3)); c("body.print_face",body=G,point=r5([*pol(82,40),0]))

@@ -56,10 +56,11 @@ def prepare(jpg):
     return out.getvalue()
 
 
-def recognize(jpg):
+def recognize(jpg, top=None):
     """Return (part_id, name, score, frame) of the best match, or None if there is none.
 
-    frame is (left, top, right, bottom) of the part in the flap area, or None. With several parts it holds only one."""
+    frame is (left, top, right, bottom) of the part in the flap area, or None. With several parts it holds only one.
+    top: a list that gets (part_id, score) of the first three answers, also when the flap counts as empty."""
     global _next, sent
     picture = prepare(jpg)
     with _one:
@@ -80,6 +81,8 @@ def recognize(jpg):
     r.raise_for_status()
     answer = r.json()
     items = answer["items"]
+    if top is not None:
+        top.extend((item["id"], item["score"]) for item in items[:3])
     if not items:
         return None
     if items[0]["id"] in EMPTY_FLAP:

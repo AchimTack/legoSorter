@@ -3,11 +3,13 @@
 Position 0 is where the sensor sees the magnet. The rest box is offset degrees further, set once from the page.
 It takes the shorter way. After a move backwards it ends with a short piece forwards, so the play of the gear is always on the
 same side. Each time it passes the magnet it checks its position, and corrects it when going forwards. If it has not passed the
-magnet for CHECK_EVERY moves, it takes the way past it. Without a working sensor the position can be set by hand, then it
+magnet for CHECK_EVERY moves, the next move that may take longer (check=True, while no part waits) takes the way past it;
+after CHECK_LIMIT moves any move does. A move with check=True also gives way when interrupt() is called. Without a working sensor the position can be set by hand, then it
 never crosses position 0, so that a small error per turn does not add up.
 
 Only one thread may move it at a time. abort() may be called from any thread.
 """
+import functools
 import logging
 import threading
 import time
@@ -17,12 +19,13 @@ import lgpio
 from sorter_test import HALL, PINS, SEQ, STEPS_PER_REV
 
 RPM = 14                    # full speed. On 2026-12-20, 24 moves each at 10, 12, 14 and 16 lost no steps (empty chute). Go back if it does
-START_RPM = 4               # speed at the start and end of a move
-RAMP = 150                  # steps from one to the other, 13 degrees
+START_RPM = 6               # speed at the start and end of a move. Was 4 (2026-12-21); go back if "lost its position" shows up
+RAMP = 120                  # steps from one to the other, 11 degrees. Was 150. Both together: 45 degrees about 0.1 s faster
 SAME = 5                    # so many equal readings count as a change of the sensor
 TOLERANCE = 80              # steps (7 degrees) the magnet may be off before it counts as lost steps
 PLAY = 57                   # steps (5 degrees) it goes too far when turning backwards, then forwards again. Estimate
-CHECK_EVERY = 8             # moves without passing the magnet until it makes a detour to it
+CHECK_EVERY = 8             # moves without passing the magnet until a move with check=True makes a detour to it
+CHECK_LIMIT = 30            # moves without passing the magnet until any move makes the detour
 log = logging.getLogger("chute")
 
 
@@ -34,6 +37,10 @@ class Aborted(Exception):
     pass
 
 
+class Interrupted(Aborted):
+    """A move that may give way stopped early, because a part is waiting. The position is still known."""
+
+
 class Chute:
     def __init__(self, offset=0):
         self.offset = offset        # degrees from the magnet to the middle of the rest box
@@ -41,6 +48,8 @@ class Chute:
         lgpio.gpio_claim_input(self.chip, HALL, lgpio.SET_PULL_UP)
         lgpio.group_claim_output(self.chip, list(PINS), [0, 0, 0, 0])
         self._abort = threading.Event()
+        self._interrupt = threading.Event()
+        self._yielding = False      # the present move gives way to interrupt()
         self.mode = ""              # "" = position unknown, "sensor" or "hand"
         self.pos = 0                # steps forwards from position 0
         self.rev = STEPS_PER_REV    # steps per turn, measured when homing
@@ -71,14 +80,21 @@ class Chute:
     def abort(self):
         self._abort.set()
 
+    def interrupt(self):
+        """Stop a move with check=True early, from any thread. Other moves go on. Undo with allow()."""
+        self._interrupt.set()
+
     def allow(self):
         """Permit moves again after abort()."""
         self._abort.clear()
+        self._interrupt.clear()
 
     def _step(self, direction, left=RAMP):
         """One step, left = steps still to go. Returns "on" or "off" when the magnet appeared or went away."""
         if self._abort.is_set():
             raise Aborted("Chute stopped")
+        if direction > 0 and self._yielding and self._interrupt.is_set():   # never in the middle of a move back, the play would be wrong
+            raise Interrupted("Chute gave way")
         # Count from the real time of the last step, so a late step is never followed by fast ones.
         time.sleep(max(0, self._due - time.monotonic()))
         rpm = START_RPM + (RPM - START_RPM) * max(0, min(self._done, left, RAMP)) / RAMP
@@ -154,26 +170,61 @@ class Chute:
                 self._step(1 if steps > 0 else -1, left)
         self._coils(work)
 
-    def go(self, share):
-        """Turn to a share of a full turn from the rest box, for example 0.5 for the box opposite."""
+    def go(self, share, check=False):
+        """Turn to a share of a full turn from the rest box, for example 0.5 for the box opposite.
+
+        check: no part waits for this move, so it may take the detour past the magnet and gives way to interrupt()."""
         if not self.mode:
             raise ChuteError("Chute position unknown, home it first")
         if self.target == share:
             return
         def work():
             self.target = None
-            self._travel(self._goal(share))
+            if check and self._interrupt.is_set():
+                raise Interrupted("Chute gave way before it started")
+            self._travel(self._goal(share), check)
             self.target = share
         t0 = time.monotonic()
+        self._yielding = check
         try:
             self._coils(work)
+        except Interrupted:
+            log.info("Chute gave way after %.1f s, at %.0f degrees", time.monotonic() - t0, self.status()["angle"])
+            raise
         except ChuteError as e:     # lost steps: find the magnet again and go on
             log.warning("%s Looking for the position again.", e)
             self.home()
             self._coils(work)
+        finally:
+            self._yielding = False
         log.info("Chute at %.0f degrees after %.1f s", share * 360, time.monotonic() - t0)
 
-    def _travel(self, goal):
+    @staticmethod
+    @functools.lru_cache(maxsize=512)
+    def _seconds(steps):
+        """Time of one run of steps with the ramp at both ends, without the time Python needs per step."""
+        return sum(60 / ((START_RPM + (RPM - START_RPM) * max(0, min(i, steps - i, RAMP)) / RAMP) * STEPS_PER_REV)
+                   for i in range(steps))
+
+    def estimate(self, share, start=None):
+        """Seconds a move to share would take from start (a share too, default: where the chute is), as go() would do it.
+
+        Leaves out the detour past the magnet. About 0.1 s less than measured on the Pi."""
+        if not self.mode:
+            return 0.0
+        pos = self.pos if start is None else self._goal(start)
+        goal = self._goal(share)
+        if self.mode == "hand":
+            return self._seconds(abs(goal - pos)) + 0.15 if goal != pos else 0.0
+        back = (pos - goal) % self.rev
+        forward = self.rev - back
+        if not back:
+            return 0.0
+        if back + 2 * PLAY < forward:
+            return self._seconds(back + PLAY) + 0.05 + self._seconds(PLAY) + 0.15
+        return self._seconds(forward) + 0.15
+
+    def _travel(self, goal, check=False):
         if self.mode == "hand":
             while self.pos != goal:
                 self._step(1 if goal > self.pos else -1, abs(goal - self.pos))
@@ -184,7 +235,7 @@ class Chute:
         back = (self.pos - goal) % self.rev
         forward = self.rev - back
         use_back = back + 2 * PLAY < forward
-        if self.unchecked > CHECK_EVERY:        # only one of the two ways passes the magnet
+        if self.unchecked > (CHECK_EVERY if check else CHECK_LIMIT):     # only one of the two ways passes the magnet
             use_back = goal > self.pos
         if back and use_back:
             self._backward(self.pos - back - PLAY)

@@ -1,8 +1,10 @@
 """Sorting run: turn the feeder and both discs until a part lands on the flap, stop them, recognise it, turn the chute, drop it, start again."""
+import csv
 import logging
 import threading
 import time
 from collections import Counter
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -12,7 +14,7 @@ import recognize as brickognize
 from boxes import COUNT, DEFAULT, REST, choose
 from chute import Aborted, ChuteError
 from recognize import FLAP, Pause, describe, recognize
-from separator import SPIN_RPM
+from separator import CATCH_UP_AFTER, CATCH_UP_RPM, SPIN_RPM, feeder_rpm
 
 # Measured on 2026-12-17: camera noise stays at 8 grey levels or less, a blue plate differs by about 125.
 MIN_DIFF = 15       # grey levels a pixel must differ to count as changed
@@ -29,17 +31,25 @@ SAME_PIXELS = 500   # about 3 x 3 mm
 BOTTOM_EDGE = 12    # rows (at half size) left out at the bottom: the gap below the flap looks different when the chute turns
 STILL_SECONDS = 0.5 # so long without a change = nothing moves. With 0.3, 2 of 22 parts still rolled in the photo (2026-12-20)
 STILL_FRAMES = 4    # and at least so many pictures, in case the camera is slow
-OPEN_SECONDS = 0.5  # how long the flap stays open
-EARLY_SECONDS = 0.7 # the discs start again when the flap closes. So long after that the picture must show the empty flap, or they stop
-LEAVE_SECONDS = 0.4 # so long after the flap closed the chute may move, the part must have left it
+OPEN_SECONDS = 0.35 # how long the flap stays open. Was 0.5: in 175 parts (2026-12-21 21:00) not one needed a second try
+EARLY_SECONDS = 0.7 # the discs start again when the flap starts closing. So long after it is closed the picture must show the empty flap, or they stop
+LEAVE_SECONDS = 0.85    # so long after the flap closed the chute may move, the part must have left it. Was 0.4 with the slower
+                        # drop (1.1 s); 0.85 keeps the same 1.5 s from the start of the tilt
 OPEN_AGAIN = 1.0    # the same for the next tries, if the part did not slide off
 RETRY_SECONDS = (5, 15, 60, 120, 300)   # pauses after failed requests in a row, then the run ends
 FRAME_TIMEOUT = 1   # seconds without a camera picture until the discs stop, they must never turn unseen
 log = logging.getLogger("auto")
 BLOCKED = "A part is stuck on the flap. Take it away, then the run goes on."
-IDLE_END = 300      # seconds without a part until the run ends by itself. The first part takes up to about 2.5 minutes
+IDLE_END = 60       # seconds without a part until the run ends by itself
+FIRST_END = 180     # the same before the first part after a start. It takes up to about 2.5 minutes
                     # from the hopper to the flap: feeder half a turn, upper disc almost a whole one (calculated)
+STALL_SECONDS = 30  # only after the first part of a run; discs turning so long without a part: maybe a jam, the discs stop and turn back a little (separator.unjam)
+UNJAM_PAUSE = 2     # seconds until they go forwards again, the turn back takes 1 s
 MAX_DROPS = 3       # tries to get a part off the flap
+ANSWERS_LOG = Path(__file__).resolve().parent / "logs" / "answers.csv"   # first three answers of every request, kept for good
+CLOSE_SECOND = 0.05 # second answer so close to the first gets a line in the log. Only noted, nothing decided with it yet
+WAIT_HISTORY = 30   # last parts that decide where the chute waits for the next one
+PLACES = 16         # waiting places to choose from: every box and halfway between two
 
 
 def view(jpg):
@@ -123,6 +133,7 @@ class Auto:
         self.ahead_error = None
         self._reset()
         self._fresh()
+        self.got_part = False   # no part since this start yet, so the run waits FIRST_END instead of IDLE_END
         threading.Thread(target=self._run, daemon=True).start()
 
     def say(self, step, text):
@@ -141,6 +152,7 @@ class Auto:
         self.failed = 0         # requests without an answer in a row
         self.closed = 0.0       # when the flap closed after the last drop
         self.early = False      # the discs turn already, but the flap has not been seen empty yet
+        self.unjammed = 0.0     # when the discs last turned back because no part came
 
     def start(self, new=True):
         """Start a new run, or go on with the last one. The flap must be empty."""
@@ -156,6 +168,7 @@ class Auto:
         self.say("home", "Starting. Keep the flap empty.")
         self._reset()
         self._fresh()
+        self.got_part = False
         self.chute.allow()
         self.on.set()
 
@@ -211,13 +224,17 @@ class Auto:
         if part is None:
             return
         self.history = self.history + [part]
+        self.got_part = True
         self.catalog.add(self.run, part)
 
-    def _spin(self):
-        """Turn the feeder and both discs, unless the mode was switched off or the flap moved meanwhile."""
+    def _spin(self, catch_up=False):
+        """Turn the feeder and both discs, unless the mode was switched off or the flap moved meanwhile.
+
+        catch_up: no part for a while, the upper disc and the feeder go faster (back to normal when the discs stop for the next part)."""
+        speeds = {**SPIN_RPM, "feeder": feeder_rpm(CATCH_UP_RPM), "upper": CATCH_UP_RPM} if catch_up else SPIN_RPM
         with self.lock:
-            if self.on.is_set() and self._is_flat() and self.motor.rpm != SPIN_RPM:
-                self.motor.run(SPIN_RPM, "flap is clear")
+            if self.on.is_set() and self._is_flat() and self.motor.rpm != speeds:
+                self.motor.run(speeds, f"no part for {CATCH_UP_AFTER} s, catching up" if catch_up else "flap is clear")
 
     def _run(self):
         while True:
@@ -249,22 +266,36 @@ class Auto:
                 self.say("home", "Looking for the start position of the chute.")
                 self.chute.home()
 
-    def _likely(self):
-        """The box most of the last parts went to, the rest box if in doubt."""
-        counts = Counter(part["bin"] for part in self.history[-20:])
-        return max(counts, key=lambda box: (counts[box], box == REST), default=REST) if len(self.history) >= 5 else REST
+    def _waiting_place(self):
+        """Where the chute waits for the next part: the place from which the move to the next box takes the least time on
+        average, after the boxes of the last parts. It may lie between two boxes. The rest box until there are a few parts.
+
+        Before 2026-12-21 it waited at the box most of the last parts went to: mostly the rest box, so the
+        63 % chosen parts needed a move each (1.0 s of standstill per part on average)."""
+        if len(self.history) < 5:
+            return REST / (COUNT + 1)
+        counts = Counter(part["bin"] for part in self.history[-WAIT_HISTORY:])
+        places = [i / PLACES for i in range(PLACES)]
+
+        parts = sum(counts.values())
+
+        def cost(place):
+            """Mean seconds per part, in steps of 0.05 s so that a tiny difference does not move the chute: then it stays."""
+            mean = sum(n * self.chute.estimate(box / (COUNT + 1), place) for box, n in counts.items()) / parts
+            return round(mean / 0.05), place != self.chute.target
+        return min(places, key=cost)
 
     def _chute_ahead(self):
-        """Turn the chute to the likely next box in its own thread, so the flap is still watched and the discs can stop at once."""
-        share = self._likely() / (COUNT + 1)
+        """Turn the chute to its waiting place in its own thread, so the flap is still watched and the discs can stop at once."""
+        share = self._waiting_place()
         if self.ahead or not self.chute.mode or self.chute.target == share:
             return
 
         def work():
             try:
                 time.sleep(max(0, self.closed + LEAVE_SECONDS - time.monotonic()))
-                self.chute.go(share)
-            except Aborted:
+                self.chute.go(share, check=True)
+            except Aborted:         # also Interrupted: a part came first
                 pass
             except Exception as e:
                 self.ahead_error = e
@@ -273,10 +304,15 @@ class Auto:
                 self.ahead = threading.Thread(target=work, daemon=True)
                 self.ahead.start()
 
-    def _chute_ready(self):
-        """Wait until the chute has arrived. Call with the lock held, before anything else moves it."""
+    def _chute_ready(self, interrupt=False):
+        """Wait until the chute has arrived. Call with the lock held, before anything else moves it.
+
+        interrupt: a part waits, so a move to the likely box stops early, unless it is turning back."""
         if self.ahead:
+            if interrupt:
+                self.chute.interrupt()
             self.ahead.join()
+            self.chute.allow()
             error, self.ahead, self.ahead_error = self.ahead_error, None, None
             if error:
                 raise error
@@ -284,7 +320,7 @@ class Auto:
     def _halt(self, reason, part=False):
         """Stop the discs, but leave them alone if the mode is off and the buttons are in charge.
 
-        part: something came, so the feeder may go on a little and the lower disc backs off. Both end by themselves.
+        part: something came, so the lower disc backs off and the feeder may turn back against jams. Both end by themselves.
         Return True if the upper or lower disc was turning towards the outlet."""
         with self.lock:
             turning = self.on.is_set() and any(self.motor.rpm[disc] > 0 for disc in ("upper", "lower"))
@@ -295,6 +331,17 @@ class Auto:
                 else:
                     self.motor.stop(reason)
             return turning
+
+    def _unjam(self):
+        """No part for a long time: stop and turn the upper and lower disc back a little. Return True if done."""
+        with self.lock:
+            if not (self.on.is_set() and self._is_flat()):
+                return False
+            self.unjammed = time.monotonic()
+            log.info("No part for %d s, turning the discs back", STALL_SECONDS)
+            self.motor.unjam(f"no part for {STALL_SECONDS} s")
+            self.say("feed", "No part for a while, turning the discs back.")
+            return True
 
     def _step(self):
         """Look at one picture. The discs turn only while the flap is known to be clear."""
@@ -346,12 +393,18 @@ class Auto:
             self._handle(watcher, jpg, img)
         elif watcher.clear:
             watcher.empty = cv2.convertScaleAbs(watcher.known)      # follow slow changes of the daylight
-            if time.monotonic() - self.last_part > IDLE_END:
+            limit = IDLE_END if self.got_part else FIRST_END
+            if time.monotonic() - self.last_part > limit:
                 with self.lock:
-                    self.stop(f"Finished: no part for {IDLE_END // 60} minutes.")
+                    self.stop(f"Finished: no part for {limit} s.")
+                return
+            now = time.monotonic()
+            if now - self.unjammed < UNJAM_PAUSE:
+                return
+            if self.got_part and now - max(self.last_part, self.unjammed) > STALL_SECONDS and self._unjam():
                 return
             self.say("feed", "Waiting for the next part.")
-            self._spin()
+            self._spin(catch_up=self.got_part and now - max(self.last_part, self.unjammed) > CATCH_UP_AFTER)
 
     def _clear(self, watcher, img):
         """The flap is empty: the last drop worked."""
@@ -374,6 +427,26 @@ class Auto:
         while self.on.is_set() and time.monotonic() < end:
             time.sleep(0.1)
 
+    def _note_answer(self, photo, top, box, why):
+        """Keep the first three answers of a request with the box chosen, for good: the hourly log is gone too soon.
+
+        Shows later how often the second answer was close to the first and would have meant another box."""
+        if top is None:
+            return
+        if len(top) > 1 and top[0][1] - top[1][1] < CLOSE_SECOND:
+            log.info("Second answer close to the first: %s", ", ".join(f"{part} {score:.0%}" for part, score in top))
+        try:
+            ANSWERS_LOG.parent.mkdir(exist_ok=True)
+            new = not ANSWERS_LOG.exists()
+            with ANSWERS_LOG.open("a", newline="", encoding="utf-8") as f:
+                out = csv.writer(f)
+                if new:
+                    out.writerow(["run", "time", "photo", "box", "why", "id1", "score1", "id2", "score2", "id3", "score3"])
+                answers = [value for part, score in top for value in (part, round(score, 3))]
+                out.writerow([self.run, time.strftime("%H:%M:%S"), photo.name, "" if box is None else box, why, *answers])
+        except OSError:                 # a full card must not stop the run
+            log.exception("Could not write %s", ANSWERS_LOG.name)
+
     def _handle(self, watcher, jpg, img):
         if self.drops >= MAX_DROPS:
             log.warning("Still on the flap after %d tries", self.drops)
@@ -382,6 +455,7 @@ class Auto:
             watcher.clear = False
             self.say("blocked", BLOCKED)
             return
+        top = None                      # first three answers of a new request, for logs/answers.csv
         if self.asked and same(img, self.asked[0]):
             _, photo, result = self.asked
             log.info("Same picture as before, not asking again: %s", describe(result))
@@ -390,7 +464,8 @@ class Auto:
             photo = self.save(jpg)
             t0 = time.monotonic()
             try:
-                result = recognize(jpg)
+                top = []
+                result = recognize(jpg, top)
             except Exception as e:
                 if isinstance(e, (requests.RequestException, Pause)):   # no internet or too slow: one line is enough
                     log.warning("No answer for %s after %.1f s: %s", photo.name, time.monotonic() - t0, e)
@@ -404,6 +479,7 @@ class Auto:
             # The flap was opened and still nothing is recognised, so only the light changed (sun, shadow).
             # Take this picture as the new empty flap, otherwise the discs would never start again.
             log.info("No part found, taking this picture as the new empty flap")
+            self._note_answer(photo, top, None, "empty flap")
             if self.pending and not self.pending["id"]:
                 self.pending = None     # it never was a part
             watcher.accept(img)
@@ -416,11 +492,12 @@ class Auto:
             if extra >= EXTRA_PIXELS:
                 box, why = REST, "several parts at once"
             log.info("%d pixels outside the frame of the part (limit %d)", extra, EXTRA_PIXELS)
+        self._note_answer(photo, top, box, why)
         with self.lock:
             if not self.on.is_set() or not self._is_flat():
                 return
             self.say("aim", f"{name}: turning the chute.")
-            self._chute_ready()
+            self._chute_ready(interrupt=True)
             self.chute.go(box / (COUNT + 1))
             # Meanwhile a hand or a second part may be in the picture. Then look again.
             now = view(self.frames.next())
@@ -428,11 +505,11 @@ class Auto:
                 log.info("Not dropped, the picture changed meanwhile by %d pixels (limit %d)", changed_pixels(now, img), SAME_PIXELS)
                 return
             self.say("drop", f"{name}: dropping.")
-            self.drop(OPEN_AGAIN if self.drops else OPEN_SECONDS)
+            early = not self.drops and watcher.empty is not None
+            restart = (lambda: self.on.is_set() and self.motor.run(SPIN_RPM, "flap closes")) if early else None
+            self.drop(OPEN_AGAIN if self.drops else OPEN_SECONDS, restart)
             self.closed = time.monotonic()
-            if not self.drops and watcher.empty is not None and self.on.is_set():
-                self.early = True
-                self.motor.run(SPIN_RPM, "flap is closed")
+            self.early = early and self.on.is_set()
         if self.pending and self.pending["id"] != part:
             self._count()               # the one before is gone, this is another part
         self.pending = {"time": time.strftime("%H:%M:%S"), "id": part, "name": name, "score": round(score, 3),

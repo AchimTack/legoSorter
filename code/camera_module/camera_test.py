@@ -37,6 +37,7 @@ from sorter_test import STEPS_PER_REV
 HERE = Path(__file__).resolve().parent
 SETTINGS = HERE / "flap.json"
 PHOTOS = HERE / "photos"
+KEEP_PHOTOS = 1000      # older ones are deleted when a new one is saved, except the pictures of known parts
 LOGS = HERE / "logs"
 PORT = 8000
 log = logging.getLogger("web")
@@ -159,21 +160,36 @@ def thumbnail(name):
     return cv2.imencode(".jpg", img[top:bottom, left:right], [cv2.IMWRITE_JPEG_QUALITY, 70])[1].tobytes()
 
 
-def save_photo(jpg):
+def save_photo(jpg, auto):
     PHOTOS.mkdir(exist_ok=True)
     file = PHOTOS / time.strftime("%Y%m%d_%H%M%S.jpg")
     file.write_bytes(jpg)
+    try:
+        shown = {p["photo"] for p in [*auto.catalog.list(), *auto.boxes] if p}      # the page needs these
+        for old in sorted(PHOTOS.glob("[0-9]*_[0-9]*.jpg"))[:-KEEP_PHOTOS]:         # the name is the time
+            if old.name not in shown:
+                old.unlink(missing_ok=True)
+    except OSError as e:        # tidying up must not stop the sorting
+        log.warning("Could not delete old photos: %s", e)
     return file
 
 
-def drop(flap, motor, settings, seconds):
-    """Tilt, wait, go back to flat."""
-    motor.run({"upper": 0, "lower": 0}, "flap moves")   # nothing may fall while the flap is open. The feeder cannot reach it
-    flap.move(settings["tilt"])
+SWING_SECONDS = 0.15    # flap move of a drop, each way. Was 0.3; the MG90S needs about 0.1 s for these 58 degrees
+
+
+def drop(flap, motor, settings, seconds, restart=None):
+    """Tilt, wait, go back to flat.
+
+    restart: called when the flap starts going back, to start the discs. The next part needs 0.7 s or more
+    from there to the flap (run of 2026-12-21 21:00, 174 parts), the flap is flat after about 0.25 s."""
+    motor.wait("flap moves")   # nothing may fall while the flap is open; the feeder stops with the upper disc
+    flap.move(settings["tilt"], SWING_SECONDS)
     try:
         time.sleep(seconds)
+        if restart:
+            restart()
     finally:
-        flap.move(settings["flat"])
+        flap.move(settings["flat"], SWING_SECONDS)
 
 
 def save_settings(settings):
@@ -280,7 +296,7 @@ def command(path, flap, motor, chute, frames, settings, auto):
         motor.stop("flap moves")
         drop(flap, motor, settings, 0.7)
     elif name == "photo":
-        return f"Saved photos/{save_photo(frames.next()).name}"
+        return f"Saved photos/{save_photo(frames.next(), auto).name}"
     else:
         return None
     return f"Servo at {flap.us} us."
@@ -373,7 +389,7 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
                     save_settings(settings)
                     text = "Automatic white balance on."
                 elif self.path == "/recognise":   # without the lock, so Servo off works meanwhile
-                    photo = save_photo(frames.next())
+                    photo = save_photo(frames.next(), auto)
                     result = recognize(photo.read_bytes())
                     box, why = choose(result, auto.boxes)
                     text = f"{describe(result).rstrip('.')}. Would go to {box_name(box)}: {why}."
@@ -419,7 +435,8 @@ def main():
     if "gains" in settings:     # saved by Calibrate white
         camera.set_controls({"AwbEnable": False, "ColourGains": tuple(settings["gains"])})
     lock = threading.Lock()     # one button press or automatic drop at a time
-    auto = Auto(flap, motor, chute, settings, frames, lock, lambda seconds: drop(flap, motor, settings, seconds), save_photo,
+    auto = Auto(flap, motor, chute, settings, frames, lock, lambda seconds, restart=None: drop(flap, motor, settings, seconds, restart),
+                lambda jpg: save_photo(jpg, auto),
                 Catalog(), exposure)
     power = Power()
     server = ThreadingHTTPServer(("", PORT), make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power))

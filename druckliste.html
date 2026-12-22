@@ -37,15 +37,15 @@ input{width:20px;height:20px;margin:0;accent-color:var(--ok);cursor:pointer}
 <p>Die Häkchen speichert dieser Browser auf diesem Rechner. Immer im selben Browser öffnen und die Datei nicht verschieben.</p>
 <script>
 // [id, Teil, Stück, Datei, Größe, Hinweis]
-const S='cad/separator/separator_',C='cad/camera_module/camera_module_',R='cad/sorter/sorter_';
+const S='cad/separator/separator_',C='cad/camera_module/camera_module_',R='cad/sorter/sorter_',F='cad/feeder/feeder_';
 const stages=[
 ['1. Kameramodul v2','Zuerst, weil der Kamerasitz noch ungetestet ist. Nach dem Klappenhalter prüfen: Rasten die Clips ein, passt der Servo? Erst dann weiter.',[
- ['v2_flap_holder','Klappenhalter',1,C+'flap_holder.3mf','64 × 67 × 62','Passprobe für Kamera und LED. Liegt kopfüber richtig.'],
+ ['v2_flap_holder','Klappenhalter',1,C+'flap_holder.3mf','68 × 67 × 62','Passprobe für Kamera und LEDs. Liegt kopfüber richtig.'],
  ['v2_servo_bracket','Servoträger',1,C+'servo_bracket.3mf','39 × 67 × 4','Servo, Horn und Klappe daran vormontieren, dann von unten einschieben.'],
  ['v2_flap','Klappe',1,C+'flap.3mf','53 × 50 × 24','Danach das Kippen im Halter testen (50°).'],
  ['v2_lid','Deckel',1,C+'lid.3mf','170 × 170 × 26','Ein vorhandener Deckel passt auch, braucht aber zwei neue Löcher Ø3,4 (siehe cad/README.md).'],
  ['v2_cam_housing','Kameragehäuse',1,C+'housing.3mf','175 × 175 × 101 (gedreht)','Im Slicer um 45° drehen, sonst zu groß fürs Bett.']]],
-['2. Erster Vereinzeler','Nur einen Satz drucken und mit echten LEGO-Teilen testen. Die Sätze 2 und 3 folgen in Schritt 5.',[
+['2. Erster Vereinzeler','Nur einen Satz drucken und mit echten LEGO-Teilen testen. Der zweite Satz folgt in Schritt 5.',[
  ['s1_driver','Treiberhalter',1,S+'driver_holder.3mf','36 × 12 × 33','Passprobe für die ULN2003-Platine. Kleine Auflage, Brim empfohlen.'],
  ['s1_housing','Gehäuse',1,S+'housing.3mf','175 × 175 × 64','Passt knapp aufs Bett.'],
  ['s1_cone','Kegel',1,S+'cone.3mf','171 × 171 × 33','Sitz auf der Motorwelle prüfen.'],
@@ -60,12 +60,16 @@ const stages=[
 ['4. Übrige Boxen','Erst, wenn die Testbox passt.',[
  ['boxes','Sortierbox',6,R+'box.3mf','127 × 101 × 45','Mit der Testbox sind es 7 Stück.'],
  ['rest_box','Restbox',1,R+'rest_box.3mf','168 × 155 × 45','Für nicht zugeordnete Teile.']]],
-['5. Vereinzeler 2 und 3','Erst, wenn der erste Vereinzeler zuverlässig läuft.',[
- ['s23_driver','Treiberhalter',2,S+'driver_holder.3mf','36 × 12 × 33','Brim empfohlen. Nur für die Separatoren, der Feeder braucht keinen Halter.'],
- ['s23_housing','Gehäuse',2,S+'housing.3mf','175 × 175 × 64',''],
- ['s23_cone','Kegel',2,S+'cone.3mf','171 × 171 × 33',''],
- ['s23_deflector','Abweiser',2,S+'deflector.3mf','75 × 42 × 7',''],
- ['s23_funnel','Trichter',2,S+'funnel.3mf','136 × 93 × 70','']]]
+['5. Zweiter Vereinzeler','Erst, wenn der erste Vereinzeler zuverlässig läuft. Es gibt nur zwei, der Feeder ersetzt den dritten.',[
+ ['s2_driver','Treiberhalter',1,S+'driver_holder.3mf','36 × 12 × 33','Brim empfohlen. Nur für die Separatoren, der Feeder braucht keinen Halter.'],
+ ['s2_housing','Gehäuse',1,S+'housing.3mf','175 × 175 × 64',''],
+ ['s2_cone','Kegel',1,S+'cone.3mf','171 × 171 × 33',''],
+ ['s2_deflector','Abweiser',1,S+'deflector.3mf','75 × 42 × 7',''],
+ ['s2_funnel','Trichter',1,S+'funnel.3mf','136 × 93 × 70','']]],
+['6. Feeder v2','Neue Fassung vom 22.12.2026 mit 0,3 l Vorrat, ersetzt den bisherigen Feeder komplett. Zuerst den Einsatz und die Scheibe drucken, sie zeigen am schnellsten, ob alles passt.',[
+ ['f2_drop_chute','Einsatz im Fallschacht',1,F+'drop_chute.3mf','128 × 65 × 65','Liegt schon richtig auf der Seitenwange.'],
+ ['f2_disc','Scheibe',1,F+'disc.3mf','148 × 148 × 8,5','Rückseite aufs Bett. Sitz auf der Motorwelle prüfen, dann 3 PTFE-Gleitpunkte einkleben.'],
+ ['f2_housing','Gehäuse',1,F+'housing.3mf','175 × 175 × 130','Nicht drehen, passt knapp aufs Bett. Nur schmaler Brim.']]]
 ];
 const KEY='legoSorter-druckliste';
 let state={};
