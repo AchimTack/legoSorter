@@ -36,7 +36,7 @@ def move_disc(name):
 
 def move_flap():
     settings = json.loads((Path(__file__).parent / "flap.json").read_text())
-    flap = Flap(start_us=settings["flat"])      # assumed to be level, as in camera_test.py
+    flap = Flap(start_us=settings["flat"])      # assumed to be level, as in main.py
     try:
         flap.move(settings["tilt"])
         time.sleep(0.7)

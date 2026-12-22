@@ -156,7 +156,7 @@ Unter IR-Licht und mit dem NoIR-Farbstich sind die Farben verfälscht. Die Farba
 | `ml/eval/` | Labelseite, Auswertung gegen echte Fotos | ja |
 | `ml/data/` | Pi-Fotos, Renderings, LDraw-Bibliothek | nein (`.gitignore`) |
 | `ml/runs/` | Checkpoints, Logs, ONNX | nein (`.gitignore`) |
-| `code/camera_module/recognize_local.py` | Inferenz auf dem Pi, gleiche Schnittstelle wie `recognize.py` | ja |
+| `code/recognize_local.py` | Inferenz auf dem Pi, gleiche Schnittstelle wie `recognize.py` | ja |
 
 ## 8. Reihenfolge
 
@@ -229,8 +229,8 @@ Unter IR-Licht und mit dem NoIR-Farbstich sind die Farben verfälscht. Die Farba
    - **Zwischenmodell `hour1` (2026-12-22):** 1 h Training auf 5 456 Renderings (~53 pro Klasse), 102 Klassen.
      Renderings 92 %, echte v1-Fotos 48 % (10 Klassen). Unklare Teile landen meist in „anderes Teil“ statt im
      falschen Fach. Ab Score 0,7: 15 % einsortiert, davon 87 % richtig.
-7. Auf den Pi bringen: `code/camera_module/recognize_local.py` (gleiche Antwort wie `recognize.py`, Test auf Fotos,
-   noch nicht im Sortierer), Modell in `code/camera_module/model/` (nicht im Repo). Danach Umschalter
+7. Auf den Pi bringen: `code/recognize_local.py` (gleiche Antwort wie `recognize.py`, Test auf Fotos,
+   noch nicht im Sortierer), Modell in `code/model/` (nicht im Repo). Danach Umschalter
    Brickognize/lokal, Vergleichslauf.
 
 Python lokal: 3.14 in `ml/.venv` (Pillow, NumPy, SciPy, PyTorch 2.11 mit CUDA 12.8).

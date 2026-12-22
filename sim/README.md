@@ -1,6 +1,6 @@
 # Feeder simulation
 
-Physics simulation (Rapier) of feeder, chute, both separators and the camera inlet with the real CAD meshes, small Technic parts and the control logic of `code/camera_module/auto.py`.
+Physics simulation (Rapier) of feeder, chute, both separators and the camera inlet with the real CAD meshes, small Technic parts and the control logic of `code/auto.py`.
 
 - **Watch runs:** `python -m http.server 8123` in this folder, then http://localhost:8123. Recordings are in `runs/`; "new disc C" is the disc now in `cad/feeder`, "v2" the archived one with 12 + 2 pockets.
 - **Run:** `node batch.mjs jobs.json out.json 8` (jobs: see `work/mk_*.mjs`), then `node summary.mjs out.json` (landings at the camera) or `node feedstat.mjs out.json` (parts per pocket).

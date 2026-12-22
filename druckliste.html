@@ -40,9 +40,9 @@ input{width:20px;height:20px;margin:0;accent-color:var(--ok);cursor:pointer}
 const S='cad/separator/separator_',C='cad/camera_module/camera_module_',R='cad/sorter/sorter_',F='cad/feeder/feeder_';
 const stages=[
 ['1. Kameramodul v2','Zuerst, weil der Kamerasitz noch ungetestet ist. Nach dem Klappenhalter prüfen: Rasten die Clips ein, passt der Servo? Erst dann weiter.',[
- ['v2_flap_holder','Klappenhalter',1,C+'flap_holder.3mf','68 × 67 × 62','Passprobe für Kamera und LEDs. Liegt kopfüber richtig.'],
+ ['v2_flap_holder','Klappenhalter',1,C+'flap_holder.3mf','68 × 67 × 62','Passprobe für Kamera und LEDs. Seit 22.12. mit Dom für das Gegenlager der Klappe. Liegt kopfüber richtig.'],
  ['v2_servo_bracket','Servoträger',1,C+'servo_bracket.3mf','39 × 67 × 4','Servo, Horn und Klappe daran vormontieren, dann von unten einschieben.'],
- ['v2_flap','Klappe',1,C+'flap.3mf','53 × 50 × 24','Danach das Kippen im Halter testen (50°).'],
+ ['v2_flap','Klappe',1,C+'flap.3mf','53 × 50 × 24','Mit Lagerloch gegenüber dem Servo: M3×10 Senkkopf von außen durch den Halter eindrehen. Danach das Kippen testen (50°).'],
  ['v2_lid','Deckel',1,C+'lid.3mf','170 × 170 × 26','Ein vorhandener Deckel passt auch, braucht aber zwei neue Löcher Ø3,4 (siehe cad/README.md).'],
  ['v2_cam_housing','Kameragehäuse',1,C+'housing.3mf','175 × 175 × 101 (gedreht)','Im Slicer um 45° drehen, sonst zu groß fürs Bett.']]],
 ['2. Erster Vereinzeler','Nur einen Satz drucken und mit echten LEGO-Teilen testen. Der zweite Satz folgt in Schritt 5.',[
@@ -66,10 +66,10 @@ const stages=[
  ['s2_cone','Kegel',1,S+'cone.3mf','171 × 171 × 33',''],
  ['s2_deflector','Abweiser',1,S+'deflector.3mf','75 × 42 × 7',''],
  ['s2_funnel','Trichter',1,S+'funnel.3mf','136 × 93 × 70','']]],
-['6. Feeder v2','Neue Fassung vom 22.12.2026 mit 0,3 l Vorrat, ersetzt den bisherigen Feeder komplett. Zuerst den Einsatz und die Scheibe drucken, sie zeigen am schnellsten, ob alles passt.',[
+['6. Feeder v2','Fassung vom 22.12.2026 mit 0,3 l Vorrat, ersetzt den bisherigen Feeder komplett. Zuerst den Einsatz und die Scheibe drucken, sie zeigen am schnellsten, ob alles passt.',[
  ['f2_drop_chute','Einsatz im Fallschacht',1,F+'drop_chute.3mf','128 × 65 × 65','Liegt schon richtig auf der Seitenwange.'],
- ['f2_disc','Scheibe',1,F+'disc.3mf','148 × 148 × 8,5','Rückseite aufs Bett. Sitz auf der Motorwelle prüfen, dann 3 PTFE-Gleitpunkte einkleben.'],
- ['f2_housing','Gehäuse',1,F+'housing.3mf','175 × 175 × 130','Nicht drehen, passt knapp aufs Bett. Nur schmaler Brim.']]]
+ ['f2_disc_13plus1','Scheibe mit 13 + 1 Taschen',1,F+'disc.3mf','148 × 148 × 8,5','Neu seit 22.12.2026 abends, eine ältere Scheibe mit zwei langen Taschen nicht mehr verwenden. Rückseite aufs Bett. Danach von Hand mit 8 mm dicken Teilen drehen: nichts darf klemmen. Sitz auf der Motorwelle prüfen, dann 3 PTFE-Gleitpunkte einkleben.'],
+ ['f2_housing','Gehäuse',1,F+'housing.3mf','175 × 175 × 130','Neu seit 22.12.2026 abends: niedrigerer Rand, damit sich die Scheibe leicht einsetzen lässt, und schräg gekürzter Fallschacht (hinten ca. 97 statt 130 mm hoch). Nicht drehen, passt knapp aufs Bett. Nur schmaler Brim.']]]
 ];
 const KEY='legoSorter-druckliste';
 let state={};

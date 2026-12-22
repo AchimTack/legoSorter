@@ -1,13 +1,13 @@
 # Electronics and software design (v2)
 
-This is the current version and matches the models in [cad/](../cad/README.md). "Feeder" is now called "separator".
+This is the current version and matches the models in [cad/](../../cad/README.md). "Feeder" is now called "separator".
 
 Status: 2026-12-17. Camera, flap servo, recognition and separator 1 work on the bench, see
-[camera_module/SETUP.md](camera_module/SETUP.md). Everything else here is still a design.
+[SETUP.md](SETUP.md). Everything else here is still a design.
 
 One **Raspberry Pi 3B** runs the whole machine: camera, recognition, four stepper motors, the flap
 servo and the Hall sensor. **No ESP32 is needed.**
-Parts and costs are in the [parts list](../stueckliste.md).
+Parts and costs are in the [parts list](../../stueckliste.md).
 
 Contents: [Wiring](#1-wiring) · [Power](#2-power) · [Cables](#3-cables-in-the-stack) ·
 [Software](#4-software) · [Build order](#5-build-and-test-order) · [Open points](#6-open-points)
@@ -149,7 +149,7 @@ Signal wires can be thin (0.14 mm²). Put a plug in every cable that crosses fro
 stack can still be taken apart, and label both ends (W1, W2, …).
 
 The lid is open above the Pi header, so straight Dupont plugs fit (14 mm long, about 14.5 mm left for the bend). Plug them in before the lowest separator goes on,
-as it covers the opening (see [cad/README.md](../cad/README.md#raspberry-pi)).
+as it covers the opening (see [cad/README.md](../../cad/README.md#raspberry-pi)).
 
 ## 4. Software
 
@@ -182,11 +182,11 @@ If the camera is not found automatically, also set `camera_auto_detect=0` and `d
 
 ### Files
 
-This is the plan for the whole machine. The bench version in [camera_module/](camera_module/) already covers the flap,
+This is the plan for the whole machine. The running version in [code/](../) already covers the flap,
 recognition, one separator and automatic mode.
 
 ```text
-code/sorter/
+code/
   config.py      pins, speeds, flap angles, thresholds
   motion.py      one thread that steps all four motors
   flap.py        servo
@@ -259,7 +259,7 @@ class Stepper:
 ```
 
 Start speeds to try: separators 1 / 2 / 4 rpm from top to bottom, chute 10 rpm with a short ramp.
-With the feeder and two separators the software uses 0.9 / 1.2 / 7 rpm since 2026-12-20 (`SPIN_RPM` in `camera_module/separator.py`).
+With the 14-pocket feeder and two separators the software uses 1.14 / 1.6 / 7 rpm since 2026-12-22 (`SPIN_RPM` in `separator.py`).
 
 Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 stretches it 4 times and 4 : 6 only
 1.5 times. From seeing a part to standing still takes about 0.5 s (estimate). The rim moves 18 mm in that time at
@@ -281,7 +281,7 @@ Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 st
 The servo gets a 50 Hz signal with a pulse of about 1.0–2.0 ms. `FLAT_US` and `TILT_US` are found by testing:
 start at 1500 µs and move in small steps, with the horn not yet screwed on. Move to 50° (60° hits the camera lens) over about 0.3 s
 so that parts slide instead of jump. The horn sits horizontally, see
-[cad/README.md](../cad/README.md#klappe).
+[cad/README.md](../../cad/README.md#klappe).
 
 ### Recognition
 

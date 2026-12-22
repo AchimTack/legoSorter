@@ -7,9 +7,10 @@ cad_backup/
 archiv/
 
 # Laufzeitdaten vom Pi
-code/camera_module/photos/
-code/camera_module/flap.json
-code/camera_module/*.log
+code/photos/
+code/flap.json
+code/*.log
+code/logs/
 .lgd-nfy*
 
 # Lokale Claude-Einstellungen
@@ -37,5 +38,5 @@ desktop.ini
 # ML: Pi-Fotos, Renderings, Checkpoints (gross, nicht ins Repo)
 ml/data/
 ml/runs/
-code/camera_module/model/
-code/camera_module/pylib/
+code/model/
+code/pylib/

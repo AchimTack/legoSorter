@@ -36,8 +36,9 @@ keine Versionsnummer, ältere Stände liegen nur lokal in `cad_backup/archiv/`.
 | Camera Module v1 (archiviert) | lokal in `archiv/camera_module_v1_2026-12-20/` | – | Am 2026-12-20 durch v2 ersetzt |
 | Camera Module (Kameramodul v2, geschlossener Schacht) | `camera_module/camera_module.sc` (aus `camera_module_build.py`) | `_housing` (um 45° drehen), `_flap_holder`, `_servo_bracket`, `_flap`, `_lid` (zwei Schraubenlöcher versetzt) | Neu (2026-12-20), noch nicht gedruckt, in `integration.sc` verlinkt, siehe [v2](#camera-module-v2-geschlossener-schacht) |
 | Sorter (Sortiermodul) | `sorter/sorter.sc` (aus `sorter_build.py`) | `_housing`, `_chute`, `_hub`, `_motor_plate`, `_box` (7×), `_rest_box` | v2 (2026-12-16), noch nicht gedruckt |
-| Feeder (Zuführung, 0,3 l Vorrat) | `feeder/feeder.sc` (aus `feeder_build.py`) | `feeder_housing`, `feeder_disc`, `feeder_drop_chute` | Neue Fassung v2 (2026-12-22), nur simuliert, noch nicht gedruckt. In `integration.sc` den Link aktualisieren, siehe [Feeder](#feeder-zuführung-mit-schräger-scheibe) |
+| Feeder (Zuführung, 0,3 l Vorrat) | `feeder/feeder.sc` (aus `feeder_build.py`) | `feeder_housing`, `feeder_disc`, `feeder_drop_chute` | Fassung v2 (2026-12-22) mit neuer Scheibe (13 + 1 Taschen), nur simuliert, noch nicht gedruckt. In `integration.sc` den Link aktualisieren, siehe [Feeder](#feeder-zuführung-mit-schräger-scheibe) |
 | Feeder v1 (archiviert) | lokal in `archiv/feeder_v1_2026-12-22/` | – | Am 2026-12-22 durch v2 ersetzt |
+| Feeder v2 mit 12 + 2 Taschen (archiviert) | lokal in `archiv/feeder_v2_12plus2_taschen_2026-12-22/` | – | Nie gedruckt, am 2026-12-22 durch die Scheibe mit 13 + 1 Taschen ersetzt. Gehäuse und Einsatz sind gleich |
 | Gesamtmaschine | `00 integration/integration.sc` | – | alle Module gestapelt, Separator-Links auf Umbau 2026-12-19 |
 
 **Links:** `separator.sc`, `camera_module.sc`, `feeder.sc` und `sorter.sc` sind eigenständig und enthalten keine
@@ -179,7 +180,7 @@ Hält die ULN2003-Platine außen am Gehäuse, bei 26° neben der Säule 45°, ü
 
 Modul für oben auf den obersten Separator, seit 2026-12-22 in dieser Fassung (v2). **Im Modell geprüft und mit virtuellen Teilen
 simuliert (MuJoCo), noch nicht gedruckt und nicht mit echten Teilen getestet.** Vorschau: `feeder/feeder.png`. Der Vorgänger v1 mit 8 Taschen liegt lokal in
-`archiv/feeder_v1_2026-12-22/`, samt Beschreibung. Maße oben in `feeder/feeder_build.py` ändern, dann (die `.3mf` danach neu exportieren, mit `lay_on_print_faces`):
+`archiv/feeder_v1_2026-12-22/`, samt Beschreibung. Maße oben in `feeder/feeder_build.py` ändern, dann (die `.3mf` danach neu exportieren, mit `lay_on_print_faces`; vorher in derselben Sitzung `body.print_face` setzen, SolidCraft speichert die Auflagefläche nicht mit, sonst liegt die Scheibe 50° schräg):
 `python feeder_build.py && solidcraft-cli run feeder_build.json --save feeder.sc`
 
 **Zuerst ohne Zahnräder:** der Motor sitzt wie bei v1 direkt hinter der Scheibe. Die Variante mit Zahnradstufe 14 : 40 liegt nur lokal in
@@ -187,17 +188,44 @@ simuliert (MuJoCo), noch nicht gedruckt und nicht mit echten Teilen getestet.** 
 
 | Problem | Lösung |
 |---|---|
-| Teile fallen heraus | Wanne rundum geschlossen bis z 130, die obere Füllmarke liegt auf z 67 |
+| Teile fallen heraus | Wanne vorn bis z 85, die obere Füllmarke liegt auf z 67. Oben steht der Rand 16,5 mm vor der Scheibe |
+| Scheibe schwer einzusetzen | Rand der Wanne niedriger, siehe [Rand der Wanne](#rand-der-wanne-2026-12-22) |
 | Vorrat zu klein | 0,3 l bis zur oberen Marke statt 95 cm³, gleiche Grundfläche. Untere Marke: 0,2 l |
 | Klumpen | 14 statt 8 Taschen. Die Einlaufkante des Fensters ist 45° schräg: gestapelte Teile verlieren nacheinander den Halt. Mehr Winkel je Tasche, siehe Software |
 | Springen | Zickzack aus zwei gegenläufigen 40°-Rampen statt rund 9 cm freiem Fall |
 
-- **Teilegröße:** bis ca. 40 × 14 mm (Balken 5, Achse 5, Zahnrad 24). Grenzen der übrigen Module: Objektiv/Rampe 14,5 mm, Trichter 30 mm,
+- **Teilegröße:** kleine Technic-Teile bis ca. 24 × 17 mm (Pin 3L, Achse 3, Balken 3, Zahnrad 16). Für längere Teile ist die Scheibe nicht gemacht. Grenzen der übrigen Module: Objektiv/Rampe 14,5 mm, Trichter 30 mm,
   Auslauf der Schütte 38 mm, Klappe 41 mm. Lange Teile nimmt die Scheibe in der Simulation deutlich seltener mit als kleine.
-- **Taschen:** 12 Schlitze 18,2 × 9,4 mm, 2 lange 44 × 11 mm. Nicht flacher als 9,4 mm machen: 8 mm dicke Teile verkeilen sich sonst zwischen
-  Schlitzboden und Rand. **Das betrifft in der Simulation auch die noch nicht gedruckte 12-Taschen-Scheibe von v1** (6,6 mm tief).
+- **Taschen:** 13 Schlitze 18,2 × 7,6 mm und eine tiefe 20 × 14 mm für das 16er-Zahnrad. Die flacheren Schlitze lassen weniger Platz für einen zweiten Pin.
+  Simuliert (`sim/`, nur lokal) mit 40 g kleinen Technic-Teilen (Anteile aus dem Protokoll des Sortierers und aus LEGO-Sets):
+
+  | Scheibe, obere Separator-Scheibe | mehrere Teile zugleich in der Kamera | einzelne Teile je Stunde |
+  |---|---|---|
+  | 12 + 2 Taschen (archiviert), 1,2 U/min | 12 ± 2 % | 372 |
+  | **13 + 1 Taschen, 1,2 U/min** | 6 ± 2 % | 347 |
+  | **13 + 1 Taschen, 1,6 U/min** | 4 ± 2 % (nur 97 Landungen) | 405 |
+
+- **Offen, zuerst prüfen: Klemmen 8 mm dicke Teile?** Eine frühere Simulation (MuJoCo) warnte davor bei Schlitzen unter 9,4 mm. In den neuen Läufen kamen
+  35 von 36 dicken Teilen heraus und nichts klemmte, der längere Klemmtest wurde aber abgebrochen. Falls etwas klemmt: `SLOT` in `feeder_build.py` zurück auf 9,4.
 - **Füllmenge und Motor (ca. 34 mNm), simuliert:** 60 Teile 10 mNm im Mittel, 110 Teile (ca. 0,2 l) 17, meist unter 23. 170 Teile (ca. 0,3 l) 27, zeitweise 38,
   also über dem, was der Motor schafft. Deshalb mit der unteren Marke anfangen.
+
+#### Rand der Wanne (2026-12-22)
+
+Vorher war die Wanne rundum bis z 130 geschlossen, die seitlichen Ecken ragten 104 mm vor die Scheibenmitte. Jetzt endet sie vorn waagerecht auf z 85 (`HOP_Z`) und
+folgt oben der Scheibe mit 22 mm über der Rückwand (`RIM`). Der Fallschacht fällt hinten schräg von z 130 auf rund 97 an der Rückwand ab (`TOWER`), oben war dort nur Leerraum. Stand davor: lokal in `archiv/feeder_v2_hoher_rand_2026-12-22/`.
+
+| | vorher | jetzt |
+|---|---|---|
+| Seitenwand vor der Scheibenmitte | 104 mm | 34 mm |
+| Gehäuse | 245 cm³ | 204 cm³ |
+| Rand über der 0,3-l- / 0,2-l-Marke | 63 / 73 mm | 18 / 28 mm |
+
+- **Einsetzen:** Scheibe von schräg oben gerade auf die Welle schieben, an den beiden Rippen halten. Rundum bleiben 0,8 mm Luft, der gerade Weg ist im Modell auf 44 mm frei.
+- **Simuliert (Rapier):** 464 mal rollte ein Teil von oben die Scheibe hinunter (15 und 30 g Vorrat), keins fiel heraus. Beim Einfüllen aus 65 mm über dem Rand
+  sprangen einzelne Teile hinaus (0 bei 40 g, 3 von rund 1330 bei 120 g, mehr bei 200 g, das liegt aber schon über dem Rand). Deshalb langsam und dicht über dem Vorrat einfüllen.
+- **Fallschacht, simuliert:** 177 einzelne Teile fielen durch das Fenster, keins über die Wand. Im hinteren Drittel blieben sie meist unter z 80, sehr sprungfreudige kamen in einem früheren, gröberen Lauf bis z 94.
+- **Nur `feeder_housing.3mf` ist neu**, Scheibe und Einsatz passen unverändert. Springen im Betrieb doch Teile hinaus: `HOP_Z` auf 95 setzen (Seitenwand dann 50 mm).
 
 **Einsatz (Drop_Chute):** 24 statt 41 cm³. Untere Rampe endet bei x 53 / z −2, Wange unter den Rutschflächen. Unten folgt sie seit
 2026-12-22 dem Kegel des Separators mit 3 mm Abstand (1,6 mm über den Stegen, `SKIRT_GAP`), fast so tief wie der Abweiser, damit weniger Teile seitlich wegspringen.
@@ -250,8 +278,8 @@ Höchstens rund 1 Prozentpunkt besser, deshalb nicht gebaut.
 - **Stapeln:** Bohrungen für die Zapfen des Separators bei 45°, 225° und 315°. Höhe 130 mm, ganze Maschine ca. 456 mm.
 - **Blockade:** Der Motor merkt sie nicht. Die Software dreht deshalb spätestens nach 180° um 45° zurück und schnell wieder vor (`SHAKE_...`).
 - **Aufsetzen:** Der Einsatz ragt 42 mm nach unten heraus, 1,2 mm Luft zum Gehäuse des Separators. Gerade von oben aufsetzen, nicht darauf abstellen.
-- **Software:** erst nach dem Umbau in `code/camera_module/separator.py` ändern: `POCKETS = 14` und `DROP_EVERY = 48` (weniger Klumpen, rechnerisch
-  9 Taschen je Minute statt 12, solange die obere Scheibe dreht). Drehrichtung und `SHAKE_...` bleiben wie bei v1.
+- **Software:** seit 2026-12-22 in `code/separator.py` und auf dem Pi eingestellt: `POCKETS = 14` und `UPPER_RPM = 1.6`, `DROP_EVERY` bleibt 36. Mit der alten Scheibe (8 Taschen) kommen damit weniger Teile, dann `POCKETS = 8` (rechnerisch
+  16 Taschen je Minute statt 12, solange die obere Scheibe dreht). Drehrichtung und `SHAKE_...` bleiben wie bei v1.
 - **Geprüft im Modell:** keine Überschneidung im Modul und mit dem Separator darunter, Einbauwege von Einsatz und Motor frei, keine Lücke in der Wanne,
   schichtweise nichts frei schwebend.
 
@@ -367,7 +395,7 @@ auf dem Bett. Die USB/LAN-Seite
 liegt 3 mm vor der Gehäusewand (0,9 mm Luft zur Deckelauflage beim Einsetzen),
 USB ist also nicht steckbar:
 Treiber, Servo und Hallsensor hängen direkt an den GPIOs, ein ESP32 ist nicht nötig
-(siehe [ELECTRONICS_v2.md](../code/ELECTRONICS_v2.md)). Strom über Micro-USB
+(siehe [ELECTRONICS_v2.md](../code/docs/ELECTRONICS_v2.md)). Strom über Micro-USB
 (Stecker zeigt zur Seite und ist frei) oder 5 V über GPIO. Gerade Dupont-Stecker passen
 jetzt an die GPIO-Leiste.
 
@@ -429,7 +457,14 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
   1. Servo von außen in den Träger stecken und anschrauben, auf Mittelstellung fahren.
   2. Horn an die Klappe schrauben, beides auf die Welle stecken, Hornschraube durch das Ø4,5-Loch in der Klappe anziehen.
   3. Einheit von unten in den Halter schieben, bis der Träger oben anstößt, dann 4× M3×10 Senkkopf von außen.
+  4. Gegenlager: M3x10 Senkkopf auf der anderen Seite von außen in den Dom drehen, bis der Kopf bündig sitzt.
   Der Halter muss dafür aus dem Gehäuse heraus sein. Geprüft mit Platzhaltern für Servo und Horn (32 mm lang, waagerecht).
+- **Gegenlager** (2026-12-22, nicht gedruckt, Schnitt: `camera_module_pivot.png`): Die Klappe hing bisher nur an der Servowelle, bei 0,4 mm Luft zum
+  Halter. Jetzt hält gegenüber eine M3x10-Senkkopfschraube, die fest im Halter sitzt (Dom, Kernloch Ø2,5). Ihre Spitze ragt 2,2 mm in ein
+  Loch Ø3,4 der Klappe, darum dreht sich nur die Klappe und die Schraube kann sich nicht lösen. Geprüft im Modell bei 0–80°: rundum 0,25 mm Luft zur
+  Schraube, zum Halter wie vorher mindestens 0,4 mm. Klemmt die Klappe, das Loch mit 3,5 mm aufbohren, höchstens 2,7 mm tief. Zum Ausbau zuerst
+  diese Schraube lösen. Neu: `camera_module_flap.3mf` und `camera_module_flap_holder.3mf`. Maße `PIV_*` im Skript.
+  Stand davor: lokal in `archiv/camera_module_vor_klappenlager_2026-12-22/`. In `integration.sc` den Link aktualisieren.
 - **Lage seit 2026-12-20:** Klappe, Servo und Halterunterkante 3 mm tiefer, Kamera 3 mm weiter innen (Objektiv bei x 57,5), Mulde 1,5 mm mit nach innen.
 - **Kamera:** ohne IR-Platinen. Sie liegt auf den Ecken der Platine (25 × 30 mm) und rastet in zwei Federarme, keine Schrauben.
 - **LEDs** (seit 2026-12-22 zwei, nicht gedruckt): PATIKIL 3 mm, vorverdrahtet, 3–6 V, 20 mA, in der inneren Wand links und rechts neben dem Objektiv
@@ -443,7 +478,7 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
   44–68 % statt 18–21 % der Teile bleiben näher als 8 mm an der Mitte liegen. Mit echten Teilen nicht getestet.
 - **Klappe:** stößt bis 80° nicht mehr ans Objektiv. Nach unten begrenzt die Schütte: 1,8–2,5 mm Luft bei 50°, 1,3 mm bei 55°, 1,1 mm bei 60°
   (in 8 Stellungen der Schütte). Nicht weiter als 55° kippen.
-- **Software:** Der Bildausschnitt `FLAP` in `code/camera_module/recognize.py` passt nicht mehr, danach „Calibrate white“.
+- **Software:** Der Bildausschnitt `FLAP` in `code/recognize.py` passt nicht mehr, danach „Calibrate white“.
 - **Geprüft im Modell:** keine Überschneidung mit Sorter, Schütte, Separator und Trichter; Halter lässt sich mit dem Deckel von oben einsetzen
   (0,4 mm Luft); schichtweise keine frei schwebenden Stellen. Engste Stelle für Teile: 14,5 mm zwischen Objektiv und Rampe (v1 ca. 11).
 - **Restlicht:** von unten am Klappenrand (1,6 mm je Seite) und durch die Schlitze der Federarme.

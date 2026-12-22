@@ -24,7 +24,7 @@ Die Module stapeln sich von oben nach unten:
 
 **Elektronik:** Ein Raspberry Pi 3B steuert alles: Kamera, Bilderkennung über die
 [Brickognize](https://brickognize.com/)-API, die Stepper, den Servo und den Hallsensor. Kein ESP32.
-Verkabelung und Softwareplan: [code/ELECTRONICS_v2.md](code/ELECTRONICS_v2.md).
+Verkabelung und Softwareplan: [code/docs/ELECTRONICS_v2.md](code/docs/ELECTRONICS_v2.md).
 
 **Sortierlogik:** Auf der Weboberfläche des Pi wählt man bis zu 7 Teile aus, die je eine eigene Box bekommen,
 alles andere landet in der Restbox. Jedes erkannte Teil wird geloggt.
@@ -47,8 +47,8 @@ alles andere landet in der Restbox. Jedes erkannte Teil wird geloggt.
 | Pfad | Inhalt |
 |---|---|
 | [cad/](cad/README.md) | SolidCraft-Modelle (`.sc`), Build-Skripte (`*_build.py`), Exporte (`.step`, `.3mf`), Vorschaubilder; Details zu Konstruktion, Druck und Montage |
-| [code/ELECTRONICS_v2.md](code/ELECTRONICS_v2.md) | Elektronik- und Softwareplan mit [Schaltplan](code/wiring_v2.svg) |
-| [code/camera_module/](code/camera_module/SETUP.md) | Software auf dem Pi: Weboberfläche mit Automatikmodus, Erkennung, Boxwahl, Log, Einrichtung und Verkabelung |
+| [code/docs/ELECTRONICS_v2.md](code/docs/ELECTRONICS_v2.md) | Elektronik- und Softwareplan mit [Schaltplan](code/docs/wiring_v2.svg) |
+| [code/](code/) | Software auf dem Pi: Weboberfläche mit Automatikmodus, Erkennung, Boxwahl, Log; Einrichtung und Verkabelung in [code/docs/SETUP.md](code/docs/SETUP.md) |
 | [web/](web/) | Interaktive Erklärseite mit 3D-Modell |
 | [reference/](reference/) | Referenzfotos |
 | [stueckliste.md](stueckliste.md) | Material, Schrauben und Kosten |

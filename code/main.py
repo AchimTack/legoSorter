@@ -1,6 +1,6 @@
 """The sorter: runs the machine and its web page (page.html) with the sorting run, setup and test buttons.
 
-    python3 camera_test.py      then open http://legosorter.local:8000
+    python3 main.py      then open http://legosorter.local:8000
 
 No login: anyone in the home network can open the page. Stop it with Ctrl+C.
 Log of the last hour: logs/sorter.log next to this file and http://legosorter.local:8000/log

@@ -34,7 +34,7 @@ DIRECTION = {"feeder": -1, "upper": -1, "lower": -1}
 # turns DROP_EVERY degrees from one pocket to the next. Until 2026-12-21 it ran on at 0.9 rpm while the upper disc waited:
 # in the run of 21:00 the upper disc turned only 60 % of the time, 36 degrees per pocket on average, but after two waits
 # with a short turn between them two pockets could land a few mm apart and reach the camera together.
-POCKETS = 8                 # pockets of the printed feeder disc; 12 for the 12-pocket disc (2026-12-21), its speed follows by itself
+POCKETS = 14                # pockets of the feeder disc: 14 for the disc of feeder v2 (13 + 1 deep), 8 for the old v1 disc. Its speed follows by itself
 DROP_EVERY = 36             # degrees of the upper disc between two pockets (53 mm at the rim). 36 = the same pockets per minute
                             # as in the run of 2026-12-21 21:00. Smaller = more parts, but closer together
 
@@ -44,8 +44,9 @@ def feeder_rpm(upper_rpm):
     return round(max(upper_rpm, 0) * 360 / POCKETS / DROP_EVERY, 3)
 
 
-UPPER_RPM = 1.2
-SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 1.5 with 8 pockets
+UPPER_RPM = 1.6             # 1.2 until 2026-12-22. Simulated with the 14-pocket disc: 405 instead of 347 single parts per hour, 4 % instead of
+                            # 6 % landings with several parts (few landings, not yet run with real parts)
+SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 1.143 with 14 pockets
 BACK_OFF = 10               # degrees the lower disc turns back after a part was seen, pulls the next one away from the edge
 # Against jams the feeder turns back now and then and quickly forwards again, so it loses only about 5 s and no pocket.
 # If possible it does this while the other discs wait anyway. The Pi cannot notice a blocked motor, so it does this always.
@@ -60,7 +61,7 @@ UNJAM_RPM = 5               # 30 degrees take 1 s
 # Its parts need most of a turn to the outlet, so it is the store; the feeder is too far away to help quickly.
 # In the run of 2026-12-21 21:00 (182 parts) the discs turned 3.7 s median until the next part, but 25 % over 6.8 s and 10 % over 10.6 s.
 CATCH_UP_AFTER = 6
-CATCH_UP_RPM = 1.8          # upper; lower stays at 7, so touching parts get 4 x 8 mm less gap than at 1.2 (more double landings possible).
+CATCH_UP_RPM = 1.8          # upper; lower stays at 7, so touching parts get less gap than at 1.6 (more double landings possible).
                             # The feeder goes faster with it (feeder_rpm), the pockets stay DROP_EVERY apart
 
 STEPS_PER_REV = 4096        # half-steps, nominal

@@ -18,6 +18,9 @@ R_OUT=hypot(XO-XP,7); RC=R_OUT+.4        # aeusserer Schwenkradius, mit Luft
 DISH_Z=31.2+DZ; DISH_X=(52.5,64.5)            # tiefster Punkt; flacher Bereich innen/aussen
 DISH_SIDE=28.; DISH_OUT=22.; DISH_IN=8.  # Neigung seitlich, aussen, innen (innen flach, damit die Teile beim Kippen herausrutschen)
 DISH_W=6.5; DISH_FLARE=.2                # halbe Breite der Mitte unter dem Objektiv; wird zum Auswurf hin je mm so viel breiter
+# Gegenlager gegenueber dem Servo: M3x10 Senkkopf, von aussen in den Dom am Halter geschraubt, die Spitze dreht sich in der Klappe
+PIV_Y=27.8            # Aussenflaeche des Doms = Schraubenkopf buendig, Spitze bei PIV_Y-10
+PIV_HOLE=3.4; PIV_END=17.3               # Lagerloch in der Klappe: Durchmesser, Grund (0,5 mm hinter der Schraubenspitze)
 # Schacht
 YW=21.6; T=2.         # Seitenwand innen, Wandstaerke
 LENS_X=57.5; LENS_D=22.; LENS_Z=LID-28   # Objektiv: Mitte, Durchmesser, Spitze
@@ -119,6 +122,9 @@ a0=degrees(asin(-7/17)); ext("Flap_Deflector_Disc",side(-19.5),arc(XP,ZP,17,a0,1
 cyl("Horn_Screw_Access",4.5,12,L(XP,-24,ZP),EY,"cut",F)
 for i,x in enumerate((XP-11,XP+11)): cyl(f"Horn_Hole_{i+1}",1.5,4,L(x,-24,ZP),EY,"cut",F)
 
+# Gegenlager: Kegel innen an der Wand umschliesst das Lagerloch, schraeg, damit nichts daran haengen bleibt
+cone("Pivot_Cone",5.5,2.9,2.8,L(XP,18.9,ZP),[-v for v in EY],"join",F)
+cyl("Pivot_Hole",PIV_HOLE,21-PIV_END,L(XP,PIV_END,ZP),EY,"cut",F)
 ext("Flap_Edge_Bevel",side(21),[(XI-1,29+DZ),(XI+2.5,29+DZ),(XI-1,32.5+DZ)],42,"cut",F)   # 1,5 mm, Luft zur Schuette beim Kippen
 
 # ---------- Klappenhalter: rundum geschlossener Schacht ----------
@@ -145,6 +151,10 @@ box("Servo_Block",SX0,SX1,-33,-22.6,SB,LID,"join",D)
 box("Servo_Stop",SX0,SX1,-37,-32,ST+.1,LID,"join",D)
 cyl("Horn_Relief",35,3.5,L(XP,-24.5,ZP),EY,"cut",D)
 box("Horn_Slot",XP-17.5,XP+17.5,-24.5,-21,29+DZ,ZP,"cut",D)      # unten offen, die Scheibe der Klappe faehrt hier hoch
+# Dom fuer das Gegenlager, oben 45 Grad (Halter wird kopfueber gedruckt)
+ext("Pivot_Boss",front(XP-4.5),[(YO-.1,ZP-5),(PIV_Y,ZP-5),(PIV_Y,ZP+4.5),(YO-.1,ZP+4.5+PIV_Y-YO+.1)],9,"join",D)
+cyl("Pivot_Pilot",2.5,PIV_Y-YW+2,L(XP,YW-1,ZP),EY,"cut",D)
+cone("Pivot_Screw_Head",3.4,1.25,2.15,L(XP,PIV_Y,ZP),[-v for v in EY],"cut",D)
 SV="Servo_Bracket"
 box("Servo_Bracket",SX0,SX1,-37,-33,24+DZ,ST,"new",body=SV)
 box("Servo_Cutout",XP-6.3,XP+6.3,-38,-32,30.8+DZ,54+DZ,"cut",SV)

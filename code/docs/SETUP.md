@@ -86,7 +86,7 @@ All four are in the outer row: 8th, 9th, 11th and 16th from the SD card end. Pin
 - Leave the light sensors on the IR LED boards uncovered and work in a bright room. The LEDs then stay off, which
   keeps the load low for the first test.
 - Feeding the servo and one motor from the Pi is only for this test. From the second separator on, they get 5 V from the distribution board
-  (see [ELECTRONICS_v2.md](../ELECTRONICS_v2.md)).
+  (see [ELECTRONICS_v2.md](ELECTRONICS_v2.md)).
 
 ## 3. Connect with SSH (PC)
 
@@ -112,10 +112,12 @@ ssh-keygen -R legosorter.local
 In a second PowerShell window, in the `legoSorter` folder:
 
 ```powershell
-scp -r code/camera_module lego@legosorter.local:
+ssh lego@legosorter.local mkdir -p camera_module
+scp code/*.* lego@legosorter.local:camera_module/
 ```
 
-Use the same command again whenever the code changes. It keeps your saved flap positions.
+On the Pi the folder is called `camera_module`. `*.*` copies only the files directly in `code`, not `docs`.
+Repeat the second command whenever the code changes. It keeps your saved flap positions.
 
 ## 5. Set up the Pi (SSH window)
 
@@ -182,7 +184,7 @@ python3 sorter_test.py turn
 ## 9. Everything together
 
 ```bash
-python3 camera_test.py
+python3 main.py
 ```
 
 Open <http://legosorter.local:8000> on the PC. The page has no login, so anyone in your home network can use it.
@@ -209,7 +211,7 @@ The servo stays off and still until you press a button. If you stopped the progr
    - **Rest box not hit in the middle?** Press **Find position**, correct with the degree buttons, then **This is the rest box**. This is kept
      for good. Check it before the first run, otherwise parts can get stuck and block the chute.
 8. **Sorting run**: empty the flap, then press **Start**. The chute first looks for its start position with the Hall sensor (up to about 15 s).
-   Then the feeder turns at 0.9 rpm, the upper disc at 1.2 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
+   Then the feeder turns at 1.14 rpm, the upper disc at 1.6 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
    and the lower one turns back by 10° (`BACK_OFF`), so the next part moves away from the edge.
    Brickognize names the part, the chute turns to its box and the flap opens for 0.5 s (1 s if the part did not slide off, `OPEN_SECONDS` in `auto.py`). The discs go on
    when the flap closes. If it does not look empty 0.7 s later (`EARLY_SECONDS`), they stop again. Meanwhile the chute turns to the box that most of the last parts went to.
@@ -269,7 +271,7 @@ From now on the page is there about a minute after power-on, and it comes back a
 | What | Command on the Pi |
 |---|---|
 | Restart, needed after copying new code | `systemctl --user restart legosorter` |
-| Stop, needed before running `flap.py`, `separator.py` or `camera_test.py` by hand | `systemctl --user stop legosorter` |
+| Stop, needed before running `flap.py`, `separator.py` or `main.py` by hand | `systemctl --user stop legosorter` |
 | Show messages of the last hour | `cat ~/camera_module/logs/sorter.log`, or `/log` on the page. If the program does not start at all: `journalctl --user -u legosorter -e` |
 | No longer start at boot | `systemctl --user disable --now legosorter` |
 
@@ -293,6 +295,25 @@ has a connection, so the hotspot can also be switched on later. Set the hotspot 
 - Anyone in an open network can use the sorter page and try to log in with SSH. Switch it off again with
   `sudo python3 ~/camera_module/open_wifi.py remove`.
 
-## 12. Switch off
+## 12. Own recognition model (optional)
+
+The Pi can recognise parts itself instead of asking Brickognize. The model (`model.onnx`, `labels.json`) goes into
+`code/model/`; it is made by `ml/train/export_onnx.py` and is not in the repo. On the PC, after copying the software:
+
+```powershell
+scp -r code/model lego@legosorter.local:camera_module/
+scp ml/pi/install_local.sh lego@legosorter.local:camera_module/
+```
+
+Then once on the Pi. This installs `onnxruntime` into `pylib/`, tests the model, switches to it and restarts the page:
+
+```bash
+bash ~/camera_module/install_local.sh
+```
+
+Under **Setup and tests**, **Recognition** switches between Brickognize and the own model, also during a run. Results of the own model go to
+`logs/parts_local.csv` and `logs/answers_local.csv`.
+
+## 13. Switch off
 
 `sudo poweroff`. Wait until the green LED stops blinking before you unplug.

@@ -1,5 +1,5 @@
 // Closed-loop physics model of the machine: feeder -> chute -> upper spreader -> lower spreader -> flap. Runs in node and in the browser (Rapier).
-// The static shapes are the CAD meshes, the control follows code/camera_module/auto.py and separator.py.
+// The static shapes are the CAD meshes, the control follows code/auto.py and separator.py.
 // Units mm, g, s. Frame: the lower separator, z 0 = its underside; parts leave the feeder towards 165 degrees.
 import RAPIER from "./lib/rapier.mjs";
 import { PARTS, axleHull, mix, rngOf } from "./parts.mjs";
@@ -17,9 +17,9 @@ export const PHYS = { mu: .1, e: .5, dt: .002, coarse: .004, iterations: 4, freq
 
 export class Machine {
   static async init() { await RAPIER.init(); }
-  constructor({ meshes, disc = {}, grams = 200, seed = 0, control = {}, phys = {}, kinds = null, record = 0 }) {
+  constructor({ meshes, disc = {}, grams = 200, seed = 0, control = {}, phys = {}, kinds = null, extra = .35, record = 0 }) {
     this.disc = { ...CURRENT, ...disc }; this.c = { ...CONTROL, ...control }; this.p = { ...PHYS, ...phys }; this.seed = seed; this.rnd = rngOf(seed); const C = this.C = centre(this.disc);
-    this.kinds = kinds || mix(grams, this.rnd); this.n = this.kinds.length; this.record = record; this.frames = []; this.nextFrame = 0;
+    this.kinds = kinds || mix(grams, this.rnd, extra); this.n = this.kinds.length; this.record = record; this.frames = []; this.nextFrame = 0;
     const w = this.w = new RAPIER.World({ x: 0, y: 0, z: -9810 }), I = w.integrationParameters, p = this.p;
     I.lengthUnit = p.unit || 10; I.dt = p.dt; I.numSolverIterations = p.iterations; I.contact_natural_frequency = p.freq; if (p.pgs) I.numInternalPgsIterations = p.pgs;
     const F = RAPIER.TriMeshFlags, PRINT = 0x00010002, PART = 0x00020003;       // groups: printed parts touch only LEGO, LEGO touches both
@@ -111,7 +111,17 @@ export class Machine {
     const [p0, p2] = this.c.ideal, pitch = 2 * PI / this.disc.pockets.length, k = Math.floor(-this.rotor[0].a / pitch); if (k <= (this.kPocket ?? 0)) return; this.kPocket = k;
     const u = this.rnd(), n = u < p0 ? 0 : u < p0 + p2 ? 2 : 1; for (let j = 0; j < n; j++) { const i = this.stage.indexOf(0); if (i < 0) return; const y = 2.6 + (n == 2 ? (j - .5) * 22 : 0) + (this.rnd() - .5) * 8; this.put(i, [0, 1, 2].map(q => this.C[q] + 65 * U[q] + y * Y[q] - 11 * N[q])); this.mark(i, 2); this.drops.push([this.t - this.t0, i, this.rotor[0].a]); }
   }
-  control() { if (this.c.ideal) this.ideal(); return this.controlled(); }
+  control() { if (this.c.firstSpreader) return this.firstSpreader(); if (this.c.ideal) this.ideal(); return this.controlled(); }
+  firstSpreader() { // test: feeder and upper spreader turn without a stop; how far is each part from its neighbours once it lies on the upper cone?
+    const c = this.c, up = c.upper; let f = this.feederRpm(up); if (this.ahead >= c.shakeLatest) { this.shake = 2 * c.shakeBack; this.ahead = 0; } if (this.shake > 0) f = this.shaking(); else this.ahead += f * 6 * this.tick;
+    this.spin(f, up, 0); this.advance(); this.turning += this.tick; this.settled ||= new Set(); this.gaps ||= [];
+    const w = this.rotor[1].om, on = []; for (let i = 0; i < this.n; i++) { if (this.stage[i] == 3) { const v = this.body[i].linvel(), ok = hypot(v.x + w * this.x[3 * i + 1], v.y - w * this.x[3 * i]) < 10; this.ride ||= {}; this.ride[i] = ok ? (this.ride[i] || 0) + 1 : 0; on.push(i); } else if (this.stage[i] > 3 && this.stage[i] < 8) { if (!this.settled.has(i)) this.skipped = (this.skipped || 0) + 1; this.store(i, 8); } }
+    for (const i of on) { if (this.settled.has(i)) continue; const v = this.body[i].linvel(), x = this.x[3 * i], y = this.x[3 * i + 1], since = this.t - this.when[i][3], slow = hypot(v.x + w * y, v.y - w * x, v.z) < 12; this.calm ||= {}; this.calm[i] = slow ? (this.calm[i] || 0) + 1 : 0;
+      if (this.calm[i] < 25 && since < 4) continue; if (this.calm[i] < 25) (this.held ||= new Set()).add(i); this.settled.add(i); let g = 60, gr = 60; const A = this.body[i];
+      for (const j of on) if (j != i) {      // g = to any part, gr = only to parts that ride along
+        const B = this.body[j]; for (let a = 0; a < A.numColliders(); a++) for (let b = 0; b < B.numColliders(); b++) { const q = A.collider(a).contactCollider(B.collider(b), 60); if (q) { const e = max(0, q.distance); g = min(g, e); if (this.ride[j] >= 12) gr = min(gr, e); } } }
+      this.gaps.push([+(this.t - this.t0).toFixed(2), this.kinds[i], +g.toFixed(1), round(hypot(x, y)), +((atan2(y, x) - this.rotor[1].a) / DEG).toFixed(1), on.length, +gr.toFixed(1)]); }
+  }
   controlled() {    // one tick of the run, like auto.py and separator.py
     const c = this.c, now = this.t, seven = () => { for (const s of this.stage) if (s == 7) return true; return false; }, S = this.sub;
     if (this.c.feederOnly) { let f = this.feederRpm(c.upper); if (this.ahead >= c.shakeLatest) { this.shake = 2 * c.shakeBack; this.ahead = 0; } if (this.shake > 0) f = this.shaking(); else this.ahead += f * 6 * this.tick;
@@ -142,7 +152,7 @@ export class Machine {
   result(wall, turns) {
     const L = this.landings, T = this.clock, multi = L.filter(a => a.kinds.length > 1).length, first = L.length ? L[0].clock : 0, s = this.stage, cnt = f => s.reduce((a, v) => a + f(v), 0), pc = (a, q) => a.length ? +[...a].sort((x, y) => x - y)[min(a.length - 1, a.length * q | 0)].toFixed(1) : 0;
     const rest = []; for (let i = 0; i < this.n; i++) if (s[i] >= 2 && s[i] < 7) { const [a, b, z] = this.x.slice(3 * i, 3 * i + 3); rest.push({ kind: this.kinds[i], stage: s[i], r: round(hypot(a, b)), az: round(atan2(b, a) / DEG), z: round(z), dwell: round(this.t - this.when[i][s[i]]) }); }
-    return { pockets: this.disc.pockets.length, disc: this.disc.name, seed: this.seed, parts: this.n, level: round(this.level), clock: round(T), sim: round(this.t - this.t0), a0: this.a0, wall: round(wall), landings: L.length, delivered: this.delivered, singles: L.length - multi, multi, multiShare: +(multi / max(L.length, 1)).toFixed(3),
+    return { gaps: this.gaps, skipped: this.skipped || 0, held: this.held?.size || 0, pockets: this.disc.pockets.length, disc: this.disc.name, seed: this.seed, parts: this.n, level: round(this.level), clock: round(T), sim: round(this.t - this.t0), a0: this.a0, wall: round(wall), landings: L.length, delivered: this.delivered, singles: L.length - multi, multi, multiShare: +(multi / max(L.length, 1)).toFixed(3),
       singlesPerHour: round(3600 * max(0, L.length - multi - (L.length && L[0].kinds.length == 1)) / max(T - first, 1)), first: round(first), dropped: cnt(v => v >= 2), hopper: cnt(v => v == 1), turns: +turns.toFixed(2),
       torque: this.rotor.map(r => [pc(r.tq, .5), pc(r.tq, .95), +(r.slip / DEG).toFixed(0)]), jams: this.jams, lost: this.lost, rest, L, drops: this.drops.map(([t, i, a]) => [+t.toFixed(2), this.kinds[i], +a.toFixed(3)]), turning: round(this.turning) };
   }

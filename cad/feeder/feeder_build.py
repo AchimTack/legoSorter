@@ -8,11 +8,14 @@ TILT=50.; AZ=165.     # Neigung der Scheibe; Richtung des Fallschachts wie v1
 CX,CZ=5.,62.9         # Scheibenmitte (v1: 28 / 62): weiter vorn, dahinter ist Platz fuer den Zickzack-Schacht
 DISC_R=74.; DISC_T=5.; BACK=.5    # Scheibe: Radius, Dicke, Abstand zur Rueckwand
 GAP=.8; PLATE=4.; WALL=2.4        # Luft am Rand, Rueckwand, Wand
-TOP=130.              # Oberkante rundum: Vorrat ist ganz umschlossen, nichts faellt heraus
+TOP=130.              # hoechste Stelle: Rand oben an der Scheibe
+TOWER=((40.,TOP),(88.,95.))   # Oberkante des Fallschachts (x, z): faellt nach hinten ab. Teile blieben im hinteren Drittel meist unter z 80, sehr sprungfreudige bis 94 (Simulation)
+HOP_Z=85.; RIM=22.    # Rand der Wanne: vorn waagerecht auf HOP_Z (18 ueber der oberen Marke), oben um die Scheibe RIM ueber der Rueckwand (16,5 vor der Scheibe).
+                      # Vorher rundum 130: die Ecken ragten 104 vor die Scheibenmitte, die Scheibe liess sich schlecht einsetzen
 FILL_Z=(57.,67.)      # Fuellmarken: ca. 0,2 l (damit anfangen) und 0,3 l
-# Taschen: 2 lange (Balken/Achse 5, Zahnrad 24 hochkant) und 12 normale. Mindestens 9,4 tief: 8 mm dicke Teile klemmen in flacheren
-# Schlitzen zwischen Schlitzboden und Rand (Simulation)
-SLOT=(18.2,9.4); LONG=(44.,11.); LONG_SHARE=1.95; SLOTS=12
+# Taschen: 13 normale und 1 tiefe fuer das 16er-Zahnrad. Flacher als v2 (9,4), damit seltener zwei Pins in einer Tasche liegen; 7,6 + Luft am
+# Rand liess dicke Teile in kurzen Laeufen durch (Simulation in sim/), ein laengerer Klemmtest fehlt noch: bei Klemmern SLOT wieder auf 9,4
+SLOT=(18.2,7.6); DEEP=(20.,14.); DEEP_SHARE=1.1; SLOTS=13
 POCKET_CH=.8; POCKET_FLARE=1.     # Fase vorn; Tasche wird nach hinten je Seite so viel breiter
 RIDGE_R=(12.,61.); RIDGE_H=3.5    # 2 Rippen vorn, ruehren den Vorrat und drehen lange Teile
 PAD_D=6.; PAD_T=.6; PAD_FIT=.3; PAD_GAP=.05; PAD_R=28.   # 3 PTFE-Gleitpunkte: Dicke nachmessen!
@@ -93,6 +96,9 @@ DB="Driver_ULN2003"            # Platzhalter, nicht drucken
 ext("Driver_Board",side(yf),[(DRV_X-17.5,DRV_Z-16),(DRV_X+17.5,DRV_Z-16),(DRV_X+17.5,DRV_Z+16),(DRV_X-17.5,DRV_Z+16)],1.6,"new",body=DB)
 ext("Driver_Plugs_Envelope",side(yf-1.5),[(DRV_X-15,DRV_Z-11),(DRV_X+15,DRV_Z-11),(DRV_X+15,DRV_Z+11),(DRV_X-15,DRV_Z+11)],21.5,"join",DB)
 comb(G,["Ring"],"join","Join_Ring")
+# ---------- Rand der Wanne: weg ist nur, was hoeher als HOP_Z und weiter als RIM vor der Rueckwand liegt ----------
+ext("Hopper_Rim",side(-110),[(-110,HOP_Z),(on_n(RIM,HOP_Z),HOP_Z),(on_n(RIM,TOP+5),TOP+5),(-110,TOP+5)],-220,"cut",G)
+ext("Tower_Top",side(-110),[*TOWER,(110,TOWER[1][1]),(110,TOP+10),(TOWER[0][0],TOP+10)],-220,"cut",G)
 # ---------- Motor direkt an der Rueckwand, M3x8 Senkkopf von vorn, Muttern hinten ----------
 cyl("Motor_Boss_Hole",9.6,PLATE+2,D(0,0,-PLATE-1),N,"cut",G)
 for i,t in enumerate((-17.5,17.5)):
@@ -118,10 +124,7 @@ for i,a in enumerate((30,150,270)):
     q=radians(a); u,t=PAD_R*cos(q),PAD_R*sin(q); PADS.append(f"Glide_Pad_{i+1}")
     cyl(f"Glide_Pad_Pocket_{i+1}",PAD_D+PAD_FIT,PAD_T+.5,D(u,t,PAD_GAP-.5),N,"cut",B)
     cyl(f"Glide_Pad_{i+1}",PAD_D,PAD_T,D(u,t,PAD_GAP),N,"new",body=PADS[-1])   # Kaufteil
-pitch=360/(2*LONG_SHARE+SLOTS); POCKETS=[]
-for k in (0,180):
-    POCKETS.append((k,)+LONG)
-    for i in range(SLOTS//2): POCKETS.append((k+pitch*(LONG_SHARE/2+.5+i),)+SLOT)
+pitch=360/(DEEP_SHARE+SLOTS); POCKETS=[(0,)+DEEP]+[(pitch*(DEEP_SHARE/2+.5+i),)+SLOT for i in range(SLOTS)]
 for i,(a,w,d) in enumerate(POCKETS):
     q=radians(a); h=w/2; ri=DISC_R-d; et=[-sin(q)*U[k]+cos(q)*Y[k] for k in range(3)]
     ext(f"Slot_{i+1}",{"origin":D(ri*cos(q),ri*sin(q),0),"x_dir":et,"y_dir":list(N)},
