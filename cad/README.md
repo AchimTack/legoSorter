@@ -466,13 +466,16 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
   diese Schraube lösen. Neu: `camera_module_flap.3mf` und `camera_module_flap_holder.3mf`. Maße `PIV_*` im Skript.
   Stand davor: lokal in `archiv/camera_module_vor_klappenlager_2026-12-22/`. In `integration.sc` den Link aktualisieren.
 - **Lage seit 2026-12-20:** Klappe, Servo und Halterunterkante 3 mm tiefer, Kamera 3 mm weiter innen (Objektiv bei x 57,5), Mulde 1,5 mm mit nach innen.
-- **Kamera:** ohne IR-Platinen. Sie liegt auf den Ecken der Platine (25 × 30 mm) und rastet in zwei Federarme, keine Schrauben.
+- **Kamera:** ohne IR-Platinen. Die Platine (25 × 30 mm) liegt rundum auf 1,5 mm Rand, keine Schrauben. Seit 2026-12-22 (nicht gedruckt) hält sie der Deckel statt
+  der zwei Federarme: vier Stempel drücken auf die Ecken, je mit einem 0,8 mm schmalen Grat (0,2 mm Übermaß), der sich beim Anschrauben anpasst.
+  Bei abgenommenem Deckel liegt die Kamera lose. Platinendicke 1,6 mm ist angenommen (`PCB_T`): wackelt sie, dünnes Schaumklebeband auf die Stempel;
+  liegt der Deckel nicht an, die Grate kürzen. An den Ecken dürfen hinten keine Schraubenköpfe sitzen. Halter und Deckel gehören zusammen.
 - **LEDs** (seit 2026-12-22 zwei, nicht gedruckt): PATIKIL 3 mm, vorverdrahtet, 3–6 V, 20 mA, in der inneren Wand links und rechts neben dem Objektiv
-  (y ±15,5, z 62), 45° nach oben. Sie beleuchten Decke und Wände des Schachts, auf die Klappe fällt nur gestreutes Licht. Der Austritt liegt über
+  (y ±15,5, z 62), 45° nach oben und 45° nach außen zur Seitenwand gedreht. Sie beleuchten die Seitenwände über dem Bildfeld, auf die Klappe fällt nur gestreutes Licht. Der Austritt liegt über
   der Objektivspitze (z 61), die Kamera sieht die LEDs nicht direkt. Von hinten unten einschieben (Bohrung Ø3,2, hinten Ø6,6 für den Schrumpfschlauch)
   und mit einem Tropfen Heißkleber sichern. Beide parallel an **5 V und GND**, nicht an einen GPIO-Pin. Durchmesser hinten geschätzt, vor dem
-  Kleben prüfen. Halter hell drucken, sonst schluckt der Schacht das Licht. Grobe Lichtrechnung (weißer Schacht): etwa so hell wie vorher mit
-  einer LED, aber deutlich gleichmäßiger. Maße `LED_*` im Skript.
+  Kleben prüfen. Halter hell drucken, sonst schluckt der Schacht das Licht. Grobe Lichtrechnung (weißer Schacht):
+  40–65 % mehr Licht auf der Klappe als ohne die Drehung nach außen, gleich gleichmäßig. Maße `LED_*` im Skript.
 - **Mulde in der Klappe** (Vorschau `camera_module_flap.png`): flache Mitte unter dem Objektiv, Schrägen seitlich 28°, außen 22°, innen nur 8°,
   damit die Teile beim Kippen herausrutschen. Maße `DISH_*` im Skript. Grobe Simulation (Kugel mit Reibung, ohne Kippen und Verhaken):
   44–68 % statt 18–21 % der Teile bleiben näher als 8 mm an der Mitte liegen. Mit echten Teilen nicht getestet.
@@ -481,7 +484,7 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
 - **Software:** Der Bildausschnitt `FLAP` in `code/recognize.py` passt nicht mehr, danach „Calibrate white“.
 - **Geprüft im Modell:** keine Überschneidung mit Sorter, Schütte, Separator und Trichter; Halter lässt sich mit dem Deckel von oben einsetzen
   (0,4 mm Luft); schichtweise keine frei schwebenden Stellen. Engste Stelle für Teile: 14,5 mm zwischen Objektiv und Rampe (v1 ca. 11).
-- **Restlicht:** von unten am Klappenrand (1,6 mm je Seite) und durch die Schlitze der Federarme.
+- **Restlicht:** von unten am Klappenrand (1,6 mm je Seite).
 - **Höhe weiter senken:** Grenze ist der Schwenkbereich der Klappe unter dem Objektiv. Ginge nur mit geändertem Deckel.
 
 ## Sorter (Sortiermodul)
