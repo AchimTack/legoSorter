@@ -22,8 +22,9 @@ PINS = {
     "lower": (17, 27, 22, 10),  # header pins 11, 13, 15, 19
 }
 # Makes positive rpm turn towards the outlet. Upper and lower are confirmed on the real machine.
-# The feeder must turn clockwise, seen from the hopper. With 1 it turned the other way (2026-12-20).
-DIRECTION = {"feeder": -1, "upper": -1, "lower": -1}
+# The feeder must turn clockwise, seen from the hopper. Feeder v2 is driven directly: 1 (since 2026-12-23, -1 turned it the wrong way).
+# The old v1 had gears in between, which reverse the direction: it needs -1.
+DIRECTION = {"feeder": 1, "upper": -1, "lower": -1}
 
 # Speeds for separating. The rim (r 85 mm) moves 8.9 mm/s per rpm.
 # Parts that touch on the upper disc are pulled apart on the lower one: gap = (ratio - 1) x part length.
@@ -48,11 +49,12 @@ UPPER_RPM = 1.6             # 1.2 until 2026-12-22. Simulated with the 14-pocket
                             # 6 % landings with several parts (few landings, not yet run with real parts)
 SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 1.143 with 14 pockets
 BACK_OFF = 10               # degrees the lower disc turns back after a part was seen, pulls the next one away from the edge
-# Against jams the feeder turns back now and then and quickly forwards again, so it loses only about 5 s and no pocket.
+# Against jams the feeder turns back now and then and quickly forwards again, so it loses only about 3 s and no pocket.
 # If possible it does this while the other discs wait anyway. The Pi cannot notice a blocked motor, so it does this always.
 SHAKE_AFTER = 90            # degrees forwards, from then on it uses the next wait
 SHAKE_LATEST = 180          # degrees forwards, then it does not wait any longer
-SHAKE_BACK = 45             # degrees back. 15 was not enough, pins stuck end-first in a pocket were carried up as a bundle
+SHAKE_BACK = 30             # degrees back, a bit more than one pocket (25.7). 45 until 2026-12-23, more than needed with feeder v2. 15 was not enough
+                            # on v1, pins stuck end-first in a pocket were carried up as a bundle
 SHAKE_RPM = 3
 # A long gap between parts may mean a part jams at the edge of the upper or lower disc: then both turn back a little.
 UNJAM_BACK = 30             # degrees back for the upper and lower disc

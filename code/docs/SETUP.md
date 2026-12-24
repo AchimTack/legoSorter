@@ -215,7 +215,7 @@ The servo stays off and still until you press a button. If you stopped the progr
    and the lower one turns back by 10° (`BACK_OFF`), so the next part moves away from the edge.
    Brickognize names the part, the chute turns to its box and the flap opens for 0.5 s (1 s if the part did not slide off, `OPEN_SECONDS` in `auto.py`). The discs go on
    when the flap closes. If it does not look empty 0.7 s later (`EARLY_SECONDS`), they stop again. Meanwhile the chute turns to the box that most of the last parts went to.
-   - The feeder turns back by 45° against jams and quickly forwards again, if possible while the discs wait, at the latest after 180° (`SHAKE_*`). A blocked motor is not noticed.
+   - The feeder turns back by 30° against jams and quickly forwards again, if possible while the discs wait, at the latest after 180° (`SHAKE_*`). A blocked motor is not noticed.
      To run without the feeder, set its speed in `SPIN_RPM` to 0.
    - Parts that are unsure (below 60 %) or not recognised go to the rest box. The colour is not checked.
    - Several parts at once go to the rest box ("several parts at once"). The software looks for something outside the frame that

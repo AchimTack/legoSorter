@@ -13,11 +13,10 @@ TOWER=((40.,TOP),(88.,95.))   # Oberkante des Fallschachts (x, z): faellt nach h
 HOP_Z=85.; RIM=22.    # Rand der Wanne: vorn waagerecht auf HOP_Z (18 ueber der oberen Marke), oben um die Scheibe RIM ueber der Rueckwand (16,5 vor der Scheibe).
                       # Vorher rundum 130: die Ecken ragten 104 vor die Scheibenmitte, die Scheibe liess sich schlecht einsetzen
 FILL_Z=(57.,67.)      # Fuellmarken: ca. 0,2 l (damit anfangen) und 0,3 l
-# Taschen: 13 normale und 1 tiefe fuer das 16er-Zahnrad. Flacher als v2 (9,4), damit seltener zwei Pins in einer Tasche liegen; 7,6 + Luft am
-# Rand liess dicke Teile in kurzen Laeufen durch (Simulation in sim/), ein laengerer Klemmtest fehlt noch: bei Klemmern SLOT wieder auf 9,4
-SLOT=(18.2,7.6); DEEP=(20.,14.); DEEP_SHARE=1.1; SLOTS=13
+# Taschen (Breite, Tiefe radial): 11 normale, 2 doppelt breite und 1 tiefe fuer das 16er-Zahnrad. Seit 2026-12-23 tiefer (vorher 7,6 / 14).
+# Doppelte Tasche = 2 normale Schlitze nebeneinander + 1 in der Mitte: der Boden folgt so dem Rand und ist ueberall gleich tief
+SLOT=(18.2,9.5); DEEP=(20.,15.); SLOTS=13; WIDE=(5,10)   # WIDE: Nummern der doppelten Taschen, 0 = die tiefe; 14 Taschen gesamt
 POCKET_CH=.8; POCKET_FLARE=1.     # Fase vorn; Tasche wird nach hinten je Seite so viel breiter
-RIDGE_R=(12.,61.); RIDGE_H=3.5    # 2 Rippen vorn, ruehren den Vorrat und drehen lange Teile
 PAD_D=6.; PAD_T=.6; PAD_FIT=.3; PAD_GAP=.05; PAD_R=28.   # 3 PTFE-Gleitpunkte: Dicke nachmessen!
 WIN_R0=54.; WIN_W0=29.; WIN_W1=33.; WIN_E=18.; SKEW=18.  # Fenster; WIN_E: Einlaufkante am Rand, dadurch fallen die Teile mittig in den Schacht (vorher 33); Einlaufkante 45 Grad schraeg: uebereinander liegende Teile fallen nacheinander
 SH_Y=33.; RING_H=10.; RO=87.6; RI=85.2
@@ -26,7 +25,7 @@ MF=-PLATE             # Anschraubflaeche des Motors (n)
 W0=32.6; GX=30.; GUARD_GAP=.6; GUARD_T=2.; RAMP=40.
 B1=(60.,44.); B_T=2.4       # untere Kante der oberen Rampe, Dicke
 C1=(53.,-2.); C_T=2.        # untere Kante der unteren Rampe, Dicke
-SKIRT_GAP=3.          # Wange reicht so weit ueber den Kegel des Separators (Stege 1,4 hoch), wie der Abweiser: weniger Teile springen seitlich weg
+SKIRT_GAP=23.         # Abstand der Wange zum Kegel des Separators (Stege 1,4 hoch). Seit 2026-12-23 20 mm kuerzer, vorher 3 (so tief wie der Abweiser)
 INS_SX=24.; INS_SZ=48.
 DRV_X=42.; DRV_Z=28.; DRV_HX=30.5; DRV_HZ=27.; DRV_S=6.  # ULN2003 wie v1
 
@@ -124,14 +123,18 @@ for i,a in enumerate((30,150,270)):
     q=radians(a); u,t=PAD_R*cos(q),PAD_R*sin(q); PADS.append(f"Glide_Pad_{i+1}")
     cyl(f"Glide_Pad_Pocket_{i+1}",PAD_D+PAD_FIT,PAD_T+.5,D(u,t,PAD_GAP-.5),N,"cut",B)
     cyl(f"Glide_Pad_{i+1}",PAD_D,PAD_T,D(u,t,PAD_GAP),N,"new",body=PADS[-1])   # Kaufteil
-pitch=360/(DEEP_SHARE+SLOTS); POCKETS=[(0,)+DEEP]+[(pitch*(DEEP_SHARE/2+.5+i),)+SLOT for i in range(SLOTS)]
-for i,(a,w,d) in enumerate(POCKETS):
+rimw=lambda w:2*degrees(asin(w/2/DISC_R)); half=degrees(atan((SLOT[0]/2-.4)/(DISC_R-SLOT[1])))   # Winkel am Rand; Versatz der Haelften einer doppelten Tasche, 0,8 ueberlappt (genau aneinander lehnt der CAD-Kern ab)
+KIND=["deep"]+["wide" if i in WIDE else "slot" for i in range(1,SLOTS+1)]
+ANG={"deep":rimw(DEEP[0]),"slot":rimw(SLOT[0]),"wide":rimw(SLOT[0])+2*half}
+web=(360-sum(ANG[k] for k in KIND))/len(KIND)     # Stege zwischen den Taschen alle gleich breit
+POCKETS=[]; a=-ANG["deep"]/2
+for i,k in enumerate(KIND):
+    m=a+ANG[k]/2; a+=ANG[k]+web
+    for j,o in enumerate((0,-half,half) if k=="wide" else (0,)): POCKETS.append((f"Slot_{i+1}"+(f"_{'ABC'[j]}" if k=="wide" else ""),m+o)+(DEEP if k=="deep" else SLOT))
+for name,a,w,d in POCKETS:
     q=radians(a); h=w/2; ri=DISC_R-d; et=[-sin(q)*U[k]+cos(q)*Y[k] for k in range(3)]
-    ext(f"Slot_{i+1}",{"origin":D(ri*cos(q),ri*sin(q),0),"x_dir":et,"y_dir":list(N)},
+    ext(name,{"origin":D(ri*cos(q),ri*sin(q),0),"x_dir":et,"y_dir":list(N)},
         [(-h-POCKET_FLARE,n0-.01),(h+POCKET_FLARE,n0-.01),(h,n1-POCKET_CH),(h+POCKET_CH,n1+.01),(-h-POCKET_CH,n1+.01),(-h,n1-POCKET_CH)],d+3,"cut",B)
-for i,k in enumerate((1,-1)):
-    ext(f"Ridge_{i+1}",{"origin":D(0,k*RIDGE_R[0],n1),"x_dir":list(U),"y_dir":list(N)} if k<0 else {"origin":D(0,k*RIDGE_R[1],n1),"x_dir":list(U),"y_dir":list(N)},
-        [(-4,-.5),(4,-.5),(1,RIDGE_H),(-1,RIDGE_H)],RIDGE_R[1]-RIDGE_R[0],"join",B)      # Normale zeigt nach -t
 cyl("Shaft_Round",5.2,1.2,D(0,0,n0-.01),N,"cut",B)
 f=degrees(asin(1.6/2.57)); ext("Shaft_Flats",tilted(n0),arc(2.57,-f,f,8)+arc(2.57,180-f,180+f,8),DISC_T+1,"cut",B)   # durchgehend, die Welle steht vorn 2 mm vor
 # ---------- Einsatz im Fallschacht ----------
@@ -166,4 +169,4 @@ c("appearance.assign",bodies=PADS,color="#1a1a1a"); c("appearance.assign",bodies
 for b,p in ((G,W(tip,0,0)),(B,D(0,45,n0)),(I,W(70,-W0,0))): c("body.print_face",body=b,point=p)
 if __name__=="__main__":
     json.dump({"commands":C},open("feeder_build.json","w"),indent=0)
-    print(len(C),"Schritte, Taschen",len(POCKETS))
+    print(len(C),"Schritte, Taschen",len(KIND),"Steg am Rand",round(radians(web)*DISC_R,1))

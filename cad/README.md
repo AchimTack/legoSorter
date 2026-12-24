@@ -36,7 +36,7 @@ keine Versionsnummer, ältere Stände liegen nur lokal in `cad_backup/archiv/`.
 | Camera Module v1 (archiviert) | lokal in `archiv/camera_module_v1_2026-12-20/` | – | Am 2026-12-20 durch v2 ersetzt |
 | Camera Module (Kameramodul v2, geschlossener Schacht) | `camera_module/camera_module.sc` (aus `camera_module_build.py`) | `_housing` (um 45° drehen), `_flap_holder`, `_servo_bracket`, `_flap`, `_lid` (zwei Schraubenlöcher versetzt) | Neu (2026-12-20), noch nicht gedruckt, in `integration.sc` verlinkt, siehe [v2](#camera-module-v2-geschlossener-schacht) |
 | Sorter (Sortiermodul) | `sorter/sorter.sc` (aus `sorter_build.py`) | `_housing`, `_chute`, `_hub`, `_motor_plate`, `_box` (7×), `_rest_box` | v2 (2026-12-16), noch nicht gedruckt |
-| Feeder (Zuführung, 0,3 l Vorrat) | `feeder/feeder.sc` (aus `feeder_build.py`) | `feeder_housing`, `feeder_disc`, `feeder_drop_chute` | Fassung v2 (2026-12-22) mit neuer Scheibe (13 + 1 Taschen), nur simuliert, noch nicht gedruckt. In `integration.sc` den Link aktualisieren, siehe [Feeder](#feeder-zuführung-mit-schräger-scheibe) |
+| Feeder (Zuführung, 0,3 l Vorrat) | `feeder/feeder.sc` (aus `feeder_build.py`) | `feeder_housing`, `feeder_disc`, `feeder_drop_chute` | Fassung v2, seit 2026-12-23 auf der Maschine. Scheibe am 2026-12-23 geändert (glatt, Taschen 9,5 mm tief, 2 doppelt breit), diese Fassung ist noch nicht gedruckt. In `integration.sc` den Link aktualisieren, siehe [Feeder](#feeder-zuführung-mit-schräger-scheibe) |
 | Feeder v1 (archiviert) | lokal in `archiv/feeder_v1_2026-12-22/` | – | Am 2026-12-22 durch v2 ersetzt |
 | Feeder v2 mit 12 + 2 Taschen (archiviert) | lokal in `archiv/feeder_v2_12plus2_taschen_2026-12-22/` | – | Nie gedruckt, am 2026-12-22 durch die Scheibe mit 13 + 1 Taschen ersetzt. Gehäuse und Einsatz sind gleich |
 | Gesamtmaschine | `00 integration/integration.sc` | – | alle Module gestapelt, Separator-Links auf Umbau 2026-12-19 |
@@ -196,7 +196,11 @@ simuliert (MuJoCo), noch nicht gedruckt und nicht mit echten Teilen getestet.** 
 
 - **Teilegröße:** kleine Technic-Teile bis ca. 24 × 17 mm (Pin 3L, Achse 3, Balken 3, Zahnrad 16). Für längere Teile ist die Scheibe nicht gemacht. Grenzen der übrigen Module: Objektiv/Rampe 14,5 mm, Trichter 30 mm,
   Auslauf der Schütte 38 mm, Klappe 41 mm. Lange Teile nimmt die Scheibe in der Simulation deutlich seltener mit als kleine.
-- **Taschen:** 13 Schlitze 18,2 × 7,6 mm und eine tiefe 20 × 14 mm für das 16er-Zahnrad. Die flacheren Schlitze lassen weniger Platz für einen zweiten Pin.
+- **Scheibe (2026-12-23):** Die alte lief mit zu viel Reibung. Jetzt ist sie vorn glatt (die zwei Rippen sind weg) und alle Taschen sind tiefer:
+  11 Schlitze 18,2 × 9,5 mm, 2 doppelt breite (rund 39 mm am Rand, 9,5 tief) und eine tiefe 20 × 15 mm für das 16er-Zahnrad. Weiterhin 14 Taschen, die Stege dazwischen
+  sind alle gleich breit (11 bis 12 mm am Rand). Nur `feeder_disc.3mf` neu drucken. Im Modell geprüft, nicht simuliert und nicht mit Teilen getestet.
+  Parameter `SLOT`, `DEEP`, `WIDE`. Stand davor: lokal in `archiv/feeder_v2_13plus1_mit_rippen_2026-12-23/`.
+- **Taschen der Scheibe davor:** 13 Schlitze 18,2 × 7,6 mm und eine tiefe 20 × 14 mm. Die Zahlen gelten nur für sie, mit Rippen.
   Simuliert (`sim/`, nur lokal) mit 40 g kleinen Technic-Teilen (Anteile aus dem Protokoll des Sortierers und aus LEGO-Sets):
 
   | Scheibe, obere Separator-Scheibe | mehrere Teile zugleich in der Kamera | einzelne Teile je Stunde |
@@ -206,7 +210,7 @@ simuliert (MuJoCo), noch nicht gedruckt und nicht mit echten Teilen getestet.** 
   | **13 + 1 Taschen, 1,6 U/min** | 4 ± 2 % (nur 97 Landungen) | 405 |
 
 - **Offen, zuerst prüfen: Klemmen 8 mm dicke Teile?** Eine frühere Simulation (MuJoCo) warnte davor bei Schlitzen unter 9,4 mm. In den neuen Läufen kamen
-  35 von 36 dicken Teilen heraus und nichts klemmte, der längere Klemmtest wurde aber abgebrochen. Falls etwas klemmt: `SLOT` in `feeder_build.py` zurück auf 9,4.
+  35 von 36 dicken Teilen heraus und nichts klemmte, der längere Klemmtest wurde aber abgebrochen. Die Schlitze sind seit 2026-12-23 mit 9,5 mm tiefer als diese Grenze. Falls trotzdem etwas klemmt: `SLOT` in `feeder_build.py` vergrößern.
 - **Füllmenge und Motor (ca. 34 mNm), simuliert:** 60 Teile 10 mNm im Mittel, 110 Teile (ca. 0,2 l) 17, meist unter 23. 170 Teile (ca. 0,3 l) 27, zeitweise 38,
   also über dem, was der Motor schafft. Deshalb mit der unteren Marke anfangen.
 
@@ -221,13 +225,17 @@ folgt oben der Scheibe mit 22 mm über der Rückwand (`RIM`). Der Fallschacht f�
 | Gehäuse | 245 cm³ | 204 cm³ |
 | Rand über der 0,3-l- / 0,2-l-Marke | 63 / 73 mm | 18 / 28 mm |
 
-- **Einsetzen:** Scheibe von schräg oben gerade auf die Welle schieben, an den beiden Rippen halten. Rundum bleiben 0,8 mm Luft, der gerade Weg ist im Modell auf 44 mm frei.
+- **Einsetzen:** Scheibe von schräg oben gerade auf die Welle schieben, am Rand in zwei Taschen greifen (die Rippen zum Halten gibt es seit 2026-12-23 nicht mehr). Rundum bleiben 0,8 mm Luft, der gerade Weg ist im Modell auf 44 mm frei.
 - **Simuliert (Rapier):** 464 mal rollte ein Teil von oben die Scheibe hinunter (15 und 30 g Vorrat), keins fiel heraus. Beim Einfüllen aus 65 mm über dem Rand
   sprangen einzelne Teile hinaus (0 bei 40 g, 3 von rund 1330 bei 120 g, mehr bei 200 g, das liegt aber schon über dem Rand). Deshalb langsam und dicht über dem Vorrat einfüllen.
 - **Fallschacht, simuliert:** 177 einzelne Teile fielen durch das Fenster, keins über die Wand. Im hinteren Drittel blieben sie meist unter z 80, sehr sprungfreudige kamen in einem früheren, gröberen Lauf bis z 94.
 - **Nur `feeder_housing.3mf` ist neu**, Scheibe und Einsatz passen unverändert. Springen im Betrieb doch Teile hinaus: `HOP_Z` auf 95 setzen (Seitenwand dann 50 mm).
 
-**Einsatz (Drop_Chute):** 24 statt 41 cm³. Untere Rampe endet bei x 53 / z −2, Wange unter den Rutschflächen. Unten folgt sie seit
+**Einsatz kürzer (2026-12-23):** Die Wange endet unten 20 mm höher (`SKIRT_GAP` 23 statt 3, weiter parallel zum Kegel). Der Einsatz ragt noch 22 statt 42 mm unter das Modul, 23 cm³.
+Rampen, Schutzwand und Schrauben sind gleich, nur `feeder_drop_chute.3mf` neu drucken. Im Modell geprüft, nicht simuliert: Zwischen Wange und Kegel sind jetzt 23 mm offen,
+deshalb darauf achten, ob mehr Teile seitlich wegspringen. Stand davor: lokal in `archiv/feeder_v2_langer_einsatz_2026-12-23/`. Der nächste Absatz beschreibt ihn.
+
+**Einsatz (Drop_Chute), lange Wange:** 24 statt 41 cm³. Untere Rampe endet bei x 53 / z −2, Wange unter den Rutschflächen. Unten folgt sie seit
 2026-12-22 dem Kegel des Separators mit 3 mm Abstand (1,6 mm über den Stegen, `SKIRT_GAP`), fast so tief wie der Abweiser, damit weniger Teile seitlich wegspringen.
 Simuliert, sprungfreudige Teile: 12 von 647 sprangen direkt hinaus statt 16 von 659. Selten bleibt ein Teil, das am Abweiser vorbeikommt, in der zweiten Runde
 außen hinter der Wange liegen (3 von 747, bei sprungfreudigen 2 von 647, vorher 0). Beim ersten Test darauf achten.
@@ -268,7 +276,7 @@ Beide Rampen gegenläufig zur Seite geneigt (obere fällt von der Wange weg, unt
 
 Höchstens rund 1 Prozentpunkt besser, deshalb nicht gebaut.
 
-- **Druck** ohne Stützen, alle drei `.3mf` liegen richtig: Gehäuse 175,2 × 175,2 × 130 mm (nicht drehen, nur schmaler Brim), Scheibe 148 × 148 × 8,5 mm
+- **Druck** ohne Stützen, alle drei `.3mf` liegen richtig: Gehäuse 175,2 × 175,2 × 130 mm (nicht drehen, nur schmaler Brim), Scheibe 148 × 148 × 5 mm
   mit der Rückseite aufs Bett, Einsatz auf der Seitenwange.
 - **Kaufteile:** 2× M3×8 Senkkopf + Mutter (Motor), 2× M3×8 Senkkopf (Einsatz), 4× M2×6 (Treiber), 3 PTFE-Gleitpunkte (Dicke 0,6 mm nachmessen, `PAD_T`).
 - **Montage:** Motor von unten schräg hinter die Rückwand schieben, Schrauben von der Wanne aus, Muttern hinten. Kabel durch die Öffnung nach außen.
@@ -277,7 +285,7 @@ Höchstens rund 1 Prozentpunkt besser, deshalb nicht gebaut.
 - **Pins:** IN1–IN4 an Pin 16/18/22/32 (GPIO 23/24/25/12), wie bei v1.
 - **Stapeln:** Bohrungen für die Zapfen des Separators bei 45°, 225° und 315°. Höhe 130 mm, ganze Maschine ca. 456 mm.
 - **Blockade:** Der Motor merkt sie nicht. Die Software dreht deshalb spätestens nach 180° um 45° zurück und schnell wieder vor (`SHAKE_...`).
-- **Aufsetzen:** Der Einsatz ragt 42 mm nach unten heraus, 1,2 mm Luft zum Gehäuse des Separators. Gerade von oben aufsetzen, nicht darauf abstellen.
+- **Aufsetzen:** Der Einsatz ragt 22 mm nach unten heraus (bis 2026-12-23: 42 mm), 1,2 mm Luft zum Gehäuse des Separators. Gerade von oben aufsetzen, nicht darauf abstellen.
 - **Software:** seit 2026-12-22 in `code/separator.py` und auf dem Pi eingestellt: `POCKETS = 14` und `UPPER_RPM = 1.6`, `DROP_EVERY` bleibt 36. Mit der alten Scheibe (8 Taschen) kommen damit weniger Teile, dann `POCKETS = 8` (rechnerisch
   16 Taschen je Minute statt 12, solange die obere Scheibe dreht). Drehrichtung und `SHAKE_...` bleiben wie bei v1.
 - **Geprüft im Modell:** keine Überschneidung im Modul und mit dem Separator darunter, Einbauwege von Einsatz und Motor frei, keine Lücke in der Wanne,
@@ -442,14 +450,29 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
 | Höhe | 105 mm | **97 mm** (`H`) |
 | Schacht | ragt bis r 93,5 durch eine offene Wand | ganz im Gehäuse, Wand geschlossen bis auf den Einlass |
 | Licht | IR-LEDs an der Kamera | zwei weiße 3-mm-LEDs im Halter, 45° nach oben (indirekt) |
-| Klappe | 52 mm lang | 41,3 mm lang, außen kürzer, Achse und Servo 3 mm tiefer (z 34) |
-| Objektiv bis Klappenboden | ca. 38 mm | ca. 33 mm, **neu scharfstellen** |
+| Klappe | 52 mm lang | **48,8 mm** lang (bis 2026-12-23: 41,3), Achse und Servo bei x 46,5 / z 31 |
+| Objektiv bis Klappenboden | ca. 38 mm | **39,4 mm** (bis 2026-12-23: 32,8, dann 36,4), **neu scharfstellen** |
 | `Gap_Cover` | nötig | entfällt, die Gehäusewand schließt den Schlitz |
 
+- **Längere Klappe, mehr Abstand** (2026-12-23, nicht gedruckt): Achse 7,5 mm nach innen und 3 mm tiefer. Die Innenwand des Halters springt unter den LEDs
+  mit 45° um 6,9 mm nach innen, so bleibt der Platz für den Pi unverändert. Neu zu drucken sind nur `camera_module_flap.3mf` und
+  `camera_module_flap_holder.3mf`; Deckel, Gehäuse und Servoträger passen weiter. Halter und Klappe gehören zusammen, nicht mit den alten Teilen mischen.
+  Geprüft im Modell: keine Überschneidung mit altem Gehäuse und Deckel, Halter zum Pi-Raum wie vorher (0,36 mm zu 3 mm Zugabe für die SD-Karte).
+  Luft beim Kippen:
+
+  | Kippung | Schüttenrand (vorher) | Objektiv (vorher) |
+  |---|---|---|
+  | 50° | 1,3 mm (1,8) | 2,9 mm (5,7) |
+  | 55° | 0,7 mm (1,3) | 1,4 mm (4,5) |
+  | 60° | 0,2 mm (1,1) | 0,1 mm (3,6) |
+
+  **Bei 50° aufhören**, die Kippstellung neu einstellen. Grenzen für noch mehr: unten der Schüttenrand (z 16, r 48–50), oben das Objektiv, außen die Gehäusewand.
+  Stand davor: lokal in `archiv/camera_module_vor_langer_klappe_2026-12-23/`.
 - **Drucken:** Gehäuse, Klappenhalter, Servoträger, Klappe, alle ohne Stützen. Der Deckel `Lid` ist der aus v1 (`camera_module_lid_source.step`), nur die zwei inneren Halterlöcher sitzen
   jetzt bei x 37,2 / y ±19,2 statt 41,25 / ±15. Ein vorhandener Deckel passt weiter, wenn dort zwei Löcher Ø3,4 gebohrt und oben angesenkt werden. Die alten zwei Löcher dann
   nicht benutzen, dahinter liegt die Kameraplatine.
-- **Einlass:** Die Unterkante folgt dem Trichterauslauf und liegt 0,5 mm über dessen Unterkante, so deckt der Trichter den Spalt ab. Der
+- **Einlass:** Die Unterkante folgt dem Trichterauslauf und liegt 0,5 mm über dessen Unterkante, so deckt der Trichter den Spalt ab. Seit 2026-12-23 (nicht gedruckt)
+  ohne Schrägen oben: Links waren über dem Trichterboden nur 5 mm frei, jetzt 9,5 mm. Der Einlass bleibt kleiner als am Separator (37 statt 41 mm breit, oben 4 mm niedriger): links steht die Schachtwand, oben der Deckel. Das gedruckte Gehäuse geht weiter. Der
   obere Teil der 60°-Rampe sitzt als Keil am Gehäuse, der untere am Halter.
 - **Halter:** Außenwand folgt der Klappenkante mit 0,4 mm Luft und reicht bis zum Klappenboden, so springen keine Teile nach außen.
   4× M3×8 (außen nicht mehr M3×10).
@@ -465,22 +488,32 @@ Maße oben in `camera_module_build.py` ändern, dann im selben Ordner (die `.3mf
   Schraube, zum Halter wie vorher mindestens 0,4 mm. Klemmt die Klappe, das Loch mit 3,5 mm aufbohren, höchstens 2,7 mm tief. Zum Ausbau zuerst
   diese Schraube lösen. Neu: `camera_module_flap.3mf` und `camera_module_flap_holder.3mf`. Maße `PIV_*` im Skript.
   Stand davor: lokal in `archiv/camera_module_vor_klappenlager_2026-12-22/`. In `integration.sc` den Link aktualisieren.
-- **Lage seit 2026-12-20:** Klappe, Servo und Halterunterkante 3 mm tiefer, Kamera 3 mm weiter innen (Objektiv bei x 57,5), Mulde 1,5 mm mit nach innen.
-- **Kamera:** ohne IR-Platinen. Die Platine (25 × 30 mm) liegt rundum auf 1,5 mm Rand, keine Schrauben. Seit 2026-12-22 (nicht gedruckt) hält sie der Deckel statt
-  der zwei Federarme: vier Stempel drücken auf die Ecken, je mit einem 0,8 mm schmalen Grat (0,2 mm Übermaß), der sich beim Anschrauben anpasst.
-  Bei abgenommenem Deckel liegt die Kamera lose. Platinendicke 1,6 mm ist angenommen (`PCB_T`): wackelt sie, dünnes Schaumklebeband auf die Stempel;
-  liegt der Deckel nicht an, die Grate kürzen. An den Ecken dürfen hinten keine Schraubenköpfe sitzen. Halter und Deckel gehören zusammen.
+- **Lage 2026-12-20 bis 2026-12-23:** Klappe, Servo und Halterunterkante 3 mm tiefer, Kamera 3 mm weiter innen (Objektiv bei x 57,5), Mulde 1,5 mm mit nach innen.
+- **Kamera 3 mm höher** (2026-12-23 abends, nicht gedruckt, `CAM_UP`): **Halter und Deckel zusammen neu drucken** (`_flap_holder`, `_lid`), danach neu scharfstellen und `FLAP`/Weißabgleich prüfen.
+  Objektiv bis Klappenboden jetzt 39,4 mm, Engstelle Objektiv/Rampe 16 statt 14,5 mm. Die Platine taucht 0,4 mm in eine Tasche im Deckel (Unterseite, Vorschau `camera_module_lid.png`).
+  Der Kabelschlitz liegt jetzt neben der Platine (x 35,5–41,2), der Stempel auf der Servoseite neben den Lötpunkten des Lichtsensors. Alten Deckel nicht mit neuem Halter mischen.
+  Die LEDs sind mit hochgewandert (z 65), sonst sähe die Kamera sie. Rechnerisch 0,9 mm Luft zur SD-Karte des Pi. Stand davor: lokal in `archiv/camera_module_vor_hoher_kamera_2026-12-23/`.
+- **Klappenhalter an die echte Kamera angepasst** (2026-12-23, nicht gedruckt, Vorschau `camera_module_flap_holder.png`):
+  In den gedruckten Halter passte die Kamera nicht: Das schwarze Gehäuse des IR-Filters steht 4,5 mm über die Platine hinaus, Lichtsensor, Stecker und Kabelanschluss
+  stießen auf den Auflagerand. Kameramaße aus Fotos, ca. ±1 mm (`Camera` im Modell zeigt sie).
+  - **Auflage:** Die Platine (25 × 30 mm) liegt nur mit den Längskanten auf 45°-Schrägen und zentriert sich. Ecken, Filtergehäuse (1,5 mm Luft) und Kabelanschluss sind frei.
+    Das rot-schwarze Kabel beim Einsetzen durch die Kerbe auf der Servoseite nach unten schieben, nicht vor das Objektiv.
+  - **Einlass:** Oberkante außen 2 statt 7 mm dick (`LIP`), nach innen 45° dicker, damit Teile abgleiten. Schraubenblöcke innen angefast.
+    Engste Stelle bleibt Objektiv/Rampe.
+  - **Druck:** kopfüber wie bisher, die große freie Decke unter der Platine entfällt, keine Stützen.
+  - Stand davor: lokal in `archiv/camera_module_vor_echter_kamera_2026-12-23/`. In `integration.sc` den Link aktualisieren.
+- **Kamera halten:** Vier Stempel am Deckel drücken auf die Ecken der Platine, je mit einem 0,8 mm schmalen Grat (0,2 mm Übermaß), der sich beim Anschrauben anpasst.
+  Bei abgenommenem Deckel liegt die Kamera lose. Platinendicke 1,6 mm ist angenommen (`PCB_T`): wackelt sie, dünnes Schaumklebeband auf die Stempel.
 - **LEDs** (seit 2026-12-22 zwei, nicht gedruckt): PATIKIL 3 mm, vorverdrahtet, 3–6 V, 20 mA, in der inneren Wand links und rechts neben dem Objektiv
-  (y ±15,5, z 62), 45° nach oben und 45° nach außen zur Seitenwand gedreht. Sie beleuchten die Seitenwände über dem Bildfeld, auf die Klappe fällt nur gestreutes Licht. Der Austritt liegt über
-  der Objektivspitze (z 61), die Kamera sieht die LEDs nicht direkt. Von hinten unten einschieben (Bohrung Ø3,2, hinten Ø6,6 für den Schrumpfschlauch)
-  und mit einem Tropfen Heißkleber sichern. Beide parallel an **5 V und GND**, nicht an einen GPIO-Pin. Durchmesser hinten geschätzt, vor dem
-  Kleben prüfen. Halter hell drucken, sonst schluckt der Schacht das Licht. Grobe Lichtrechnung (weißer Schacht):
+  (y ±15,5, z 65), 45° nach oben und 45° nach außen zur Seitenwand gedreht. Sie beleuchten die Seitenwände über dem Bildfeld, auf die Klappe fällt nur gestreutes Licht. Der Austritt liegt über
+  der Objektivspitze (z 64), die Kamera sieht die LEDs nicht direkt. Von hinten unten einschieben (Bohrung Ø3,4, hinten Ø7,6 für die zwei Schrumpfschläuche, nach vorn kegelig; die Spitze endet 0,25 mm hinter der Wandfläche, `LED_IN`)
+  und mit einem Tropfen Heißkleber sichern. Beide parallel an **5 V und GND**, nicht an einen GPIO-Pin. Die Schläuche (4,8 × 2,3 mm, 19 mm lang) übereinander
+  drehen, hinten laufen die beiden LEDs aufeinander zu. Halter hell drucken, sonst schluckt der Schacht das Licht. Grobe Lichtrechnung (weißer Schacht):
   40–65 % mehr Licht auf der Klappe als ohne die Drehung nach außen, gleich gleichmäßig. Maße `LED_*` im Skript.
-- **Mulde in der Klappe** (Vorschau `camera_module_flap.png`): flache Mitte unter dem Objektiv, Schrägen seitlich 28°, außen 22°, innen nur 8°,
+- **Mulde in der Klappe** (Vorschau `camera_module_flap.png`): flache Mitte unter dem Objektiv, Schrägen seitlich 28°, außen 22°, innen nur 10° (bis 2026-12-23: 8°),
   damit die Teile beim Kippen herausrutschen. Maße `DISH_*` im Skript. Grobe Simulation (Kugel mit Reibung, ohne Kippen und Verhaken):
   44–68 % statt 18–21 % der Teile bleiben näher als 8 mm an der Mitte liegen. Mit echten Teilen nicht getestet.
-- **Klappe:** stößt bis 80° nicht mehr ans Objektiv. Nach unten begrenzt die Schütte: 1,8–2,5 mm Luft bei 50°, 1,3 mm bei 55°, 1,1 mm bei 60°
-  (in 8 Stellungen der Schütte). Nicht weiter als 55° kippen.
+- **Klappe:** höchstens 50° kippen, siehe Tabelle oben.
 - **Software:** Der Bildausschnitt `FLAP` in `code/recognize.py` passt nicht mehr, danach „Calibrate white“.
 - **Geprüft im Modell:** keine Überschneidung mit Sorter, Schütte, Separator und Trichter; Halter lässt sich mit dem Deckel von oben einsetzen
   (0,4 mm Luft); schichtweise keine frei schwebenden Stellen. Engste Stelle für Teile: 14,5 mm zwischen Objektiv und Rampe (v1 ca. 11).
