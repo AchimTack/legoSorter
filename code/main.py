@@ -27,7 +27,7 @@ from picamera2.outputs import FileOutput
 
 import recognize_local
 from auto import Auto
-from boxes import REST, Catalog, choose, count, share
+from boxes import COUNT, REST, Catalog, choose, share, upgrade
 from chute import Aborted, Chute, ChuteError
 from flap import Flap
 from hourlog import HourHandler, recent
@@ -173,7 +173,7 @@ def save_photo(jpg, auto, settings):
     file = PHOTOS / time.strftime("%Y%m%d_%H%M%S.jpg")
     file.write_bytes(jpg)
     try:
-        shown = {p["photo"] for p in [*auto.catalog.list(), *(settings.get("boxes") or []), *(settings.get("boxes_double") or [])] if p}      # the page needs these
+        shown = {p["photo"] for p in [*auto.catalog.list(), *auto.boxes] if p}      # the page needs these
         for old in sorted(PHOTOS.glob("[0-9]*_[0-9]*.jpg"))[:-KEEP_PHOTOS]:         # the name is the time
             if old.name not in shown:
                 old.unlink(missing_ok=True)
@@ -228,10 +228,19 @@ def chute_command(arg, motor, chute, settings, auto):
         settings["chute_offset"] = round(chute.offset, 1)
         save_settings(settings)
         return f"Saved: the rest box is {chute.offset:.0f} degrees after the magnet."
-    if what == "go" and value.isdecimal() and int(value) <= count(auto.double):
+    if what == "rest" and value in ("-2", "2"):      # a small correction, kept at once
         if not chute.mode:
             chute.home()
-        chute.go(share(int(value), auto.double))
+        kept = chute.shift_rest(int(value))
+        if kept:
+            settings["chute_offset"] = round(chute.offset, 1)
+            save_settings(settings)
+        chute.go(share(REST))
+        return f"Rest box moved by {value} degrees" + (f", now {chute.offset:.0f} degrees after the magnet. Saved." if kept else ", until the next restart.")
+    if what == "go" and value.isdecimal() and int(value) <= COUNT:
+        if not chute.mode:
+            chute.home()
+        chute.go(share(int(value)))
         return f"Chute points to {box_name(int(value))}."
     if what == "jog" and abs(int(value)) <= 90:
         chute.jog(round(int(value) / 360 * STEPS_PER_REV))
@@ -249,21 +258,11 @@ def command(path, flap, motor, chute, frames, settings, auto):
             raise ValueError("Stop the run first")
         boxes = auto.catalog.plan(unquote(arg), auto.boxes)
         if boxes != auto.boxes:
-            settings["boxes_double" if auto.double else "boxes"] = boxes
+            settings["boxes"] = boxes
             save_settings(settings)
             auto.stale = bool(auto.history)
             log.info("Boxes: %s", [b and b["id"] for b in boxes])
         return "Boxes saved."
-    if name == "layout" and arg in ("single", "double"):    # which chute and boxes are on the machine
-        if auto.on.is_set():
-            raise ValueError("Stop the run first")
-        double = arg == "double"
-        if double != auto.double:
-            settings["double"] = double
-            save_settings(settings)
-            auto.stale = bool(auto.history)     # the box numbers mean something else now
-            log.info("Layout: %d part boxes", count(double))
-        return f"{count(double)} part boxes. Fit the {'narrow' if double else 'wide'} chute and the matching boxes before the next run."
     if name == "recognizer" and arg in ("local", "brickognize"):     # works during a run too, from the next part
         if arg == "local" and not recognize_local.available():
             raise ValueError("No own model on the Pi (model/model.onnx), see ml/pi/install_local.sh")
@@ -490,6 +489,9 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
 def main():
     setup_logging()
     settings = json.loads(SETTINGS.read_text()) if SETTINGS.exists() else {}
+    if upgrade(settings):
+        save_settings(settings)
+        log.info("Settings converted: always 16 boxes")
     # The servo cannot report its position, so it is assumed to be flat. No movement at the start.
     flap = Flap(start_us=settings.get("flat", 1500))
     motor, chute, frames = Separators(), Chute(settings.get("chute_offset", 0)), Frames()

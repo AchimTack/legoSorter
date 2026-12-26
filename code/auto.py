@@ -12,7 +12,7 @@ import requests
 
 import recognize as brickognize
 import recognize_local
-from boxes import DEFAULT, REST, choose, count, share, widen
+from boxes import COUNT, DEFAULT, REST, choose, share
 from chute import Aborted, ChuteError
 from recognize import FLAP, Pause, describe, recognize
 from separator import CATCH_UP_AFTER, CATCH_UP_RPM, SPIN_RPM, feeder_rpm
@@ -51,7 +51,7 @@ ANSWERS_LOG = Path(__file__).resolve().parent / "logs" / "answers.csv"   # first
 ANSWERS_LOCAL = ANSWERS_LOG.with_name("answers_local.csv")              # the same for the own model, kept apart
 CLOSE_SECOND = 0.05 # second answer so close to the first gets a line in the log. Only noted, nothing decided with it yet
 WAIT_HISTORY = 30   # last parts that decide where the chute waits for the next one
-PLACES = 16         # waiting places to choose from: every box and halfway between two
+PLACES = 16         # waiting places to choose from: evenly round, besides the boxes themselves
 
 
 def view(jpg):
@@ -200,17 +200,11 @@ class Auto:
 
     @property
     def boxes(self):
-        single = self.settings.get("boxes", DEFAULT)
-        return self.settings.get("boxes_double") or widen(single) if self.double else single
-
-    @property
-    def double(self):
-        """True with the narrow chute and two half boxes per window, chosen on the page."""
-        return bool(self.settings.get("double"))
+        return self.settings.get("boxes", DEFAULT)
 
     def counts(self):
         """Parts per box in this run, the rest box first."""
-        counts = [0] * (count(self.double) + 1)
+        counts = [0] * (COUNT + 1)
         for part in () if self.stale else self.history:
             counts[part["bin"]] += 1
         return counts
@@ -229,8 +223,8 @@ class Auto:
         first = have if run == self.run and have <= len(history) else 0
         on = self.on.is_set()
         return {"on": on, "step": self.step, "text": self.text, "error": self.error, "counts": self.counts(),
-                "boxes": self.boxes, "double": self.double,
-                "angles": [round(share(i, self.double) * 360) for i in range(count(self.double) + 1)], "stale": self.stale,
+                "boxes": self.boxes,
+                "angles": [round(share(i) * 360) for i in range(COUNT + 1)], "stale": self.stale,
                 "seconds": round(self.seconds + (time.monotonic() - self.started if on else 0)),
                 "per_minute": self.per_minute(),
                 "history": history[first:], "first": first, "run": self.run, "discs": self.motor.status(),
@@ -300,15 +294,15 @@ class Auto:
         Before 2026-12-21 it waited at the box most of the last parts went to: mostly the rest box, so the
         63 % chosen parts needed a move each (1.0 s of standstill per part on average)."""
         if len(self.history) < 5:
-            return share(REST, self.double)
+            return share(REST)
         counts = Counter(part["bin"] for part in self.history[-WAIT_HISTORY:])
-        places = sorted({i / PLACES for i in range(PLACES)} | {share(box, self.double) for box in counts})
+        places = sorted({i / PLACES for i in range(PLACES)} | {share(box) for box in counts})
 
         parts = sum(counts.values())
 
         def cost(place):
             """Mean seconds per part, in steps of 0.05 s so that a tiny difference does not move the chute: then it stays."""
-            mean = sum(n * self.chute.estimate(share(box, self.double), place) for box, n in counts.items()) / parts
+            mean = sum(n * self.chute.estimate(share(box), place) for box, n in counts.items()) / parts
             return round(mean / 0.05), place != self.chute.target
         return min(places, key=cost)
 
@@ -534,7 +528,7 @@ class Auto:
                 return
             self.say("aim", f"{name}: turning the chute.")
             self._chute_ready(interrupt=True)
-            self.chute.go(share(box, self.double))
+            self.chute.go(share(box))
             # Meanwhile a hand or a second part may be in the picture. Then look again.
             now = view(self.frames.next())
             if not same(now, img):

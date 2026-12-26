@@ -562,7 +562,8 @@ Bohrungen auf den Zapfen der Säulen (78,5°/168,5°/258,5°, r 92); zusammenges
 
 14 statt 7 Sortierboxen: An jedem Fenster außer dem der Restbox stehen zwei halbe Boxen aus Karton. Vorschau:
 `sorter/paper_boxes/paper_boxes.png`. **Im Modell geprüft, noch nicht gebaut und nicht mit Teilen getestet.** Gehäuse, Nabe, Motorplatte und die
-gedruckte Restbox bleiben. Auf der Weboberfläche unter „Setup and tests“ **14, narrow chute** wählen.
+gedruckte Restbox bleiben. **Achtung:** Seit 2026-12-26 steuert die Software fest 16 gleiche Boxen an (Restbox und Box 1 teilen sich ein Fenster, siehe
+`code/boxes.py`), die Umschaltung auf 14 gibt es nicht mehr. Die Boxnummern und die Restbox in diesem Abschnitt beschreiben noch den Stand mit 14.
 
 - **Schütte:** `sorter_chute_narrow.3mf`, Auslauf 19 statt 38 mm breit, sonst wie die breite (gleiche Schrauben, gleiche Höhe). Drei Schrauben lösen, tauschen.
   Neu erzeugen: `python sorter_build.py narrow`, Maß `OUTLET`. Teile, die in beiden Richtungen breiter als ca. 17 mm sind, können darin stecken bleiben.
@@ -580,7 +581,7 @@ gedruckte Restbox bleiben. Auf der Weboberfläche unter „Setup and tests“ **
 - **Aufstellen:** Die Box ist zum Gehäuse hin offen, das Gehäuse ist die vierte Wand. Bis ans Gehäuse schieben, die Bodenzunge passt zwischen Schwalbenschwanz und Säule.
   Box 1 und 2 stehen am Fenster der alten Box 1, im Drehsinn der Schütte zuerst Box 1. Zum Leeren nach außen ziehen und die offene Seite dabei anheben, sonst fallen Teile heraus.
 - **Geprüft im Modell** (gefaltet, 1,5 mm, Wände außerhalb der Knicklinie): keine Überschneidung mit Gehäuse, Restbox, Nachbarn und schmaler Schütte. Die Schütte zeigt 9° neben die
-  Fenstermitte (`SIDE` in `code/boxes.py`). Die Position der Restbox genau einstellen. Einzelne Teile können auf dem Schwalbenschwanz (z 10) liegen bleiben.
+  Fenstermitte (halbes `PAIR` in `code/boxes.py`). Die Position der Restbox genau einstellen. Einzelne Teile können auf dem Schwalbenschwanz (z 10) liegen bleiben.
 - **Inhalt:** rechnerisch rund 100 ml bis knapp unter die Fensterschwelle.
 
 ### Gehäuse mit niedrigen Öffnungen für die Papierboxen (2026-12-26)

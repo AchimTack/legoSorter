@@ -1,10 +1,10 @@
 """Which part goes into which box, and the list of all parts seen so far to choose from.
 
-Brickognize alone decides which part it is. Box 0 is the rest box, boxes 1 to 7 follow in the turning direction of the
+Brickognize alone decides which part it is. Box 0 is the rest box, boxes 1 to 15 follow in the turning direction of the
 chute. Each of them takes one part number, in any colour.
 
-Double mode, for the narrow chute: every window except the one of the rest box has two half boxes (cad/sorter/paper_boxes),
-so there are boxes 1 to 14. Boxes 1 and 2 share the window of box 1, 3 and 4 that of box 2 and so on.
+All 16 boxes are equal and two stand at each of the 8 windows of the housing. Between the windows are webs, so the way to the
+next box is longer there: rest box and box 1 share a window, then comes a web, then boxes 2 and 3 and so on.
 """
 import csv
 import logging
@@ -13,33 +13,46 @@ from pathlib import Path
 
 from recognize import MIN_SCORE
 
-COUNT = 7                   # windows with part boxes, one box each in single mode
-SIDE = 9                    # degrees from the middle of the window to where the chute drops into a half box
+COUNT = 15                  # boxes for parts, without the rest box
+WINDOWS = 8                 # openings in the housing, 37 degrees wide with webs of 8 degrees between them (cad/sorter)
+PAIR = 18                   # degrees between the two boxes of a window, to the next window it is 45 - 18 = 27
 REST = 0
-SAME = {"4459": "2780", "61332": "2780"}    # older moulds of the standard pin
+# Other numbers of the same part. The boxes use the numbers of Brickognize, the own model has others for some parts.
+SAME = {
+    "4459": "2780", "61332": "2780",        # other moulds of the standard pin
+    "32123a": "4265c",                      # half bush, smooth
+    "3704": "32062",                        # axle 2L, without and with notches
+    "59443": "6538c", "6538a": "6538c",     # axle connector 2L, smooth and ridged
+    "39888": "32556", "32556a": "32556",    # pin 3L without friction
+}
 PARTS_LOG = Path(__file__).resolve().parent / "logs" / "parts.csv"     # every sorted part, kept for good
 PARTS_LOCAL = PARTS_LOG.with_name("parts_local.csv")                   # the same for the own model, kept apart
 PIN = {"id": "2780", "name": "Technic, Pin with Short Friction Ridges", "photo": ""}
-DEFAULT = [None, None, None, PIN, None, None, None]     # the first plan: pins opposite the rest box
+DEFAULT = [PIN if n == 8 else None for n in range(1, COUNT + 1)]     # the first plan: pins opposite the rest box
 log = logging.getLogger("boxes")
 
 
-def count(double):
-    """Number of part boxes, without the rest box."""
-    return 2 * COUNT if double else COUNT
-
-
-def share(number, double):
+def share(number):
     """Where the chute has to point for a box, as a share of a full turn from the rest box."""
-    if number == REST or not double:
-        return number / (COUNT + 1)
-    window = (number + 1) // 2
-    return (window * 360 / (COUNT + 1) + (-SIDE if number % 2 else SIDE)) / 360
+    window, second = divmod(number, 2)
+    return window / WINDOWS + second * PAIR / 360
 
 
-def widen(boxes):
-    """The first plan for double mode: every part stays at its window, in the first of the two half boxes."""
-    return [box for part in boxes for box in (part, None)]
+def upgrade(settings):
+    """Until 2026-12-26 there was a second layout with 7 boxes. Keep only the choice for 15. Returns True if something changed.
+
+    Older choices have 7 boxes, or 14 when the rest box had a window of its own. There every part stays at its window."""
+    changed = "double" in settings
+    if changed:
+        del settings["double"]
+        settings["boxes"] = settings.pop("boxes_double", DEFAULT)
+    old = settings.get("boxes", DEFAULT)
+    if len(old) == 7:
+        old = [box for part in old for box in (part, None)]
+    if len(old) == 14:
+        settings["boxes"] = [None, *old]    # box 1 is new, it stands beside the rest box
+        changed = True
+    return changed
 
 
 def same(part):
@@ -109,10 +122,10 @@ class Catalog:
             return sorted((dict(p) for p in self.parts.values()), key=lambda p: (-p["count"], p["name"]))
 
     def plan(self, text, old):
-        """Turn "2780,,6558,,,," into the boxes, as many as in old. Raises ValueError with a text for the page."""
+        """Turn "2780,,6558,,,," into the 15 boxes. Raises ValueError with a text for the page."""
         ids = [same(i) for i in text.split(",")]
-        if len(ids) != len(old):
-            raise ValueError(f"Expected {len(old)} boxes, reload the page")
+        if len(ids) != COUNT:
+            raise ValueError(f"Expected {COUNT} boxes, reload the page")
         used = [i for i in ids if i]
         if len(used) != len(set(used)):
             raise ValueError("A part can only have one box")

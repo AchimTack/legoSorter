@@ -267,7 +267,7 @@ Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 st
 
 ### Chute position
 
-- The Hall sensor marks the window of the **rest box (slot 0)**. Slots 1–7 follow in 45° steps.
+- The Hall sensor marks the window of the **rest box (slot 0)**. Slots 1–7 follow in 45° steps. With 16 equal boxes (since 2026-12-26) two share each window, 18° apart, see `share()` in `boxes.py`.
 - Nominally one turn is 4096 half-steps, so 512 per box. Many 28BYJ-48 really have about **4076**,
   which would add up to almost 2° of error per turn. The program therefore measures the steps between two
   Hall signals at start-up and uses `slot * steps_per_turn / 8`.

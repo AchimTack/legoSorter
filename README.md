@@ -19,15 +19,15 @@ Die Module stapeln sich von oben nach unten:
 3. **Camera Module** (Kameramodul v2, geschlossener Schacht): Das Teil fällt auf eine Klappe und wird
    fotografiert (Raspberry Pi CSI-Kamera, zwei weiße 3-mm-LEDs als indirektes Licht). Danach kippt ein MG90-Servo die Klappe.
 4. **Sorter** (Sortiermodul): Eine drehende Schütte (28BYJ-48 direkt auf der Achse, Hallsensor
-   fürs Homing) leitet das Teil in eine von 8 Boxen (je 45°: 7 Sortierboxen und eine tiefere Restbox),
-   die mit Schwalbenschwänzen rundum am Gehäuse eingehängt sind. Alternativ 14 halbe Boxen aus gelasertem Karton mit einer
-   schmalen Schütte, siehe [cad/README.md](cad/README.md#doppelte-boxen-schmale-schütte-und-papierboxen-2026-12-25).
+   fürs Homing) leitet das Teil in eine von 16 gleichen Boxen (zwei je 45°-Fenster: 15 Sortierboxen und eine Restbox),
+   die mit Schwalbenschwänzen rundum am Gehäuse eingehängt sind. Schmale Schütte und Boxen aus gelasertem Karton:
+   siehe [cad/README.md](cad/README.md#doppelte-boxen-schmale-schütte-und-papierboxen-2026-12-25).
 
 **Elektronik:** Ein Raspberry Pi 3B steuert alles: Kamera, Bilderkennung über die
 [Brickognize](https://brickognize.com/)-API, die Stepper, den Servo und den Hallsensor. Kein ESP32.
 Verkabelung und Softwareplan: [code/docs/ELECTRONICS_v2.md](code/docs/ELECTRONICS_v2.md).
 
-**Sortierlogik:** Auf der Weboberfläche des Pi wählt man bis zu 7 Teile aus (14 mit schmaler Schütte), die je eine eigene Box bekommen,
+**Sortierlogik:** Auf der Weboberfläche des Pi wählt man bis zu 15 Teile aus, die je eine eigene Box bekommen,
 alles andere landet in der Restbox. Jedes erkannte Teil wird geloggt.
 
 **Maße:** ca. 330 mm hoch ohne Feeder, ca. 456 mm mit Feeder; Ø 340 mm mit Boxen.
