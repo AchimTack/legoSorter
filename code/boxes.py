@@ -1,7 +1,10 @@
 """Which part goes into which box, and the list of all parts seen so far to choose from.
 
-Brickognize alone decides which part it is. Box 0 is the rest box, boxes 1 to 7 follow in the turning direction of the
+Brickognize alone decides which part it is. Box 0 is the rest box, boxes 1 to 15 follow in the turning direction of the
 chute. Each of them takes one part number, in any colour.
+
+All 16 boxes are equal and two stand at each of the 8 windows of the housing. Between the windows are webs, so the way to the
+next box is longer there: rest box and box 1 share a window, then comes a web, then boxes 2 and 3 and so on.
 """
 import csv
 import logging
@@ -10,14 +13,38 @@ from pathlib import Path
 
 from recognize import MIN_SCORE
 
-COUNT = 7
+COUNT = 15                  # boxes for parts, without the rest box
+WINDOWS = 8                 # openings in the housing, 37 degrees wide with webs of 8 degrees between them (cad/sorter)
+PAIR = 18                   # degrees between the two boxes of a window, to the next window it is 45 - 18 = 27
 REST = 0
-SAME = {"4459": "2780", "61332": "2780"}    # older moulds of the standard pin
+# Other numbers of the same part. The boxes use the numbers of Brickognize, the own model has others for some parts.
+SAME = {
+    "4459": "2780", "61332": "2780",        # other moulds of the standard pin
+    "32123a": "4265c",                      # half bush, smooth
+    "3704": "32062",                        # axle 2L, without and with notches
+    "59443": "6538c", "6538a": "6538c",     # axle connector 2L, smooth and ridged
+    "39888": "32556", "32556a": "32556",    # pin 3L without friction
+}
 PARTS_LOG = Path(__file__).resolve().parent / "logs" / "parts.csv"     # every sorted part, kept for good
 PARTS_LOCAL = PARTS_LOG.with_name("parts_local.csv")                   # the same for the own model, kept apart
 PIN = {"id": "2780", "name": "Technic, Pin with Short Friction Ridges", "photo": ""}
-DEFAULT = [None, None, None, PIN, None, None, None]     # the first plan: pins opposite the rest box
+DEFAULT = [PIN if n == 8 else None for n in range(1, COUNT + 1)]     # the first plan: pins opposite the rest box
 log = logging.getLogger("boxes")
+
+
+def share(number):
+    """Where the chute has to point for a box, as a share of a full turn from the rest box."""
+    window, second = divmod(number, 2)
+    return window / WINDOWS + second * PAIR / 360
+
+
+def upgrade(settings):
+    """Until 2026-12-26 there was a second layout with 7 boxes. Keep only the choice for 15. Returns True if something changed."""
+    if "double" not in settings:
+        return False
+    del settings["double"]
+    settings["boxes"] = settings.pop("boxes_double", DEFAULT)
+    return True
 
 
 def same(part):
@@ -87,10 +114,10 @@ class Catalog:
             return sorted((dict(p) for p in self.parts.values()), key=lambda p: (-p["count"], p["name"]))
 
     def plan(self, text, old):
-        """Turn "2780,,6558,,,," into the boxes. Raises ValueError with a text for the page."""
+        """Turn "2780,,6558,,,," into the 15 boxes. Raises ValueError with a text for the page."""
         ids = [same(i) for i in text.split(",")]
         if len(ids) != COUNT:
-            raise ValueError(f"Expected {COUNT} boxes")
+            raise ValueError(f"Expected {COUNT} boxes, reload the page")
         used = [i for i in ids if i]
         if len(used) != len(set(used)):
             raise ValueError("A part can only have one box")

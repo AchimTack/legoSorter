@@ -162,12 +162,30 @@ class Chute:
         log.info("Position set by hand")
         return False
 
+    def shift_rest(self, degrees):
+        """Move the rest box, and all others with it, by a few degrees. Returns True if this can be kept for good, see set_here()."""
+        if self.mode == "hand":     # there position 0 is the rest box itself
+            self.pos -= round(degrees / 360 * self.rev)
+        else:
+            self.offset = (self.offset + degrees + 180) % 360 - 180
+        self.target = None
+        log.info("Rest box moved by %+d degrees", degrees)
+        return self.mode == "sensor"
+
     def jog(self, steps):
-        """Turn by hand from the page. The position stays known."""
-        def work():
-            self.target = None
+        """Turn by hand from the page. The position stays known. Backwards it goes too far and returns, because of the play."""
+        def turn(steps):
+            self._done = 0
             for left in range(abs(steps), 0, -1):
                 self._step(1 if steps > 0 else -1, left)
+        def work():
+            self.target = None
+            if steps > 0:
+                turn(steps)
+            else:
+                turn(steps - PLAY)
+                time.sleep(0.05)
+                turn(PLAY)
         self._coils(work)
 
     def go(self, share, check=False):

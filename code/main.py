@@ -26,8 +26,8 @@ from picamera2.encoders import JpegEncoder
 from picamera2.outputs import FileOutput
 
 import recognize_local
-from auto import Auto, view
-from boxes import COUNT, REST, Catalog, choose
+from auto import Auto
+from boxes import COUNT, REST, Catalog, choose, share, upgrade
 from chute import Aborted, Chute, ChuteError
 from flap import Flap
 from hourlog import HourHandler, recent
@@ -38,6 +38,7 @@ from sorter_test import STEPS_PER_REV
 HERE = Path(__file__).resolve().parent
 SETTINGS = HERE / "flap.json"
 PHOTOS = HERE / "photos"
+PARTS = HERE / "parts"      # one clean picture per part for the page, made by ml/render/previews.py
 KEEP_PHOTOS = 1000      # older ones are deleted when a new one is saved, except the pictures of known parts
 LOGS = HERE / "logs"
 PORT = 8000
@@ -161,7 +162,13 @@ def thumbnail(name):
     return cv2.imencode(".jpg", img[top:bottom, left:right], [cv2.IMWRITE_JPEG_QUALITY, 70])[1].tobytes()
 
 
-def save_photo(jpg, auto):
+def part_picture(part):
+    """The rendered picture of a part, or None if there is none."""
+    file = PARTS / f"{part}.webp"
+    return file.read_bytes() if re.fullmatch(r"\w+", part) and file.exists() else None
+
+
+def save_photo(jpg, auto, settings):
     PHOTOS.mkdir(exist_ok=True)
     file = PHOTOS / time.strftime("%Y%m%d_%H%M%S.jpg")
     file.write_bytes(jpg)
@@ -221,10 +228,19 @@ def chute_command(arg, motor, chute, settings, auto):
         settings["chute_offset"] = round(chute.offset, 1)
         save_settings(settings)
         return f"Saved: the rest box is {chute.offset:.0f} degrees after the magnet."
+    if what == "rest" and value in ("-2", "2"):      # a small correction, kept at once
+        if not chute.mode:
+            chute.home()
+        kept = chute.shift_rest(int(value))
+        if kept:
+            settings["chute_offset"] = round(chute.offset, 1)
+            save_settings(settings)
+        chute.go(share(REST))
+        return f"Rest box moved by {value} degrees" + (f", now {chute.offset:.0f} degrees after the magnet. Saved." if kept else ", until the next restart.")
     if what == "go" and value.isdecimal() and int(value) <= COUNT:
         if not chute.mode:
             chute.home()
-        chute.go(int(value) / (COUNT + 1))
+        chute.go(share(int(value)))
         return f"Chute points to {box_name(int(value))}."
     if what == "jog" and abs(int(value)) <= 90:
         chute.jog(round(int(value) / 360 * STEPS_PER_REV))
@@ -304,7 +320,7 @@ def command(path, flap, motor, chute, frames, settings, auto):
         motor.stop("flap moves")
         drop(flap, motor, settings, 0.7)
     elif name == "photo":
-        return f"Saved photos/{save_photo(frames.next(), auto).name}"
+        return f"Saved photos/{save_photo(frames.next(), auto, settings).name}"
     else:
         return None
     return f"Servo at {flap.us} us."
@@ -324,6 +340,32 @@ def calibrate_white(camera, frames, settings):
     return f"White calibrated, colour gains {gains[0]} / {gains[1]}. Press again to refine."
 
 
+def photograph_empty(frames, auto, flap, settings, lock):
+    """Take the photo of the empty flap that the own model compares with, in its own thread. The flap counts as empty when
+    the program starts and after "Calibrate white". If something clearly lies there, try again until it is gone."""
+    from PIL import Image
+    auto.empty_jpg = None
+
+    def work():
+        told = False
+        while auto.empty_jpg is None:
+            time.sleep(4)               # exposure and colours settle first
+            try:
+                with lock:              # not while the flap moves
+                    if auto.on.is_set() or flap.us != settings.get("flat", 1500):
+                        continue        # a run takes its own
+                    jpg = frames.next()
+                    if recognize_local.find_part(Image.open(io.BytesIO(jpg)).convert("RGB")) is None:
+                        auto.empty_jpg = jpg
+                        log.info("Photo of the empty flap taken")
+                    elif not told:
+                        told = True
+                        log.warning("Something lies on the flap, no photo of the empty flap yet")
+            except Exception:
+                log.exception("No photo of the empty flap")
+    threading.Thread(target=work, daemon=True).start()
+
+
 def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, code, text, kind="text/plain"):
@@ -334,9 +376,9 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
             self.end_headers()
             self.wfile.write(body)
 
-        def reply_jpg(self, jpg, cache):
+        def reply_jpg(self, jpg, cache, kind="image/jpeg"):
             self.send_response(200)
-            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(jpg)))
             self.send_header("Cache-Control", cache)
             self.end_headers()
@@ -356,6 +398,12 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
                 jpg = thumbnail(self.path.removeprefix("/photo/"))
                 if jpg:
                     self.reply_jpg(jpg, "max-age=31536000, immutable")
+                else:
+                    self.reply(404, "Not found")
+            elif self.path.startswith("/part/"):
+                picture = part_picture(self.path.removeprefix("/part/"))
+                if picture:
+                    self.reply_jpg(picture, "max-age=86400", "image/webp")
                 else:
                     self.reply(404, "Not found")
             elif self.path.startswith("/frame"):
@@ -391,23 +439,27 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
             try:
                 if self.path == "/white":
                     text = calibrate_white(camera, frames, settings)
+                    photograph_empty(frames, auto, flap, settings, lock)    # the colours are different now
                 elif self.path == "/awb":
                     camera.set_controls({"AwbEnable": True})
                     settings.pop("gains", None)
                     save_settings(settings)
+                    photograph_empty(frames, auto, flap, settings, lock)
                     text = "Automatic white balance on."
                 elif self.path == "/recognise":   # without the lock, so Servo off works meanwhile
-                    photo = save_photo(frames.next(), auto)
+                    photo = save_photo(frames.next(), auto, settings)
                     jpg = photo.read_bytes()
                     if recognize_local.active(settings):
-                        empty = getattr(getattr(auto, "watcher", None), "empty", None)
-                        result = recognize_local.recognize(jpg, empty=empty, view=view(jpg) if empty is not None else None)
+                        result = recognize_local.recognize(jpg, empty=auto.empty_jpg)
                         said = "Own model: " + recognize_local.describe(result)
                     else:
                         result = recognize(jpg)
                         said = "Brickognize: " + describe(result)
                     box, why = choose(result, auto.boxes)
                     text = f"{said.rstrip('.')}. Would go to {box_name(box)}: {why}."
+                    with lock:
+                        if not auto.on.is_set():    # in a run the flap belongs to the run
+                            command("/drop", flap, motor, chute, frames, settings, auto)
                 else:
                     if self.path in ("/stop", "/auto/off", "/off"):
                         chute.abort()       # at once, the lock may be held by a move of up to 25 s
@@ -437,6 +489,9 @@ def make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power
 def main():
     setup_logging()
     settings = json.loads(SETTINGS.read_text()) if SETTINGS.exists() else {}
+    if upgrade(settings):
+        save_settings(settings)
+        log.info("Settings converted: always 16 boxes")
     # The servo cannot report its position, so it is assumed to be flat. No movement at the start.
     flap = Flap(start_us=settings.get("flat", 1500))
     motor, chute, frames = Separators(), Chute(settings.get("chute_offset", 0)), Frames()
@@ -451,8 +506,9 @@ def main():
         camera.set_controls({"AwbEnable": False, "ColourGains": tuple(settings["gains"])})
     lock = threading.Lock()     # one button press or automatic drop at a time
     auto = Auto(flap, motor, chute, settings, frames, lock, lambda seconds, restart=None: drop(flap, motor, settings, seconds, restart),
-                lambda jpg: save_photo(jpg, auto),
+                lambda jpg: save_photo(jpg, auto, settings),
                 Catalog(), exposure)
+    photograph_empty(frames, auto, flap, settings, lock)
     power = Power()
     server = ThreadingHTTPServer(("", PORT), make_handler(flap, motor, chute, frames, settings, auto, lock, camera, power))
     server.daemon_threads = True

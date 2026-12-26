@@ -45,9 +45,10 @@ def feeder_rpm(upper_rpm):
     return round(max(upper_rpm, 0) * 360 / POCKETS / DROP_EVERY, 3)
 
 
-UPPER_RPM = 1.6             # 1.2 until 2026-12-22. Simulated with the 14-pocket disc: 405 instead of 347 single parts per hour, 4 % instead of
-                            # 6 % landings with several parts (few landings, not yet run with real parts)
-SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 1.143 with 14 pockets
+UPPER_RPM = 1.3             # 1.2 until 2026-12-22, then 1.6. At 1.6 the run of 2026-12-25 14:01 had 21 of 76 landings with two parts (counted in the
+                            # photos). The time between two parts at the flap is their distance on the upper disc / its speed, so slower gives the
+                            # stop more time. Two parts that lie on each other still come together. 1.3 is not yet run with real parts
+SPIN_RPM = {"feeder": feeder_rpm(UPPER_RPM), "upper": UPPER_RPM, "lower": 7}   # feeder 0.929 with 14 pockets
 BACK_OFF = 10               # degrees the lower disc turns back after a part was seen, pulls the next one away from the edge
 # Against jams the feeder turns back now and then and quickly forwards again, so it loses only about 3 s and no pocket.
 # If possible it does this while the other discs wait anyway. The Pi cannot notice a blocked motor, so it does this always.
@@ -63,7 +64,7 @@ UNJAM_RPM = 5               # 30 degrees take 1 s
 # Its parts need most of a turn to the outlet, so it is the store; the feeder is too far away to help quickly.
 # In the run of 2026-12-21 21:00 (182 parts) the discs turned 3.7 s median until the next part, but 25 % over 6.8 s and 10 % over 10.6 s.
 CATCH_UP_AFTER = 6
-CATCH_UP_RPM = 1.8          # upper; lower stays at 7, so touching parts get less gap than at 1.6 (more double landings possible).
+CATCH_UP_RPM = 1.5          # upper, 1.8 until 2026-12-25; lower stays at 7, so touching parts get less gap than at UPPER_RPM (more double landings possible).
                             # The feeder goes faster with it (feeder_rpm), the pockets stay DROP_EVERY apart
 
 STEPS_PER_REV = 4096        # half-steps, nominal

@@ -26,7 +26,7 @@ button{font:600 16px/20px var(--text);color:var(--ink);cursor:pointer}
 .btn.sm{padding:0 var(--s4);min-width:56px}
 .btn.primary{background:var(--lime)}.btn.primary:hover:not(:disabled){background:var(--ink);color:var(--lime)}
 .btn.stop{background:var(--alert);color:#fff;border-color:var(--alert)}.btn.stop:hover{background:var(--ink);border-color:var(--ink)}
-.btn.big{min-height:64px;min-width:180px;font-size:20px}
+.btn.big{min-height:60px;min-width:140px;font-size:20px}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .tag{display:inline-block;font:600 14px/20px var(--text);padding:5px 14px;border:var(--line);border-radius:999px;background:var(--paper);white-space:nowrap}
 .tag.solid{background:var(--ink);color:var(--lime)}
@@ -34,23 +34,25 @@ button{font:600 16px/20px var(--text);color:var(--ink);cursor:pointer}
 
 /* Header and views */
 header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:var(--line)}
-.bar{display:flex;align-items:center;gap:var(--s4);min-height:68px}
+.bar{display:flex;align-items:center;gap:var(--s4);min-height:56px}
 .brand{display:flex;align-items:baseline;gap:12px;flex:1}
 .wm{font:900 24px/28px var(--display);white-space:nowrap}
 .brand span+span{font-weight:600;font-size:16px}
 nav{display:flex;gap:var(--s2)}
-nav .btn{min-height:44px}
+nav .btn{min-height:40px}
 
 /* Sort view */
 .hero{border-bottom:1px solid var(--hairline)}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s6) var(--s10);padding-block:var(--s6)}
-.now{flex:1 1 420px;display:grid;gap:var(--s4)}
-#text{font-size:28px;line-height:36px;font-weight:600;overflow-wrap:anywhere}
-#steps{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
-#steps li{font:600 14px/20px var(--text);padding:5px 14px;border:var(--line);border-radius:999px;background:var(--paper);color:var(--muted);border-color:var(--hairline)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6);padding-block:12px}
+.now{flex:1 1 320px;display:grid;gap:var(--s2)}
+/* A part name stays on one line, so the page does not jump with every part. Messages may use two lines. */
+#text{font-size:20px;line-height:28px;font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#text.part{display:block;white-space:nowrap;text-overflow:ellipsis}
+#steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+#steps li{font:600 14px/20px var(--text);padding:3px 12px;border:var(--line);border-radius:999px;background:var(--paper);color:var(--muted);border-color:var(--hairline)}
 #steps li.on{background:var(--ink);color:var(--lime);border-color:var(--ink)}
 .act{display:flex;flex-wrap:wrap;gap:var(--s2)}
-main.wrap{display:grid;gap:var(--s6);padding-block:var(--s6) var(--s10)}
+main.wrap{display:grid;gap:var(--s4);padding-block:var(--s4) var(--s10)}
 .note{padding:12px var(--s4);border:var(--line);border-left-width:8px;border-radius:var(--r-m);overflow-wrap:anywhere;font-weight:600}
 .note.bad{border-color:var(--alert);background:var(--alert-soft)}
 .note.warn{background:var(--paper-alt)}
@@ -58,39 +60,48 @@ main.wrap{display:grid;gap:var(--s6);padding-block:var(--s6) var(--s10)}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s4)}
 .head h2{font-size:20px;line-height:28px;font-weight:600;flex:1 1 auto}
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start}
-.left{display:grid;gap:var(--s4)}
+.left{display:grid;gap:var(--s2)}
 .cam{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--ink)}
-.last{display:flex;gap:var(--s4);align-items:center;padding:var(--s4);min-height:96px;border-top:var(--line)}
+.last{display:flex;gap:var(--s4);align-items:center;padding:var(--s2) var(--s4);min-height:86px;border-top:var(--line)}
 .last img{width:56px;height:70px;object-fit:cover;border-radius:var(--r-s);flex:none}
-.last b{display:block;font-size:17px;line-height:24px;overflow-wrap:anywhere}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
-.stat{border:var(--line);border-radius:var(--r-m);padding:var(--s4);background:var(--paper)}
-.num{display:block;font:900 40px/44px var(--display)}
+.last b{display:block;font-size:17px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{display:flex}
+.stat{min-width:104px;padding-inline:var(--s4);border-left:1px solid var(--hairline);white-space:nowrap}
+.num{display:block;font:900 36px/40px var(--display)}
 .machine{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font-size:14px;line-height:22px;color:var(--muted)}
 .machine b{color:var(--ink);font-weight:600}
 
 /* The boxes, laid out around the chute as on the machine */
-.ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:var(--s4);border-top:var(--line)}
+.ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-top:var(--line)}
 .box{display:flex;flex-direction:column;gap:6px;padding:10px;border:var(--line);border-radius:var(--r-m);background:var(--paper);position:relative}
 .box.rest{background:var(--paper-alt)}
 .box.here{box-shadow:0 0 0 3px var(--ink);}
 .box .bt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--s2);font:600 14px/22px var(--text)}
 .box .num{font-size:36px;line-height:40px}
 .box .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:12px;line-height:16px;padding:3px 10px}
-.ph{height:84px;border-radius:var(--r-s);display:grid;place-items:center;overflow:hidden;background:var(--paper-alt);color:var(--muted);font-size:14px;line-height:20px;text-align:center;padding:4px}
+.ph{height:84px;border-radius:var(--r-s);display:grid;grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden;background:var(--paper-alt);color:var(--muted);font-size:14px;line-height:20px;text-align:center;padding:4px}
 .rest .ph{background:var(--paper)}
 .ph:has(img){padding:0;background:var(--paper)}
 .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .box p,.slot p{font-size:14px;line-height:20px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hub{display:grid;place-items:center;align-content:center;gap:var(--s1);text-align:center;padding:var(--s2)}
-.hub svg{width:min(100%,150px);height:auto;display:block}
+.hub{display:grid;place-items:center;align-content:center;gap:2px;text-align:center}
+.hub svg{width:min(100%,92px);height:auto;display:block}
 .hub .d{fill:var(--hairline)}.hub .d.at{fill:var(--ink)}
-#cs{font-size:14px;line-height:20px;font-weight:600}
+#cs{font-size:12px;line-height:16px;font-weight:600}
+
+/* The two boxes of a window, one above the other */
+.pair{display:grid;gap:6px;grid-template-rows:1fr 1fr}
+.pair .box{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 var(--s2);align-content:center;align-items:center;padding:6px var(--s2)}
+.pair .ph{height:44px;grid-row:1/3;font-size:12px;line-height:14px;padding:0}
+.pair .box .bt{flex-wrap:nowrap}.pair .box .num{font-size:24px;line-height:26px}
+.pair .box p{font-size:12px;line-height:16px;-webkit-line-clamp:1}
+.pair .box .tag{top:-9px;padding:0 8px}
 
 /* Sorted parts */
 #list{list-style:none;margin:0;padding:0;max-height:560px;overflow-y:auto}
 #list li{display:grid;grid-template-columns:44px 1fr auto;gap:var(--s4);align-items:center;padding:10px var(--s4);border-top:1px solid var(--hairline)}
 #list img{width:44px;height:54px;object-fit:cover;border-radius:var(--r-s);display:block}
+#list img.art{height:44px;object-fit:contain}
 #list li>div{line-height:24px;overflow-wrap:anywhere}
 #list small{display:block;color:var(--muted);font-size:14px;line-height:22px}
 #list:empty::after{content:"No parts sorted in this run yet.";display:block;padding:var(--s6) var(--s4);color:var(--muted);border-top:1px solid var(--hairline)}
@@ -99,7 +110,7 @@ main.wrap{display:grid;gap:var(--s6);padding-block:var(--s6) var(--s10)}
 /* Setup view */
 .shophead{display:grid;gap:var(--s2);padding-block:var(--s6)}
 .shophead h1{font-size:28px;line-height:36px;font-weight:600}
-#reply{position:sticky;top:69px;z-index:4;padding:12px var(--s4);background:var(--lime-soft);border:var(--line);border-radius:var(--r-m);font-weight:600;overflow-wrap:anywhere}
+#reply{position:sticky;top:57px;z-index:4;padding:12px var(--s4);background:var(--lime-soft);border:var(--line);border-radius:var(--r-m);font-weight:600;overflow-wrap:anywhere}
 .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--s6);align-items:start;padding-bottom:var(--s10)}
 .tool{display:grid;gap:12px;padding:var(--s6);border:var(--line);border-radius:var(--r-m)}
 .tool h2{font-size:20px;line-height:28px;font-weight:600}
@@ -129,17 +140,20 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 #cat button{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:var(--s2);border:var(--line);border-radius:var(--r-m);background:var(--paper);font-weight:400}
 #cat button:hover{background:var(--paper-alt)}
 #cat button[aria-pressed=true]{background:var(--lime-soft)}
-#cat .ph{height:auto;aspect-ratio:4/5;width:100%}#cat .ph img{object-fit:cover}
+#cat .ph{height:auto;aspect-ratio:1;width:100%}#cat .ph img{object-fit:cover}
 #cat small{color:var(--muted);font-size:14px;line-height:20px}
 #cat span.n{font-size:14px;line-height:20px;overflow-wrap:anywhere}
 #cat em{position:absolute;top:14px;left:14px;font-style:normal}
 #cat:empty::after{content:"No matching part. Parts appear here once the machine has recognised them.";grid-column:1/-1;color:var(--muted)}
 
+/* On a computer the boxes and the picture fit under the header without scrolling */
+@media(min-width:1001px){.boxes .head{padding-block:4px;min-height:48px}.boxes .head .btn{min-height:40px}}
 @media(max-width:1000px){.top{grid-template-columns:minmax(0,1fr)}.left .cam{max-height:46vh}}
-@media(max-width:700px){.wrap{padding-inline:var(--s4)}nav .btn{padding:0 14px;font-size:14px}.bar{gap:var(--s2)}.wm{font-size:20px}.brand span+span{display:none}#text{font-size:22px;line-height:30px}
-.hero .act,.hero .act .btn{flex:1}.btn.big{min-width:0}.stats{gap:var(--s2)}.stat{padding:12px}.num{font-size:32px;line-height:36px}
+@media(max-width:700px){.wrap{padding-inline:var(--s4)}nav .btn{padding:0 14px;font-size:14px}.bar{gap:var(--s2)}.wm{font-size:20px}.brand span+span{display:none}#text{font-size:18px;line-height:26px}
+.hero .act,.hero .act .btn{flex:1}.btn.big{min-width:0}.stats{flex:1 1 100%}.stat{flex:1;min-width:0;padding-inline:var(--s2)}.stat:first-child{border-left:0;padding-left:0}.num{font-size:32px;line-height:36px}
 .ring{gap:var(--s2);padding:12px var(--s2)}.box{padding:6px}.box .num{font-size:32px;line-height:36px}.ph{height:60px}
-#slots{grid-template-columns:repeat(2,minmax(0,1fr))}#cat{grid-template-columns:1fr 1fr}.motor{grid-template-columns:1fr}.dh,.df,.db{padding-inline:var(--s4)}}
+#slots{grid-template-columns:repeat(2,minmax(0,1fr))}#cat{grid-template-columns:1fr 1fr}.motor{grid-template-columns:1fr}.dh,.df,.db{padding-inline:var(--s4)}
+.pair .box{grid-template-columns:minmax(0,1fr);padding:4px}.pair .ph{grid-row:auto}.pair .box p{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="wrap bar"><div class="brand"><span class="wm">We aRe oNe</span><span>LEGO sorter</span></div>
@@ -149,6 +163,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 <section class="hero dots" aria-label="Run"><div class="wrap">
 <div class="now"><p id="text" role="status">Connecting ...</p>
 <ol id="steps" aria-label="Steps for each part"><li data-s="feed">Feed<li data-s="look">Settle<li data-s="recognise">Recognise<li data-s="aim">Turn chute<li data-s="drop">Drop</ol></div>
+<div class="stats"><div class="stat"><span class="num" id="np">0</span><span class="small">Parts</span></div>
+<div class="stat"><span class="num" id="rt">0:00</span><span class="small">Run time</span></div>
+<div class="stat"><span class="num" id="pm">&ndash;</span><span class="small">Per minute</span></div></div>
 <div class="act"><button id="resume" class="btn" data-a="auto/resume" hidden>Continue run</button><button id="main" class="btn primary big" disabled>Start</button></div>
 </div></section>
 <main class="wrap">
@@ -159,12 +176,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 <div class="left">
 <section class="card" aria-label="Flap"><img class="cam" alt="Live picture of the flap">
 <div class="last" aria-live="polite"><img id="li" alt="" hidden><div><b id="ln">No part yet</b><span class="small" id="ld">The last sorted part appears here.</span></div></div></section>
-<div class="stats"><div class="stat"><span class="num" id="np">0</span><span class="small">Parts sorted</span></div>
-<div class="stat"><span class="num" id="rt">0:00</span><span class="small">Run time</span></div>
-<div class="stat"><span class="num" id="pm">&ndash;</span><span class="small">Parts per minute</span></div></div>
 <div class="machine"><span>Feeder <b id="df"></b></span><span>Upper disc <b id="du"></b></span><span>Lower disc <b id="dl"></b></span><span id="stopfact"></span></div>
 </div>
-<section class="card" aria-labelledby="bh"><div class="head"><h2 id="bh">Boxes</h2><span class="small" id="lock" hidden>Stop the run to change the boxes</span><button id="edit" class="btn" disabled>Choose parts</button></div>
+<section class="card boxes" aria-labelledby="bh"><div class="head"><h2 id="bh">Boxes</h2><span class="small" id="lock" hidden>Stop the run to change the boxes</span><button id="edit" class="btn" disabled>Choose parts</button></div>
 <ol id="boxes" class="ring dots"></ol></section>
 </div>
 <section class="card"><div class="head"><h2 id="hh">Sorted parts</h2><div class="seg"><button class="btn" data-t="all" aria-pressed="true">Latest first</button>
@@ -177,13 +191,16 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 <div class="tools" style="margin-top:24px">
 <section class="tool"><h2>Camera</h2><img class="cam" alt="Live picture of the flap">
 <div class="row" role="group" aria-label="Recognition"><b>Recognition</b><button class="btn" data-r="brickognize" aria-pressed="false">Brickognize</button><button class="btn" data-r="local" aria-pressed="false">Own model</button></div>
-<p class="small">Used for the run from the next part on. "Recognise" checks one photo with it and moves nothing.</p>
+<p class="small">Used for the run from the next part on. "Recognise" checks one photo with it, then the flap drops the part (not during a run). Keep the flap empty while the Pi starts and when you start a run: it is photographed then, to find the parts.</p>
 <div class="row"><button class="btn" data-a="recognise">Recognise</button><button class="btn" data-a="photo">Take photo</button>
 <button class="btn" data-a="white">Calibrate white (empty flap)</button><button class="btn" data-a="awb">Auto white balance</button></div></section>
-<section class="tool"><h2>Chute</h2><p class="small">If it does not point to the middle of a box: press "Find position", correct it with the degree buttons, then press "This is the rest box". This is kept for good.</p>
+<section class="tool"><h2>Chute and boxes</h2>
+<p class="small">Two boxes stand at each window: the rest box and box 1, then after the web boxes 2 and 3, and so on. If the chute does not point to the middle of the rest box, correct it here. All boxes move with it, it is saved at once and the chute shows the new place.</p>
+<div class="row"><b>Rest box <span id="ro"></span></b><button class="btn" data-a="chute/rest/-2" aria-label="Rest box 2 degrees back">&minus;2&deg;</button><button class="btn" data-a="chute/rest/2" aria-label="Rest box 2 degrees on">+2&deg;</button></div>
+<p class="small">Far off? Press "Find position", turn the chute with the degree buttons at the bottom, then press "This is the rest box".</p>
 <p id="hall"></p>
 <div class="row"><button class="btn" data-a="chute/home">Find position</button><button class="btn" data-a="chute/here">This is the rest box</button></div>
-<div class="row"><button class="btn sm" data-a="chute/go/0">Rest</button><button class="btn sm" data-a="chute/go/1">1</button><button class="btn sm" data-a="chute/go/2">2</button><button class="btn sm" data-a="chute/go/3">3</button><button class="btn sm" data-a="chute/go/4">4</button><button class="btn sm" data-a="chute/go/5">5</button><button class="btn sm" data-a="chute/go/6">6</button><button class="btn sm" data-a="chute/go/7">7</button></div>
+<div class="row" id="gos"></div>
 <div class="row"><button class="btn sm" data-a="chute/jog/-45">&minus;45&deg;</button><button class="btn sm" data-a="chute/jog/-5">&minus;5&deg;</button><button class="btn sm" data-a="chute/jog/5">+5&deg;</button><button class="btn sm" data-a="chute/jog/45">+45&deg;</button></div></section>
 <section class="tool"><h2>Flap</h2><p id="fp"></p>
 <div class="row"><button class="btn" data-a="go/flat">Go flat</button><button class="btn" data-a="go/tilt">Go tilted</button><button class="btn" data-a="drop">Drop</button><button class="btn" data-a="off">Servo off</button></div>
@@ -196,7 +213,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 <div class="motor"><b>Lower disc</b><div class="row"><button class="btn sm" data-a="turn/lower/1">1</button><button class="btn sm" data-a="turn/lower/2">2</button><button class="btn sm" data-a="turn/lower/4">4</button><button class="btn" data-a="turn/lower/-1">Reverse</button><button class="btn" data-a="turn/lower/0">Stop</button></div></div></section>
 </div></div></div>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Choose parts for the boxes</h2><button id="top7" class="btn">Use the 7 most frequent</button><button id="none" class="btn">Empty all</button></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Choose parts for the boxes</h2><button id="topn" class="btn">Use the most frequent</button><button id="none" class="btn">Empty all</button></div>
 <div class="db"><p>Pick a box, then click a part to put it there. Click the part again to take it out. Everything you do not choose goes to the rest box.</p>
 <div id="slots"></div><input id="find" type="search" placeholder="Search by name or number" aria-label="Search parts"><div id="cat"></div></div>
 <div class="df"><span id="de" role="alert"></span><button id="cancel" class="btn">Cancel</button><button id="save" class="btn primary">Save boxes</button></div></dialog>
@@ -204,10 +221,13 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0
 const $=i=>document.getElementById(i),set=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const pic=p=>{const i=el("img");i.alt="";i.loading="lazy";i.src="/photo/"+encodeURIComponent(p.photo);return i};
+// The rendered picture of the part. Parts without one show the camera photo.
+const art=p=>{if(!p.id)return pic(p);const i=el("img","art");i.alt="";i.loading="lazy";i.src="/part/"+encodeURIComponent(p.id);
+i.onerror=()=>{i.onerror=()=>i.replaceWith("No picture");i.className="";if(p.photo)i.src="/photo/"+encodeURIComponent(p.photo);else i.onerror()};return i};
 const boxName=n=>n?"Box "+n:"Rest box",pct=p=>p.id?Math.round(p.score*100)+" %":"";
-// Grid cell (row, column) of box n, which sits n x 45 degrees from the rest box in the turning direction of the chute.
+// Grid cell (row, column) of window n, which sits n x 45 degrees from the rest box in the turning direction of the chute.
 const CELL=[[1,2],[1,3],[2,3],[3,3],[3,2],[3,1],[2,1],[1,1]];
-let boxes=[],boxKey="",draft=[],aim=0,cat=[],on=false,hist=[],run="",key="",tab="all",ready=false;
+let boxes=[],angles=[],boxKey="",draft=[],aim=0,cat=[],on=false,hist=[],run="",key="",tab="all",ready=false;
 function view(v){for(const s of document.querySelectorAll("[data-view]"))s.hidden=s.dataset.view!==v;
 for(const b of document.querySelectorAll("[data-v]"))b.setAttribute("aria-pressed",b.dataset.v===v);if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}
 for(const b of document.querySelectorAll("[data-v]"))b.onclick=()=>view(b.dataset.v);
@@ -220,14 +240,16 @@ if(tab==="all")rows=hist.slice(-300).reverse().map(p=>[p,p.name,[p.time,p.id,pct
 else{const m=new Map();for(const p of hist){const k=p.id+":"+p.bin,g=m.get(k)||{p,n:0};g.p=p;g.n++;m.set(k,g)}
 rows=[...m.values()].sort((a,b)=>b.n-a.n).map(g=>[g.p,g.p.name,[g.p.id,boxName(g.p.bin)].filter(Boolean).join(" \u00b7 "),g.n+" \u00d7",g.p.bin])}
 $("list").replaceChildren(...rows.map(([p,name,sub,tag,bin])=>{const li=el("li"),d=el("div",null,name);d.append(el("small",null,sub));
-li.append(pic(p),d,el("span",bin?"tag":"tag alt",tag));return li}))}
+li.append(tab==="type"?art(p):pic(p),d,el("span",bin?"tag":"tag alt",tag));return li}))}
 function parts(a){hist=hist.slice(0,a.first).concat(a.history);const k=a.run+":"+hist.length;run=a.run;if(k===key)return;key=k;list();
-const p=hist[hist.length-1];$("li").hidden=!p;set("ln",p?p.name:"No part yet");
+const p=hist[hist.length-1];$("li").hidden=!p;set("ln",p?p.name:"No part yet");$("ln").title=p?p.name:"";
 set("ld",p?[p.id,pct(p),"to "+boxName(p.bin).toLowerCase()+" ("+p.why+")"].filter(Boolean).join(" \u00b7 "):"The last sorted part appears here.");
 if(p)$("li").src="/photo/"+encodeURIComponent(p.photo)}
 const disc=d=>d.rpm?(d.rpm<0?"reverse ":"")+Math.abs(d.rpm)+" rpm":"stopped";
 function note(i,t){$(i).hidden=!t;set(i,t||"")}
-function show(a){on=a.on;ready=true;set("text",a.text);$("main").disabled=false;set("main",on?"Stop":!a.stale&&(hist.length||a.history.length)?"New run":"Start");
+// While a part is on its way only its name is shown, the steps below say what happens to it.
+function status(a){const m=on&&/^(aim|drop)$/.test(a.step)&&a.text.match(/^(.+): [^:]+\.$/);set("text",m?m[1]:a.text);$("text").classList.toggle("part",!!m);$("text").title=a.text}
+function show(a){on=a.on;ready=true;status(a);$("main").disabled=false;set("main",on?"Stop":!a.stale&&(hist.length||a.history.length)?"New run":"Start");
 $("main").className="btn big "+(on?"stop":"primary");
 $("resume").hidden=on||a.stale||!(a.first+a.history.length);$("edit").hidden=on;$("lock").hidden=!on;$("edit").disabled=false;
 for(const li of $("steps").children)li.classList.toggle("on",on&&li.dataset.s===a.step);
@@ -236,24 +258,29 @@ for(const b of document.querySelectorAll("[data-r]")){b.setAttribute("aria-press
 note("power",a.power?"Power: "+a.power+". Motors can lose steps, check the Pi's power supply and cable.":"");
 parts(a);const n=a.counts.reduce((x,y)=>x+y,0);const s=a.seconds;set("np",String(n));set("rt",Math.floor(s/60)+":"+String(s%60).padStart(2,"0"));set("pm",a.per_minute==null?"\u2013":a.per_minute.toFixed(1));
 set("df",disc(a.discs.feeder));set("du",disc(a.discs.upper));set("dl",disc(a.discs.lower));set("stopfact",a.last_stop?"Discs stopped "+a.last_stop.ms+" ms after the last part was seen":"");
-const c=a.chute,known=c.mode!=="",nr=Math.round(c.angle/45)%8,off=Math.abs(c.angle-Math.round(c.angle/45)*45);
-const here=known&&!c.moving&&off<8?nr:-1;
+const c=a.chute,known=c.mode!=="",away=a.angles.map(g=>Math.abs((c.angle-g+540)%360-180)),near=Math.min(...away);
+const here=known&&!c.moving&&near<5?away.indexOf(near):-1;
 const cs=c.moving?"Chute turns":!known?"Chute position unknown, Start looks for it":(here<0?"Chute between two boxes":"Chute at "+boxName(here).toLowerCase())+(c.mode==="hand"?" (set by hand)":"");
+if(a.angles.join()!==angles.join()){angles=a.angles;$("hub")?.remove();goButtons()}
 boxes=a.boxes;showBoxes(a,here,known?c.angle:null,cs);
-set("hall","Hall sensor: "+(c.magnet?"sees the magnet":"no magnet")+". Position: "+(known?c.angle+"\u00b0 from the rest box"+(c.mode==="sensor"?", which is "+c.offset+"\u00b0 after the magnet":""):"unknown")+".");
+set("ro",Math.round(c.offset)+"\u00b0");set("hall","Hall sensor: "+(c.magnet?"sees the magnet":"no magnet")+". Position: "+(known?c.angle+"\u00b0 from the rest box"+(c.mode==="sensor"?", which is "+c.offset+"\u00b0 after the magnet":""):"unknown")+".");
 set("fp","Servo "+(a.flap.on?"on":"off")+", at "+a.flap.us+" \u00b5s. Saved: flat "+(a.flap.flat??"\u2013")+", tilted "+(a.flap.tilt??"\u2013")+".");}
-function photo(p,empty){const d=el("div","ph");if(p&&p.photo){const i=pic(p);i.onerror=()=>i.replaceWith("No photo");d.append(i)}else d.textContent=p?"No photo":empty;return d}
+function photo(p,empty,camera){const d=el("div","ph");if(!p)d.textContent=empty;else if(camera){const i=pic(p);i.onerror=()=>i.replaceWith("No photo");d.append(i)}else d.append(art(p));return d}
+function goButtons(){$("gos").replaceChildren(...angles.map((_,n)=>{const b=el("button","btn sm",n?String(n):"Rest");b.onclick=()=>send("chute/go/"+n);return b}))}
 function hub(){const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","-60 -60 120 120");s.setAttribute("aria-hidden","true");
-let h="";for(let i=0;i<8;i++){const r=i*Math.PI/4;h+=`<circle class="d" data-n="${i}" cx="${(48*Math.sin(r)).toFixed(1)}" cy="${(-48*Math.cos(r)).toFixed(1)}" r="6"/>`}
-for(let i=0;i<24;i++){const r=(i+.5)*Math.PI/12;if(i%3!==1)h+=`<circle class="d" cx="${(48*Math.sin(r)).toFixed(1)}" cy="${(-48*Math.cos(r)).toFixed(1)}" r="1.6"/>`}
-s.innerHTML=h+`<g id="needle"><line x1="0" y1="0" x2="0" y2="-34" stroke="#0b0b0b" stroke-width="5" stroke-linecap="round"/><circle r="9" fill="#99fe04" stroke="#0b0b0b" stroke-width="1.5"/></g>`;
+let h="";for(let i=0;i<angles.length;i++){const r=angles[i]*Math.PI/180;h+=`<circle class="d" data-n="${i}" cx="${(48*Math.sin(r)).toFixed(1)}" cy="${(-48*Math.cos(r)).toFixed(1)}" r="4.5"/>`}
+// Two boxes per window: turned by half their distance, so the windows sit where their boxes are shown.
+s.innerHTML=`<g transform="rotate(${-angles[1]/2})">`+h+`<g id="needle"><line x1="0" y1="0" x2="0" y2="-34" stroke="#0b0b0b" stroke-width="5" stroke-linecap="round"/><circle r="9" fill="#99fe04" stroke="#0b0b0b" stroke-width="1.5"/></g></g>`;
 const d=el("li","hub");d.id="hub";d.style.gridArea="2/2";d.append(s,el("span",null,""));d.lastChild.id="cs";return d}
 function showBoxes(a,here,angle,cs){const k=JSON.stringify([a.boxes,a.counts,here,angle,cs]);if(k===boxKey)return;boxKey=k;
-const cells=[[0,null],...a.boxes.map((b,i)=>[i+1,b])].map(([n,b])=>{const li=el("li","box"+(n?"":" rest")+(n===here?" here":"")),t=el("div","bt",boxName(n));
-li.style.gridArea=CELL[n].join("/");t.append(el("b","num",String(a.counts[n]??0)));const lastRest=n?null:hist.filter(p=>!p.bin).pop();
-li.append(t,photo(n?b:a.counts[0]?lastRest:null,n?"Empty":"Everything else"),el("p",null,n?(b?b.name+" ("+b.id+")":"No part chosen"):"Everything not chosen"));
+const cells=[[0,null],...a.boxes.map((b,i)=>[i+1,b])].map(([n,b])=>{const li=el("div","box"+(n?"":" rest")+(n===here?" here":"")),t=el("div","bt",boxName(n));
+t.append(el("b","num",String(a.counts[n]??0)));const lastRest=n?null:hist.filter(p=>!p.bin).pop();
+li.append(t,photo(n?b:a.counts[0]?lastRest:null,n?"Empty":"Everything else",!n),el("p",null,n?(b?b.name+" ("+b.id+")":"No part chosen"):"Everything not chosen"));
 if(n===here){li.prepend(el("span","tag solid","Chute"));li.setAttribute("aria-label",boxName(n)+", the chute points here")}return li});
-$("boxes").replaceChildren(...cells,$("hub")||hub());set("cs",cs);
+// Two boxes per window, the rest box and box 1 at the first. Left of the chute the numbers run upwards, as on the machine.
+const shown=[];for(let w=0;w<8;w++){const li=el("li","pair"),two=[cells[2*w],cells[2*w+1]];
+li.style.gridArea=CELL[w].join("/");li.append(...(w>4?two.reverse():two));shown.push(li)}
+$("boxes").replaceChildren(...shown,$("hub")||hub());set("cs",cs);
 const nd=$("needle");nd.setAttribute("transform","rotate("+(angle??0)+")");nd.style.opacity=angle==null?.25:1;
 for(const d of $("boxes").querySelectorAll("[data-n]"))d.classList.toggle("at",+d.dataset.n===here)}
 const free=()=>{const i=draft.indexOf(null);return i<0?aim:i};
@@ -269,7 +296,7 @@ for(const b of boxes)if(b&&!cat.some(p=>p.id===b.id))cat.push(b);
 draft=boxes.slice();aim=Math.max(0,draft.indexOf(null));$("find").value="";set("de","");drawDraft();$("dlg").showModal()}
 $("edit").onclick=edit;$("find").oninput=drawDraft;$("cancel").onclick=()=>$("dlg").close();
 $("none").onclick=()=>{draft=draft.map(()=>null);aim=0;drawDraft()};
-$("top7").onclick=()=>{const near=[0,6,1,5,2,4,3];draft=draft.map(()=>null);near.forEach((b,k)=>{if(b<draft.length)draft[b]=cat[k]||null});aim=free();drawDraft()};
+$("topn").onclick=()=>{const way=b=>Math.min(angles[b+1],360-angles[b+1]),near=draft.map((_,i)=>i).sort((a,b)=>way(a)-way(b)||a-b);draft=draft.map(()=>null);near.forEach((b,k)=>{if(b<draft.length)draft[b]=cat[k]||null});aim=free();drawDraft()};
 $("save").onclick=async()=>{set("de","");$("save").disabled=true;try{const r=await fetch("/boxes/"+draft.map(p=>p?encodeURIComponent(p.id):"").join(","),{method:"POST"});
 if(r.ok){$("dlg").close();poll()}else set("de",await r.text())}catch(e){set("de","No connection to the Pi")}$("save").disabled=false};
 async function poll(){try{const r=await fetch("/status?run="+run+"&have="+hist.length,{signal:AbortSignal.timeout(8000)});show(await r.json())}

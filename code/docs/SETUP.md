@@ -205,11 +205,13 @@ The servo stays off and still until you press a button. If you stopped the progr
 6. **Recognise part** saves a photo, sends the flap area to the Brickognize website and shows its best match. Below 60 % it says
    "Unsure". Only press it with the flap level and one part on it.
 
-7. **Boxes**: press **Choose parts** and click up to 7 parts from the history of everything recognised so far. Each gets its own box, the
+7. **Boxes**: press **Choose parts** and click up to 15 parts from the history of everything recognised so far. Each gets its own box, the
    rest goes to the rest box. The choice is kept after a restart. Box 1 is the next one after the rest box in the turning direction of the
    chute. Under **Setup and tests** the chute can be sent to each box to see which is which.
-   - **Rest box not hit in the middle?** Press **Find position**, correct with the degree buttons, then **This is the rest box**. This is kept
-     for good. Check it before the first run, otherwise parts can get stuck and block the chute.
+   - **16 equal boxes**, two at each of the 8 windows: the rest box and box 1 share a window, then comes a web, then boxes 2 and 3 and so on.
+     The chute turns 18° within a window and 27° across a web (`PAIR` in `boxes.py`).
+   - **Rest box not hit in the middle?** Correct it with **−2°** and **+2°** next to **Rest box**. All boxes move with it and it is saved at once.
+     If it is far off, press **Find position**, turn with the degree buttons, then **This is the rest box**. Check it before the first run, otherwise parts can get stuck and block the chute.
 8. **Sorting run**: empty the flap, then press **Start**. The chute first looks for its start position with the Hall sensor (up to about 15 s).
    Then the feeder turns at 1.14 rpm, the upper disc at 1.6 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
    and the lower one turns back by 10° (`BACK_OFF`), so the next part moves away from the edge.
