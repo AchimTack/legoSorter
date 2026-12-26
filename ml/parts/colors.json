@@ -3849,6 +3849,1130 @@
 "share": 0.041
 }
 ],
+"3941": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.1461
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.1318
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1027
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0956
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.0665
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0611
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0585
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0475
+}
+],
+"15535": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.2893
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1471
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1335
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0914
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.072
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.056
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.04
+},
+{
+"color": "Green",
+"rgb": "237841",
+"trans": false,
+"share": 0.036
+}
+],
+"4032a": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1563
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1217
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1177
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0893
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0631
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.0619
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0593
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0553
+}
+],
+"85984": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1629
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1264
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.123
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1031
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0623
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0562
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.0443
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.03
+}
+],
+"4185": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.2252
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1593
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1083
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.086
+},
+{
+"color": "Brown",
+"rgb": "583927",
+"trans": false,
+"share": 0.0814
+},
+{
+"color": "Lime",
+"rgb": "BBE90B",
+"trans": false,
+"share": 0.0711
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.0688
+},
+{
+"color": "Pearl Gold",
+"rgb": "AA7F2E",
+"trans": false,
+"share": 0.0372
+}
+],
+"18674": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1617
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.1516
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1259
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1066
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.0933
+},
+{
+"color": "Dark Tan",
+"rgb": "958A73",
+"trans": false,
+"share": 0.0662
+},
+{
+"color": "Bright Green",
+"rgb": "4B9F4A",
+"trans": false,
+"share": 0.0421
+},
+{
+"color": "Medium Azure",
+"rgb": "36AEBF",
+"trans": false,
+"share": 0.0411
+}
+],
+"45590": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 1.0
+}
+],
+"98585": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.4119
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.2122
+},
+{
+"color": "Trans-Light Blue",
+"rgb": "AEEFEC",
+"trans": true,
+"share": 0.1061
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0701
+},
+{
+"color": "Pearl Titanium",
+"rgb": "3E3C39",
+"trans": false,
+"share": 0.0522
+},
+{
+"color": "Dark Orange",
+"rgb": "A95500",
+"trans": false,
+"share": 0.036
+},
+{
+"color": "Sand Blue",
+"rgb": "6074A1",
+"trans": false,
+"share": 0.036
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0342
+}
+],
+"61254": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 1.0
+}
+],
+"56903": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.77
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.17
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.04
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.02
+}
+],
+"35185": [
+{
+"color": "Blue",
+"rgb": "0055BF",
+"trans": false,
+"share": 1.0
+}
+],
+"65826": [
+{
+"color": "Bright Green",
+"rgb": "4B9F4A",
+"trans": false,
+"share": 1.0
+}
+],
+"2393": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.5232
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.4768
+}
+],
+"80477": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 1.0
+}
+],
+"18948": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 1.0
+}
+],
+"3167": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.755
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.2185
+},
+{
+"color": "Dark Purple",
+"rgb": "3F3691",
+"trans": false,
+"share": 0.0265
+}
+],
+"18946": [
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 1.0
+}
+],
+"5565": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.3689
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.2459
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.2377
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1393
+},
+{
+"color": "Bright Green",
+"rgb": "4B9F4A",
+"trans": false,
+"share": 0.0082
+}
+],
+"6641": [
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.8041
+},
+{
+"color": "Brown",
+"rgb": "583927",
+"trans": false,
+"share": 0.1031
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.0619
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0206
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0103
+}
+],
+"69762": [
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.9155
+},
+{
+"color": "Orange",
+"rgb": "FE8A18",
+"trans": false,
+"share": 0.0563
+},
+{
+"color": "Dark Orange",
+"rgb": "A95500",
+"trans": false,
+"share": 0.0282
+}
+],
+"7229": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.3295
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.25
+},
+{
+"color": "Dark Turquoise",
+"rgb": "008F9B",
+"trans": false,
+"share": 0.1932
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1932
+},
+{
+"color": "Bright Green",
+"rgb": "4B9F4A",
+"trans": false,
+"share": 0.0227
+},
+{
+"color": "Green",
+"rgb": "237841",
+"trans": false,
+"share": 0.0114
+}
+],
+"32068": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.773
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.1277
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0496
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0142
+},
+{
+"color": "Dark Gray",
+"rgb": "6D6E5C",
+"trans": false,
+"share": 0.0142
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0142
+},
+{
+"color": "Dark Turquoise",
+"rgb": "008F9B",
+"trans": false,
+"share": 0.0071
+}
+],
+"7244": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.6271
+},
+{
+"color": "Orange",
+"rgb": "FE8A18",
+"trans": false,
+"share": 0.1864
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.1864
+}
+],
+"15460": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 1.0
+}
+],
+"32494": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.9739
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.0261
+}
+],
+"6542a": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.9186
+},
+{
+"color": "Dark Gray",
+"rgb": "6D6E5C",
+"trans": false,
+"share": 0.0814
+}
+],
+"87407": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 1.0
+}
+],
+"92906": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 1.0
+}
+],
+"6611": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 1.0
+}
+],
+"27938": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 1.0
+}
+],
+"72008": [
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.8205
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.1538
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0256
+}
+],
+"69778": [
+{
+"color": "Blue",
+"rgb": "0055BF",
+"trans": false,
+"share": 1.0
+}
+],
+"2387": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.5013
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0663
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0531
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0424
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.0398
+},
+{
+"color": "Lime",
+"rgb": "BBE90B",
+"trans": false,
+"share": 0.0345
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.0345
+},
+{
+"color": "Orange",
+"rgb": "FE8A18",
+"trans": false,
+"share": 0.0345
+}
+],
+"2389": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.4934
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.066
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0607
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0449
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.0396
+},
+{
+"color": "Lime",
+"rgb": "BBE90B",
+"trans": false,
+"share": 0.0343
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.0343
+},
+{
+"color": "Orange",
+"rgb": "FE8A18",
+"trans": false,
+"share": 0.0343
+}
+],
+"4716": [
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.5424
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.3875
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.0258
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0185
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0148
+},
+{
+"color": "Rust",
+"rgb": "B31004",
+"trans": false,
+"share": 0.0074
+},
+{
+"color": "Orange",
+"rgb": "FE8A18",
+"trans": false,
+"share": 0.0037
+}
+],
+"6587": [
+{
+"color": "Dark Tan",
+"rgb": "958A73",
+"trans": false,
+"share": 0.5476
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.2922
+},
+{
+"color": "Dark Gray",
+"rgb": "6D6E5C",
+"trans": false,
+"share": 0.1542
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0057
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0003
+}
+],
+"3648a": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.6916
+},
+{
+"color": "Light Gray",
+"rgb": "9BA19D",
+"trans": false,
+"share": 0.1577
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1016
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0222
+},
+{
+"color": "Blue",
+"rgb": "0055BF",
+"trans": false,
+"share": 0.0082
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.007
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0047
+},
+{
+"color": "Dark Gray",
+"rgb": "6D6E5C",
+"trans": false,
+"share": 0.0023
+}
+],
+"2444": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.3054
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.231
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.2064
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.1086
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0628
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0463
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0146
+},
+{
+"color": "Blue",
+"rgb": "0055BF",
+"trans": false,
+"share": 0.0127
+}
+],
+"11458": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.3417
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.2033
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.1288
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.0886
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0774
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0506
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0213
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.0205
+}
+],
+"2654": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.2075
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.1381
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1361
+},
+{
+"color": "Trans-Clear",
+"rgb": "FCFCFC",
+"trans": true,
+"share": 0.0807
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0776
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0742
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0432
+},
+{
+"color": "Trans-Orange",
+"rgb": "F08F1C",
+"trans": true,
+"share": 0.0335
+}
+],
 "3023": [
 {
 "color": "Black",
@@ -3899,56 +5023,6 @@
 "share": 0.0381
 }
 ],
-"6141": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.0919
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.088
-},
-{
-"color": "Pearl Gold",
-"rgb": "AA7F2E",
-"trans": false,
-"share": 0.0617
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0589
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.0514
-},
-{
-"color": "Trans-Red",
-"rgb": "C91A09",
-"trans": true,
-"share": 0.0453
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0444
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0426
-}
-],
 "3022": [
 {
 "color": "Black",
@@ -3997,6 +5071,244 @@
 "rgb": "F2CD37",
 "trans": false,
 "share": 0.0423
+}
+],
+"3004": [
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.1303
+},
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.0887
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0775
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0775
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0659
+},
+{
+"color": "Yellow",
+"rgb": "F2CD37",
+"trans": false,
+"share": 0.0636
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.0607
+},
+{
+"color": "Blue",
+"rgb": "0055BF",
+"trans": false,
+"share": 0.0563
+}
+],
+"3711a": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.752
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0767
+},
+{
+"color": "Pearl Gold",
+"rgb": "AA7F2E",
+"trans": false,
+"share": 0.0639
+},
+{
+"color": "Reddish Brown",
+"rgb": "582A12",
+"trans": false,
+"share": 0.0605
+},
+{
+"color": "Flat Silver",
+"rgb": "898788",
+"trans": false,
+"share": 0.0272
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0197
+}
+],
+"3873": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.9425
+},
+{
+"color": "Pearl Titanium",
+"rgb": "3E3C39",
+"trans": false,
+"share": 0.0408
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0167
+}
+],
+"60176": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.3613
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.1734
+},
+{
+"color": "Dark Red",
+"rgb": "720E0F",
+"trans": false,
+"share": 0.1243
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.0809
+},
+{
+"color": "Bright Light Orange",
+"rgb": "F8BB3D",
+"trans": false,
+"share": 0.0751
+},
+{
+"color": "Lime",
+"rgb": "BBE90B",
+"trans": false,
+"share": 0.0665
+},
+{
+"color": "Dark Green",
+"rgb": "184632",
+"trans": false,
+"share": 0.0434
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.0434
+}
+],
+"98577": [
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 1.0
+}
+],
+"11272": [
+{
+"color": "Pearl Titanium",
+"rgb": "3E3C39",
+"trans": false,
+"share": 0.988
+},
+{
+"color": "Dark Blue",
+"rgb": "0A3463",
+"trans": false,
+"share": 0.012
+}
+],
+"69779": [
+{
+"color": "Dark Azure",
+"rgb": "078BC9",
+"trans": false,
+"share": 1.0
+}
+],
+"6141": [
+{
+"color": "Black",
+"rgb": "05131D",
+"trans": false,
+"share": 0.0919
+},
+{
+"color": "White",
+"rgb": "FFFFFF",
+"trans": false,
+"share": 0.088
+},
+{
+"color": "Pearl Gold",
+"rgb": "AA7F2E",
+"trans": false,
+"share": 0.0617
+},
+{
+"color": "Light Bluish Gray",
+"rgb": "A0A5A9",
+"trans": false,
+"share": 0.0589
+},
+{
+"color": "Dark Bluish Gray",
+"rgb": "6C6E68",
+"trans": false,
+"share": 0.0514
+},
+{
+"color": "Trans-Red",
+"rgb": "C91A09",
+"trans": true,
+"share": 0.0453
+},
+{
+"color": "Tan",
+"rgb": "E4CD9E",
+"trans": false,
+"share": 0.0444
+},
+{
+"color": "Red",
+"rgb": "C91A09",
+"trans": false,
+"share": 0.0426
 }
 ],
 "3021": [
@@ -4097,56 +5409,6 @@
 "rgb": "C91A09",
 "trans": false,
 "share": 0.0444
-}
-],
-"3004": [
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.1303
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.0887
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0775
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0775
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0659
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0636
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.0607
-},
-{
-"color": "Blue",
-"rgb": "0055BF",
-"trans": false,
-"share": 0.0563
 }
 ],
 "54200": [
@@ -4349,56 +5611,6 @@
 "share": 0.0324
 }
 ],
-"4032a": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1563
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1217
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1177
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0893
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0631
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.0619
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0593
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0553
-}
-],
 "2412a": [
 {
 "color": "Dark Bluish Gray",
@@ -4597,56 +5809,6 @@
 "rgb": "F08F1C",
 "trans": true,
 "share": 0.0464
-}
-],
-"85984": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1629
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1264
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.123
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1031
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0623
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0562
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.0443
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.03
 }
 ],
 "3070a": [
@@ -5097,56 +6259,6 @@
 "rgb": "F2CD37",
 "trans": false,
 "share": 0.0513
-}
-],
-"2654": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.2075
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1381
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1361
-},
-{
-"color": "Trans-Clear",
-"rgb": "FCFCFC",
-"trans": true,
-"share": 0.0807
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0776
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0742
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0432
-},
-{
-"color": "Trans-Orange",
-"rgb": "F08F1C",
-"trans": true,
-"share": 0.0335
 }
 ],
 "87087": [
@@ -5897,56 +7009,6 @@
 "rgb": "C91A09",
 "trans": false,
 "share": 0.0293
-}
-],
-"18674": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1617
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.1516
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1259
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1066
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.0933
-},
-{
-"color": "Dark Tan",
-"rgb": "958A73",
-"trans": false,
-"share": 0.0662
-},
-{
-"color": "Bright Green",
-"rgb": "4B9F4A",
-"trans": false,
-"share": 0.0421
-},
-{
-"color": "Medium Azure",
-"rgb": "36AEBF",
-"trans": false,
-"share": 0.0411
 }
 ],
 "6091": [
@@ -7393,56 +8455,6 @@
 "share": 0.047
 }
 ],
-"15535": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.2893
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1471
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1335
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0914
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.072
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.056
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.04
-},
-{
-"color": "Green",
-"rgb": "237841",
-"trans": false,
-"share": 0.036
-}
-],
 "99563": [
 {
 "color": "Light Bluish Gray",
@@ -8443,56 +9455,6 @@
 "share": 0.04
 }
 ],
-"2444": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.3054
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.231
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.2064
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.1086
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0628
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0463
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0146
-},
-{
-"color": "Blue",
-"rgb": "0055BF",
-"trans": false,
-"share": 0.0127
-}
-],
 "11212": [
 {
 "color": "Black",
@@ -8691,56 +9653,6 @@
 "rgb": "A95500",
 "trans": false,
 "share": 0.0294
-}
-],
-"11458": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.3417
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.2033
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.1288
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.0886
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0774
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0506
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0213
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.0205
 }
 ],
 "2450": [
@@ -13103,56 +14015,6 @@
 "share": 0.027
 }
 ],
-"4185": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.2252
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1593
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1083
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.086
-},
-{
-"color": "Brown",
-"rgb": "583927",
-"trans": false,
-"share": 0.0814
-},
-{
-"color": "Lime",
-"rgb": "BBE90B",
-"trans": false,
-"share": 0.0711
-},
-{
-"color": "Light Gray",
-"rgb": "9BA19D",
-"trans": false,
-"share": 0.0688
-},
-{
-"color": "Pearl Gold",
-"rgb": "AA7F2E",
-"trans": false,
-"share": 0.0372
-}
-],
 "1745": [
 {
 "color": "Black",
@@ -17207,56 +18069,6 @@
 "share": 0.0034
 }
 ],
-"98585": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.4119
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.2122
-},
-{
-"color": "Trans-Light Blue",
-"rgb": "AEEFEC",
-"trans": true,
-"share": 0.1061
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0701
-},
-{
-"color": "Pearl Titanium",
-"rgb": "3E3C39",
-"trans": false,
-"share": 0.0522
-},
-{
-"color": "Dark Orange",
-"rgb": "A95500",
-"trans": false,
-"share": 0.036
-},
-{
-"color": "Sand Blue",
-"rgb": "6074A1",
-"trans": false,
-"share": 0.036
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0342
-}
-],
 "27448": [
 {
 "color": "White",
@@ -18631,14 +19443,6 @@
 "rgb": "923978",
 "trans": false,
 "share": 0.0031
-}
-],
-"61254": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 1.0
 }
 ],
 "18853": [
@@ -21643,56 +22447,6 @@
 "share": 0.0138
 }
 ],
-"60176": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.3613
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.1734
-},
-{
-"color": "Dark Red",
-"rgb": "720E0F",
-"trans": false,
-"share": 0.1243
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0809
-},
-{
-"color": "Bright Light Orange",
-"rgb": "F8BB3D",
-"trans": false,
-"share": 0.0751
-},
-{
-"color": "Lime",
-"rgb": "BBE90B",
-"trans": false,
-"share": 0.0665
-},
-{
-"color": "Dark Green",
-"rgb": "184632",
-"trans": false,
-"share": 0.0434
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.0434
-}
-],
 "80179": [
 {
 "color": "Flat Silver",
@@ -21807,14 +22561,6 @@
 "rgb": "FFFFFF",
 "trans": false,
 "share": 0.0072
-}
-],
-"18946": [
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 1.0
 }
 ],
 "30261": [
@@ -22053,120 +22799,6 @@
 "share": 0.005
 }
 ],
-"2389": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.4934
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.066
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0607
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0449
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.0396
-},
-{
-"color": "Lime",
-"rgb": "BBE90B",
-"trans": false,
-"share": 0.0343
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.0343
-},
-{
-"color": "Orange",
-"rgb": "FE8A18",
-"trans": false,
-"share": 0.0343
-}
-],
-"2393": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.5232
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.4768
-}
-],
-"2387": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.5013
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0663
-},
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.0531
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0424
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.0398
-},
-{
-"color": "Lime",
-"rgb": "BBE90B",
-"trans": false,
-"share": 0.0345
-},
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.0345
-},
-{
-"color": "Orange",
-"rgb": "FE8A18",
-"trans": false,
-"share": 0.0345
-}
-],
 "33322": [
 {
 "color": "Pearl Gold",
@@ -22345,14 +22977,6 @@
 "share": 0.0412
 }
 ],
-"18948": [
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 1.0
-}
-],
 "1566": [
 {
 "color": "Bright Green",
@@ -22401,22 +23025,6 @@
 "rgb": "184632",
 "trans": false,
 "share": 0.0065
-}
-],
-"98577": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 1.0
-}
-],
-"87407": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 1.0
 }
 ],
 "69767": [
@@ -22501,38 +23109,6 @@
 "rgb": "05131D",
 "trans": false,
 "share": 0.0072
-}
-],
-"5565": [
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.3689
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.2459
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.2377
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.1393
-},
-{
-"color": "Bright Green",
-"rgb": "4B9F4A",
-"trans": false,
-"share": 0.0082
 }
 ],
 "55707a": [
@@ -22715,14 +23291,6 @@
 "share": 0.0048
 }
 ],
-"15460": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 1.0
-}
-],
 "34173": [
 {
 "color": "Flat Silver",
@@ -22889,26 +23457,6 @@
 "share": 0.0154
 }
 ],
-"3873": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.9425
-},
-{
-"color": "Pearl Titanium",
-"rgb": "3E3C39",
-"trans": false,
-"share": 0.0408
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0167
-}
-],
 "48496": [
 {
 "color": "Black",
@@ -23037,20 +23585,6 @@
 "share": 0.0645
 }
 ],
-"11272": [
-{
-"color": "Pearl Titanium",
-"rgb": "3E3C39",
-"trans": false,
-"share": 0.988
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.012
-}
-],
 "4485": [
 {
 "color": "Red",
@@ -23159,38 +23693,6 @@
 "rgb": "237841",
 "trans": false,
 "share": 0.0411
-}
-],
-"6641": [
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.8041
-},
-{
-"color": "Brown",
-"rgb": "583927",
-"trans": false,
-"share": 0.1031
-},
-{
-"color": "Light Gray",
-"rgb": "9BA19D",
-"trans": false,
-"share": 0.0619
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0206
-},
-{
-"color": "Tan",
-"rgb": "E4CD9E",
-"trans": false,
-"share": 0.0103
 }
 ],
 "31990": [
@@ -23593,14 +24095,6 @@
 "share": 0.026
 }
 ],
-"92906": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 1.0
-}
-],
 "2377": [
 {
 "color": "White",
@@ -23687,64 +24181,6 @@
 "rgb": "05131D",
 "trans": false,
 "share": 0.029
-}
-],
-"32068": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.773
-},
-{
-"color": "Light Gray",
-"rgb": "9BA19D",
-"trans": false,
-"share": 0.1277
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0496
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0142
-},
-{
-"color": "Dark Gray",
-"rgb": "6D6E5C",
-"trans": false,
-"share": 0.0142
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.0142
-},
-{
-"color": "Dark Turquoise",
-"rgb": "008F9B",
-"trans": false,
-"share": 0.0071
-}
-],
-"32494": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.9739
-},
-{
-"color": "Light Gray",
-"rgb": "9BA19D",
-"trans": false,
-"share": 0.0261
 }
 ],
 "1762": [
@@ -24061,14 +24497,6 @@
 "share": 0.0133
 }
 ],
-"69778": [
-{
-"color": "Blue",
-"rgb": "0055BF",
-"trans": false,
-"share": 1.0
-}
-],
 "65700": [
 {
 "color": "White",
@@ -24119,44 +24547,6 @@
 "share": 0.0172
 }
 ],
-"3711a": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.752
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.0767
-},
-{
-"color": "Pearl Gold",
-"rgb": "AA7F2E",
-"trans": false,
-"share": 0.0639
-},
-{
-"color": "Reddish Brown",
-"rgb": "582A12",
-"trans": false,
-"share": 0.0605
-},
-{
-"color": "Flat Silver",
-"rgb": "898788",
-"trans": false,
-"share": 0.0272
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0197
-}
-],
 "11437": [
 {
 "color": "Pearl Gold",
@@ -24199,40 +24589,6 @@
 "rgb": "184632",
 "trans": false,
 "share": 0.0182
-}
-],
-"3167": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.755
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.2185
-},
-{
-"color": "Dark Purple",
-"rgb": "3F3691",
-"trans": false,
-"share": 0.0265
-}
-],
-"6542a": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 0.9186
-},
-{
-"color": "Dark Gray",
-"rgb": "6D6E5C",
-"trans": false,
-"share": 0.0814
 }
 ],
 "25892": [
@@ -24545,32 +24901,6 @@
 "share": 0.0132
 }
 ],
-"56903": [
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.77
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.17
-},
-{
-"color": "Dark Blue",
-"rgb": "0A3463",
-"trans": false,
-"share": 0.04
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.02
-}
-],
 "73117": [
 {
 "color": "Pearl Gold",
@@ -24667,14 +24997,6 @@
 "rgb": "3F3691",
 "trans": false,
 "share": 0.0112
-}
-],
-"80477": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 1.0
 }
 ],
 "15429": [
@@ -25131,60 +25453,6 @@
 "share": 0.0435
 }
 ],
-"65826": [
-{
-"color": "Bright Green",
-"rgb": "4B9F4A",
-"trans": false,
-"share": 1.0
-}
-],
-"69779": [
-{
-"color": "Dark Azure",
-"rgb": "078BC9",
-"trans": false,
-"share": 1.0
-}
-],
-"7229": [
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.3295
-},
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 0.25
-},
-{
-"color": "Dark Turquoise",
-"rgb": "008F9B",
-"trans": false,
-"share": 0.1932
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1932
-},
-{
-"color": "Bright Green",
-"rgb": "4B9F4A",
-"trans": false,
-"share": 0.0227
-},
-{
-"color": "Green",
-"rgb": "237841",
-"trans": false,
-"share": 0.0114
-}
-],
 "62701": [
 {
 "color": "Flat Silver",
@@ -25363,34 +25631,6 @@
 "rgb": "3E3C39",
 "trans": false,
 "share": 0.0303
-}
-],
-"35185": [
-{
-"color": "Blue",
-"rgb": "0055BF",
-"trans": false,
-"share": 1.0
-}
-],
-"7244": [
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.6271
-},
-{
-"color": "Orange",
-"rgb": "FE8A18",
-"trans": false,
-"share": 0.1864
-},
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.1864
 }
 ],
 "3581": [
@@ -25787,40 +26027,12 @@
 "share": 0.1833
 }
 ],
-"27938": [
-{
-"color": "Dark Bluish Gray",
-"rgb": "6C6E68",
-"trans": false,
-"share": 1.0
-}
-],
 "51149": [
 {
 "color": "Red",
 "rgb": "C91A09",
 "trans": false,
 "share": 1.0
-}
-],
-"72008": [
-{
-"color": "Red",
-"rgb": "C91A09",
-"trans": false,
-"share": 0.8205
-},
-{
-"color": "Black",
-"rgb": "05131D",
-"trans": false,
-"share": 0.1538
-},
-{
-"color": "White",
-"rgb": "FFFFFF",
-"trans": false,
-"share": 0.0256
 }
 ],
 "7329": [
@@ -25870,14 +26082,6 @@
 }
 ],
 "52731": [
-{
-"color": "Light Bluish Gray",
-"rgb": "A0A5A9",
-"trans": false,
-"share": 1.0
-}
-],
-"6611": [
 {
 "color": "Light Bluish Gray",
 "rgb": "A0A5A9",
@@ -25957,26 +26161,6 @@
 "rgb": "05131D",
 "trans": false,
 "share": 1.0
-}
-],
-"69762": [
-{
-"color": "Yellow",
-"rgb": "F2CD37",
-"trans": false,
-"share": 0.9155
-},
-{
-"color": "Orange",
-"rgb": "FE8A18",
-"trans": false,
-"share": 0.0563
-},
-{
-"color": "Dark Orange",
-"rgb": "A95500",
-"trans": false,
-"share": 0.0282
 }
 ],
 "32060": [

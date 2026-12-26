@@ -12,7 +12,7 @@ import requests
 
 import recognize as brickognize
 import recognize_local
-from boxes import COUNT, DEFAULT, REST, choose
+from boxes import DEFAULT, REST, choose, count, share, widen
 from chute import Aborted, ChuteError
 from recognize import FLAP, Pause, describe, recognize
 from separator import CATCH_UP_AFTER, CATCH_UP_RPM, SPIN_RPM, feeder_rpm
@@ -122,6 +122,7 @@ class Auto:
         self.frames, self.lock, self.drop, self.save, self.exposure = frames, lock, drop, save, exposure
         self.on = threading.Event()
         self.text = "Ready."
+        self.empty_jpg = None   # newest photo of the empty flap, for the own model. Taken at the start of the program and in a run
         self.step = ""          # for the page: home, feed, look, recognise, aim, drop, blocked or ""
         self.error = ""
         self.stale = False      # the boxes were changed after this run, so it cannot go on
@@ -199,11 +200,17 @@ class Auto:
 
     @property
     def boxes(self):
-        return self.settings.get("boxes", DEFAULT)
+        single = self.settings.get("boxes", DEFAULT)
+        return self.settings.get("boxes_double") or widen(single) if self.double else single
+
+    @property
+    def double(self):
+        """True with the narrow chute and two half boxes per window, chosen on the page."""
+        return bool(self.settings.get("double"))
 
     def counts(self):
         """Parts per box in this run, the rest box first."""
-        counts = [0] * (COUNT + 1)
+        counts = [0] * (count(self.double) + 1)
         for part in () if self.stale else self.history:
             counts[part["bin"]] += 1
         return counts
@@ -222,7 +229,8 @@ class Auto:
         first = have if run == self.run and have <= len(history) else 0
         on = self.on.is_set()
         return {"on": on, "step": self.step, "text": self.text, "error": self.error, "counts": self.counts(),
-                "boxes": self.boxes, "stale": self.stale,
+                "boxes": self.boxes, "double": self.double,
+                "angles": [round(share(i, self.double) * 360) for i in range(count(self.double) + 1)], "stale": self.stale,
                 "seconds": round(self.seconds + (time.monotonic() - self.started if on else 0)),
                 "per_minute": self.per_minute(),
                 "history": history[first:], "first": first, "run": self.run, "discs": self.motor.status(),
@@ -292,15 +300,15 @@ class Auto:
         Before 2026-12-21 it waited at the box most of the last parts went to: mostly the rest box, so the
         63 % chosen parts needed a move each (1.0 s of standstill per part on average)."""
         if len(self.history) < 5:
-            return REST / (COUNT + 1)
+            return share(REST, self.double)
         counts = Counter(part["bin"] for part in self.history[-WAIT_HISTORY:])
-        places = [i / PLACES for i in range(PLACES)]
+        places = sorted({i / PLACES for i in range(PLACES)} | {share(box, self.double) for box in counts})
 
         parts = sum(counts.values())
 
         def cost(place):
             """Mean seconds per part, in steps of 0.05 s so that a tiny difference does not move the chute: then it stays."""
-            mean = sum(n * self.chute.estimate(box / (COUNT + 1), place) for box, n in counts.items()) / parts
+            mean = sum(n * self.chute.estimate(share(box, self.double), place) for box, n in counts.items()) / parts
             return round(mean / 0.05), place != self.chute.target
         return min(places, key=cost)
 
@@ -379,7 +387,7 @@ class Auto:
             if not changed(img, watcher.empty):     # it looks like the empty flap, no need to wait until it is still
                 self.early = False
                 watcher.accept(img)
-                self._clear(watcher, img)
+                self._clear(watcher, img, jpg)
                 return
             if time.monotonic() - self.closed < EARLY_SECONDS:
                 return
@@ -396,7 +404,7 @@ class Auto:
             self.say("look", "Checking that the flap is empty.")
         elif state == "ready":
             if watcher.empty is None or same(img, watcher.empty):
-                self._clear(watcher, img)
+                self._clear(watcher, img, jpg)
             else:   # a part left over, or only the light changed: let recognition decide
                 watcher.known = None    # so the next picture is "ready" again if this try fails
                 self._handle(watcher, jpg, img)
@@ -406,7 +414,7 @@ class Auto:
             log.info("Flap is empty again")
             self.pending = None
             watcher.accept(img)
-            self._clear(watcher, img)
+            self._clear(watcher, img, jpg)
         elif state == "new":
             self.drops = 0
             self._handle(watcher, jpg, img)
@@ -425,11 +433,11 @@ class Auto:
             self.say("feed", "Waiting for the next part.")
             self._spin(catch_up=self.got_part and now - max(self.last_part, self.unjammed) > CATCH_UP_AFTER)
 
-    def _clear(self, watcher, img):
+    def _clear(self, watcher, img, jpg):
         """The flap is empty: the last drop worked."""
         self._count()
         self.exposure.release()
-        watcher.empty, watcher.clear = img, True
+        watcher.empty, watcher.clear, self.empty_jpg = img, True, jpg
         self.drops, self.last_part, self.asked = 0, time.monotonic(), None
         self._chute_ahead()
 
@@ -489,7 +497,7 @@ class Auto:
             try:
                 top = []
                 if local:
-                    result = recognize_local.recognize(jpg, top, empty=watcher.empty, view=img)
+                    result = recognize_local.recognize(jpg, top, empty=self.empty_jpg)
                 else:
                     result = recognize(jpg, top)
             except Exception as e:
@@ -510,7 +518,7 @@ class Auto:
             if self.pending and not self.pending["id"]:
                 self.pending = None     # it never was a part
             watcher.accept(img)
-            self._clear(watcher, img)
+            self._clear(watcher, img, jpg)
             return
         seen = time.monotonic()
         box, why = choose(result, self.boxes)
@@ -526,7 +534,7 @@ class Auto:
                 return
             self.say("aim", f"{name}: turning the chute.")
             self._chute_ready(interrupt=True)
-            self.chute.go(box / (COUNT + 1))
+            self.chute.go(share(box, self.double))
             # Meanwhile a hand or a second part may be in the picture. Then look again.
             now = view(self.frames.next())
             if not same(now, img):

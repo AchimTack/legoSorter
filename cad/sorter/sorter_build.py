@@ -1,7 +1,16 @@
 # Erzeugt die SolidCraft-Befehle fuer das Sortiermodul (Masse hier aendern).
 # python sorter_build.py  &&  solidcraft-cli run sorter_build.json --save sorter.sc
-import json
+# Schmale Schuette (nur dieses Teil, fuer 2 Papierboxen je Fenster, siehe paper_boxes/):
+# python sorter_build.py narrow  &&  solidcraft-cli run sorter_chute_narrow_build.json --save sorter_chute_narrow.sc
+# Dasselbe mit duennen Waenden, druckt viel schneller: python sorter_build.py narrow fast (-> sorter_chute_narrow_fast_build.json)
+# Gehaeuse mit niedrigen Oeffnungen, eine je Papierbox: python sorter_build.py low  &&  solidcraft-cli run sorter_low_build.json --save sorter_low.sc
+import json, sys
 from math import *
+LOW="low" in sys.argv[1:]; NARROW=LOW or "narrow" in sys.argv[1:]; FAST=NARROW and "fast" in sys.argv[1:]
+WALL,FLOOR=(.8,2.) if FAST else (2.,2.4)   # Schuette: Wand und Rutschboden. Innenform und Unterseite (Nabe) bleiben gleich
+FRONT,STEP=1.3,8.     # nur FAST: Boden hinter den Schrauben (ab x = STEP) so duenn. Stufe nur abwaerts, sonst haengen Teile
+OUTLET=19.            # Auslaufbreite der schmalen Schuette bei r 83 (innen), die breite hat 38
+LOW_TOP,LOW_REST,POST=52.,56.,3.  # nur LOW: Oberkante der Oeffnungen / an der Restbox, Breite des Stegs zwischen zwei Boxen
 C=[]
 def c(cmd,**p): C.append({"command":cmd,"params":p})
 PHI=degrees(atan2(90.153,18.342))      # Saeulenwinkel des Kameramoduls
@@ -17,6 +26,7 @@ FO=ZO+35              # Oberkante Fenster (ohne Giebel)
 PAD_D=6.; PAD_T=.6; PAD_FIT=.3   # PTFE-Gleitpunkte: Durchmesser, Dicke mit Kleber (nachmessen!), Spiel der Tasche im Durchmesser
 PAD_R=26.; PAD_OUT=.2 # Nabe: Radius der 3 Punkte (laufen auf dem Gleitring), Ueberstand unter die Nabe
 zf=lambda x: ZO+(84-x)*T               # Rutschflaeche
+zc=lambda x: zf(x)-(2.4-FLOOR)/cos(radians(A))   # Rutschflaeche der Schuette mit duennem Boden
 ub=lambda x: zf(x)-2.4/cos(radians(A))# Unterseite
 XYp=lambda z:{"origin":[0,0,z],"x_dir":[1,0,0],"y_dir":[0,1,0]}
 def rnd(p): return [[round(a,5) for a in q] for q in p]
@@ -60,6 +70,8 @@ def dove(r0,r1,off):
 SZ=ub(79)-1.76; cz=lambda r: SZ-(r-79)*T   # Schwelle unter dem Auslauf
 poly("S_Shell",radial(PHI),[(85.6,0),(87.6,0),(87.6,H),(85.6,H),(85.6,cz(85.6)),(79,SZ),(79,SZ-2.5),(85.6,SZ-9.1)])
 rev("Shell","S_Shell","new",body=G)
+if LOW:   # Wand ueber den Oeffnungen 1,2 statt 2 mm, spart Material. Oben bleibt ein voller Rand
+    poly("S_Thin_Wall",radial(PHI),[(85,LOW_REST+2),(85.6,LOW_REST+2),(86.4,LOW_REST+2.8),(86.4,H-4.8),(85.6,H-4),(85,H-4)]); rev("Thin_Wall","S_Thin_Wall","cut",G)
 for i in range(3):
     a=PHI+90*i
     rpoly(f"S_Web_{i+1}",0,[(86.5,-4),(92,-4),(92,4),(86.5,4)],a); ext(f"Web_{i+1}",f"S_Web_{i+1}",H,"join",G)
@@ -82,6 +94,15 @@ for k in range(8):
     # Schwalbenschwanz (senkrecht): Box von oben aufsetzen; oben 1,5 mm schmaler als Einfuehrhilfe
     rpoly(f"S_Dovetail_{n}",0,dove(86.6,92,0),w); ext(f"Dovetail_{n}",f"S_Dovetail_{n}",8.5,"join",G)
     rpoly(f"S_Dovetail_Lead_{n}",8,dove(86.6,91.3,-.7),w); ext(f"Dovetail_Lead_{n}",f"S_Dovetail_Lead_{n}",2,"join",G)
+    if LOW:   # je Papierbox eine Oeffnung, bei der Restbox eine gemeinsame. Obere Ecken 45 Grad, dazwischen kurze Bruecke
+        e=degrees(POST/2/87.6); wins=[(w,26.,LOW_REST,10.)] if k==4 else [(w+q*(18.5+e)/2,18.5-e,LOW_TOP,6.) for q in (-1,1)]
+        for j,(v,wa,top,cut) in enumerate(wins):
+            m=f"{n}{'ab'[j]}"; hw=86.6*sin(radians(wa/2)); zb=top-cut
+            poly(f"S_Window_{m}",radial(v),[(84.6,cz(84.6)-.3),(89.5,cz(89.5)-.3),(89.5,zb),(84.6,zb)])
+            rev(f"Window_{m}",f"S_Window_{m}","cut",G,angle=f"{wa:g} deg",direction="symmetric")
+            poly(f"S_Window_Top_{m}",facing(v),[(-hw,zb-2),(hw,zb-2),(hw,zb),(hw-cut,top),(cut-hw,top),(-hw,zb)])
+            ext(f"Window_Top_{m}",f"S_Window_Top_{m}",20,"cut",G,start_offset=75)
+        continue
     poly(f"S_Window_{n}",radial(w),[(84.6,cz(84.6)-.3),(89.5,cz(89.5)-.3),(89.5,FO),(84.6,FO)])
     rev(f"Window_{n}",f"S_Window_{n}","cut",G,angle="37 deg",direction="symmetric")
     poly(f"S_Gable_{n}",facing(w),[(-27.2,FO-2),(27.2,FO-2),(27.2,FO),(0,FO+28.5),(-27.2,FO)])
@@ -120,9 +141,10 @@ cyl("Motor_Collar",9,1.5,[0,0,TT],"join",M); cyl("Motor_Shaft",5,10,[0,0,TT+1.5]
 for s,n in((1,1),(-1,2)):
     rpoly(f"S_Shaft_Flat_{n}",TT+5.5,[(-4,1.5*s),(4,1.5*s),(4,4*s),(-4,4*s)],0); ext(f"Shaft_Flat_{n}",f"S_Shaft_Flat_{n}",8,"cut","Motor_Shaft")
 # ---------- Schuette (Auslauf = +X bei phi_S = 0) ----------
-S="Chute"
+S="Chute"; FIRST=len(C)
+SPREAD=degrees(acos(RM/hypot(83,OUTLET/2))+atan2(OUTLET/2,83)-acos(RM/84)) if NARROW else 13.
 def tear(R,off):   # Tropfen: Kreis R + Tangenten auf 2 x 13 Grad Auslauf
-    t=13+degrees(acos(RM/84)); n=pol(1,t); L=75; p=[R*n[0],R*n[1]]; q=[p[0]+L*n[1],p[1]-L*n[0]]
+    t=SPREAD+degrees(acos(RM/84)); n=pol(1,t); L=75; p=[R*n[0],R*n[1]]; q=[p[0]+L*n[1],p[1]-L*n[0]]
     f=(95-p[0])/(q[0]-p[0]); q=[95,p[1]+f*(q[1]-p[1])]
     return p,q
 def drop(name,R):
@@ -131,15 +153,17 @@ def drop(name,R):
     c("sketch.line",points=rnd([p,q,m(q),m(p)]),closed=False)
     c("sketch.arc.three_point",start=rnd([m(p)])[0],end=rnd([p])[0],through=[-R,0]); c("sketch.finish")
 XZ={"origin":[0,0,0],"x_dir":[1,0,0],"y_dir":[0,0,1]}
-drop("S_Chute_outer",RM+2); ext("Chute_outer","S_Chute_outer",TOP-10,"new",body=S,start_offset=10)
+drop("S_Chute_outer",RM+WALL); ext("Chute_outer","S_Chute_outer",TOP-10,"new",body=S,start_offset=10)
 drop("S_Chute_inner",RM);  ext("Chute_inner","S_Chute_inner",TOP-5,"new",body="Inner",start_offset=10)
 def xz(name,feat,pts,op,tgt):
     poly(name,XZ,pts); ext(feat,name,200,op,tgt,direction="symmetric")
-xz("S_Inner_Floor","Inner_Floor",[(-80,zf(-80)),(100,zf(100)),(100,5),(-80,5)],"cut","Inner")
+d=FLOOR-FRONT; a=radians(A); zs=lambda x: zc(x)-d/cos(a)
+xz("S_Inner_Floor","Inner_Floor",[(-80,zc(-80))]+([(STEP,zc(STEP)),(STEP-d*sin(a),zc(STEP)-d*cos(a)),(100,zs(100))] if FAST else [(100,zc(100))])+[(100,5),(-80,5)],"cut","Inner")
 c("solid.combine",target=S,tools=["Inner"],operation="cut",name="Chute_hollow")
 xz("S_Chute_bottom","Chute_bottom",[(-80,ub(-80)),(100,ub(100)),(100,5),(-80,5)],"cut",S)
 xz("S_Chute_front","Chute_front",[(48,TOP+1),(48,TOP),(84,ZO+36),(100,ZO+36-16*(TOP-ZO-36)/36),(100,TOP+1)],"cut",S)
 cyl("Chute_Swing_Circle",166,TOP,[0,0,5],"intersect",S)
+LAST=len(C)
 # ---------- Nabe ----------
 N="Hub"
 poly("S_Hub",XZ,[(0,PT+1),(PAD_R+4,PT+1),(PAD_R+4,PT+5.5),(12,PT+5.5),(12,PT+10),(20,PT+18),(20,PT+55),(0,PT+55)]); rev("Hub","S_Hub","new",body=N)
@@ -161,7 +185,7 @@ nx,nz=sin(radians(A)),cos(radians(A)); ax=[-nx,0,-nz]
 for i,(px,py) in enumerate(((2,13),(2,-13),(-9,0))):
     f=lambda d:[px-nx*d,py,zf(px)-nz*d]   # d = Tiefe unter der Rutschflaeche
     cyl(f"Hub_Hole_{i+1}",3.4,6,f(-2),"cut",S,axis=ax)
-    cone(f"Hub_Countersink_{i+1}",7.2,3.2,2.0,f(-.2),"cut",S,axis=ax)
+    cone(f"Hub_Countersink_{i+1}",7.2,3.2,2.0,f(2.4-FLOOR-.2),"cut",S,axis=ax)
     cyl(f"Hub_Pilot_Hole_{i+1}",2.5,10.5,f(1.5),"cut",N,axis=ax)
 # ---------- Box ----------
 BH=45.                 # Boxenhoehe
@@ -211,5 +235,8 @@ for i,a in enumerate((AK-10,AK-23)):   # im Ringraum unter der Auslaufschwelle
     poly(f"S_Tie_Ring_Slot_{i+1}",facing(a),[(-2.25,3.3),(2.25,3.3),(2.25,6),(-2.25,6)])
     ext(f"Tie_Ring_Slot_{i+1}",f"S_Tie_Ring_Slot_{i+1}",12,"cut",G,start_offset=74)
 c("body.print_face",body=N,point=[-3.4,-13.2,PT+1])   # Nabe druckt auf der Unterseite
-print("H",H,"TOP",TOP); json.dump({"commands":C},open("sorter_build.json","w"),indent=0)
+if NARROW and not LOW: # nur die Schuette samt Schraubloechern fuer die Nabe, in Stellung phi_S = 0
+    C=C[FIRST:LAST]+[x for x in C[LAST:] if x["params"].get("targets")==[S]]
+    c("body.print_face",body=S,point=[40,0,ub(40)])
+print("H",H,"TOP",TOP); json.dump({"commands":C},open("sorter_low_build.json" if LOW else "sorter_chute_narrow_fast_build.json" if FAST else "sorter_chute_narrow_build.json" if NARROW else "sorter_build.json","w"),indent=0)
 print(len(C))

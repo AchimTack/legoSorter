@@ -114,6 +114,7 @@ In a second PowerShell window, in the `legoSorter` folder:
 ```powershell
 ssh lego@legosorter.local mkdir -p camera_module
 scp code/*.* lego@legosorter.local:camera_module/
+scp -r code/parts lego@legosorter.local:camera_module/
 ```
 
 On the Pi the folder is called `camera_module`. `*.*` copies only the files directly in `code`, not `docs`.
@@ -202,16 +203,19 @@ The servo stays off and still until you press a button. If you stopped the progr
    so both never pull power at once. Press a speed again to continue.
 5. Turn the lens until a brick on the flap is sharp. **Take photo** saves to `~/camera_module/photos`.
 
-6. **Recognise part** saves a photo, sends the flap area to the Brickognize website and shows its best match. Below 60 % it says
-   "Unsure". Only press it with the flap level and one part on it.
+6. **Recognise** saves a photo and shows the best match of the chosen recognition (own model, or the Brickognize website). Below 60 % it
+   says "Unsure". Then the flap drops the part, except during a run. Only press it with the flap level and one part on it.
 
-7. **Boxes**: press **Choose parts** and click up to 7 parts from the history of everything recognised so far. Each gets its own box, the
+7. **Boxes**: press **Choose parts** and click up to 7 parts (14 with the narrow chute) from the history of everything recognised so far. Each gets its own box, the
    rest goes to the rest box. The choice is kept after a restart. Box 1 is the next one after the rest box in the turning direction of the
    chute. Under **Setup and tests** the chute can be sent to each box to see which is which.
    - **Rest box not hit in the middle?** Press **Find position**, correct with the degree buttons, then **This is the rest box**. This is kept
      for good. Check it before the first run, otherwise parts can get stuck and block the chute.
+   - **14 boxes instead of 7**: fit the narrow chute and the paper boxes (`cad/sorter/paper_boxes`), then choose **14, narrow chute** under
+     **Setup and tests**. Boxes 1 and 2 stand at the window of the old box 1, and so on. The rest box stays. Both settings keep their own choice of
+     parts. Send the chute to each box once before the first run: it has only about 2 degrees to spare on each side (`SIDE` in `boxes.py`).
 8. **Sorting run**: empty the flap, then press **Start**. The chute first looks for its start position with the Hall sensor (up to about 15 s).
-   Then the feeder turns at 1.14 rpm, the upper disc at 1.6 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
+   Then the feeder turns at 0.93 rpm, the upper disc at 1.3 rpm and the lower one at 7 rpm (`SPIN_RPM` in `separator.py`). When something lands on the flap, the two discs stop, the feeder goes on by one pocket at most,
    and the lower one turns back by 10° (`BACK_OFF`), so the next part moves away from the edge.
    Brickognize names the part, the chute turns to its box and the flap opens for 0.5 s (1 s if the part did not slide off, `OPEN_SECONDS` in `auto.py`). The discs go on
    when the flap closes. If it does not look empty 0.7 s later (`EARLY_SECONDS`), they stop again. Meanwhile the chute turns to the box that most of the last parts went to.
@@ -270,7 +274,7 @@ From now on the page is there about a minute after power-on, and it comes back a
 
 | What | Command on the Pi |
 |---|---|
-| Restart, needed after copying new code | `systemctl --user restart legosorter` |
+| Restart, needed after copying new code | `systemctl --user daemon-reload && systemctl --user restart legosorter`. Without `daemon-reload`, changes in `legosorter.service` are ignored |
 | Stop, needed before running `flap.py`, `separator.py` or `main.py` by hand | `systemctl --user stop legosorter` |
 | Show messages of the last hour | `cat ~/camera_module/logs/sorter.log`, or `/log` on the page. If the program does not start at all: `journalctl --user -u legosorter -e` |
 | No longer start at boot | `systemctl --user disable --now legosorter` |

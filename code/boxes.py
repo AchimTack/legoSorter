@@ -2,6 +2,9 @@
 
 Brickognize alone decides which part it is. Box 0 is the rest box, boxes 1 to 7 follow in the turning direction of the
 chute. Each of them takes one part number, in any colour.
+
+Double mode, for the narrow chute: every window except the one of the rest box has two half boxes (cad/sorter/paper_boxes),
+so there are boxes 1 to 14. Boxes 1 and 2 share the window of box 1, 3 and 4 that of box 2 and so on.
 """
 import csv
 import logging
@@ -10,7 +13,8 @@ from pathlib import Path
 
 from recognize import MIN_SCORE
 
-COUNT = 7
+COUNT = 7                   # windows with part boxes, one box each in single mode
+SIDE = 9                    # degrees from the middle of the window to where the chute drops into a half box
 REST = 0
 SAME = {"4459": "2780", "61332": "2780"}    # older moulds of the standard pin
 PARTS_LOG = Path(__file__).resolve().parent / "logs" / "parts.csv"     # every sorted part, kept for good
@@ -18,6 +22,24 @@ PARTS_LOCAL = PARTS_LOG.with_name("parts_local.csv")                   # the sam
 PIN = {"id": "2780", "name": "Technic, Pin with Short Friction Ridges", "photo": ""}
 DEFAULT = [None, None, None, PIN, None, None, None]     # the first plan: pins opposite the rest box
 log = logging.getLogger("boxes")
+
+
+def count(double):
+    """Number of part boxes, without the rest box."""
+    return 2 * COUNT if double else COUNT
+
+
+def share(number, double):
+    """Where the chute has to point for a box, as a share of a full turn from the rest box."""
+    if number == REST or not double:
+        return number / (COUNT + 1)
+    window = (number + 1) // 2
+    return (window * 360 / (COUNT + 1) + (-SIDE if number % 2 else SIDE)) / 360
+
+
+def widen(boxes):
+    """The first plan for double mode: every part stays at its window, in the first of the two half boxes."""
+    return [box for part in boxes for box in (part, None)]
 
 
 def same(part):
@@ -87,10 +109,10 @@ class Catalog:
             return sorted((dict(p) for p in self.parts.values()), key=lambda p: (-p["count"], p["name"]))
 
     def plan(self, text, old):
-        """Turn "2780,,6558,,,," into the boxes. Raises ValueError with a text for the page."""
+        """Turn "2780,,6558,,,," into the boxes, as many as in old. Raises ValueError with a text for the page."""
         ids = [same(i) for i in text.split(",")]
-        if len(ids) != COUNT:
-            raise ValueError(f"Expected {COUNT} boxes")
+        if len(ids) != len(old):
+            raise ValueError(f"Expected {len(old)} boxes, reload the page")
         used = [i for i in ids if i]
         if len(used) != len(set(used)):
             raise ValueError("A part can only have one box")

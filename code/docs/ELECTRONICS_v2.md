@@ -259,7 +259,7 @@ class Stepper:
 ```
 
 Start speeds to try: separators 1 / 2 / 4 rpm from top to bottom, chute 10 rpm with a short ramp.
-With the 14-pocket feeder and two separators the software uses 1.14 / 1.6 / 7 rpm since 2026-12-22 (`SPIN_RPM` in `separator.py`).
+With the 14-pocket feeder and two separators the software uses 0.93 / 1.3 / 7 rpm since 2026-12-25 (`SPIN_RPM` in `separator.py`).
 
 Why not 4 / 5 / 6: the gap between parts grows with the speed ratio, so 1 : 4 stretches it 4 times and 4 : 6 only
 1.5 times. From seeing a part to standing still takes about 0.5 s (estimate). The rim moves 18 mm in that time at

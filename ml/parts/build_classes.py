@@ -1,4 +1,4 @@
-﻿"""Build the class list: the most common small LEGO Technic parts that fit the feeder.
+"""Build the class list: the most common small LEGO Technic parts that fit the feeder.
 
     ml/.venv/Scripts/python ml/parts/build_classes.py
 
@@ -28,6 +28,12 @@ LD = ROOT / "data" / "ldraw" / "ldraw"
 OUT = ROOT / "parts"
 
 N_CLASSES = 100
+# Added 2026-12-24 for FLL / WRO robots, also when not listed as Technic or a little over the size limit
+ROBOT = """
+3941 15535 4032a 85984 4185 18674 45590 98585 61254 56903 35185 65826 2393 80477 18948 3167 18946 5565 6641 69762
+7229 32068 7244 15460 32494 6542a 87407 92906 6611 27938 72008 69778 2387 2389 4716 6587 3648a 2444 11458
+2654 3023 3022 3004 3711a 3873 60176 98577 11272 69779
+""".split()                                 # SPIKE Prime, EV3 and FLL sets first; last line: likely in a robot
 MAX_LONG, MAX_THIN = 25.3, 10.0         # mm
 # Brickognize answers with BrickLink numbers; where Rebrickable uses another one
 BRICKLINK = {"4265c": "32123a", "6538c": "59443", "4073": "6141", "44302": "44302a"}
@@ -144,15 +150,15 @@ if log.exists():
         if r["id"]:
             seen[canon(BRICKLINK.get(r["id"], r["id"]))] += 1
 
-rows, others, unmapped = [], [], []
+rows, robot, others, unmapped = [], [], [], []
 for p, info in parts.items():
-    if canon(p) != p or SKIP_NAME.search(info["name"]):
+    if canon(p) != p or (SKIP_NAME.search(info["name"]) and p not in ROBOT):
         continue
     n = len(sets_of.get(p, ()))
     if n == 0 and p not in seen:
         continue
     technic = int(info["part_cat_id"]) in TECHNIC_CATS
-    if not technic and n < 30:                  # only common non-Technic parts are worth rendering as "other"
+    if not technic and n < 30 and p not in ROBOT:                  # only common non-Technic parts are worth rendering as "other"
         continue
     ld = ldraw_name(p)
     if ld is None:
@@ -160,16 +166,18 @@ for p, info in parts.items():
             unmapped.append((n, p, info["name"]))
         continue
     sz = size_mm(ld)
-    if not fits(sz):
+    if not fits(sz) and p not in ROBOT:
         continue
     row = dict(id=p, ldraw=ld, name=info["name"], category=int(info["part_cat_id"]), sets=n, seen_on_pi=seen.get(p, 0),
                long_mm=round(sz[0], 1), mid_mm=round(sz[1], 1), thin_mm=round(sz[2], 1))
-    (rows if technic else others).append(row)
+    (robot if p in ROBOT else rows if technic else others).append(row)
 
 rows.sort(key=lambda r: (-r["sets"], r["id"]))
 classes = rows[:N_CLASSES]
 extra = [r for r in rows[N_CLASSES:] if r["seen_on_pi"] > 0]
 classes += extra
+assert not {r["id"] for r in robot} ^ set(ROBOT), "no LDraw file or no set for a part of ROBOT"
+classes += sorted(robot, key=lambda r: ROBOT.index(r["id"]))
 rest_technic = [r for r in rows if r not in classes]
 others = sorted(others + rest_technic, key=lambda r: -r["sets"])
 

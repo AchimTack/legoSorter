@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "sim", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123", "--directory", "sim"], "port": 8123 }
+    { "name": "sim", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8123", "--directory", "sim"], "port": 8123 },
+    { "name": "web", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8124", "--directory", "web"], "port": 8124 }
   ]
 }

@@ -24,13 +24,14 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 HERE = Path(__file__).resolve().parent
-FLAP = (400, 60, 930, 740)       # as in recognize.py: left, top, right, bottom of the flap in the 1296 x 972 picture
-PX_PER_MM = float(os.environ.get("PX_PER_MM", 15.0))   # camera module v1 about 15, v2 about 17 (ml/scene/camera_guess.json)
+FLAP = (355, 200, 910, 860)      # as in recognize.py: left, top, right, bottom of the flap in the 1296 x 972 picture
+PX_PER_MM = float(os.environ.get("PX_PER_MM", 15.3))   # camera module v2 (ml/scene/camera_v2.json), v1 was about 15
 CROP_MM, SIZE = 32, 384
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 MIN_SCORE = 0.6                  # below this: rest box (to be calibrated on real photos)
-DIFF = 45                        # brightness difference that counts as "part"
+DIFF = 45                        # brightness difference that counts as "part", without a photo of the empty flap
+DIFF_EMPTY = 25                  # the same against a photo of the empty flap. With 45 white parts were not found (2026-12-25)
 MIN_PIXELS = 400
 
 _yy, _xx = np.mgrid[:SIZE, :SIZE]
@@ -68,26 +69,11 @@ def active(settings=None):
     return choice == "local" if choice else (HERE / "model" / "ACTIVE").exists()
 
 
-def find_part_view(view, empty_view):
-    """Like find_part, but with the sorter's own pictures: auto.view() of this picture and of the empty flap
-    (grey, half size, flap area only). Uses OpenCV, which the sorter has anyway."""
-    import cv2
-    mask = (cv2.absdiff(view, empty_view) > DIFF).astype(np.uint8)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-    n, _, stats, _ = cv2.connectedComponentsWithStats(mask)
-    if n < 2:
-        return None
-    k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-    if stats[k, cv2.CC_STAT_AREA] * 4 < MIN_PIXELS:
-        return None
-    x, y, w, h = (int(v) * 2 for v in stats[k, :4])           # back to full size, relative to FLAP
-    frame = (x, y, x + w, y + h)
-    return FLAP[0] + x + w / 2, FLAP[1] + y + h / 2, frame
-
-
 def find_part(img, empty=None):
-    """(cx, cy, frame) of the largest thing on the flap in picture pixels, or None. frame is relative to FLAP."""
+    """(cx, cy, frame) of the largest thing on the flap in picture pixels, or None. frame is relative to FLAP.
+    empty: a photo of the empty flap, a PIL picture."""
     a = np.asarray(img, np.int16)
+    limit = DIFF if empty is None else DIFF_EMPTY
     if empty is None:                    # no empty flap: compare with a heavily blurred copy of the picture
         small = img.resize((img.width // 4, img.height // 4))
         empty = small.filter(ImageFilter.GaussianBlur(12)).resize(img.size)
@@ -95,7 +81,7 @@ def find_part(img, empty=None):
     diff = np.abs(a - bg).max(2)
     l, t, r, b = FLAP
     mask = np.zeros(diff.shape, bool)
-    mask[t:b, l:r] = diff[t:b, l:r] > DIFF
+    mask[t:b, l:r] = diff[t:b, l:r] > limit
     # opening without scipy: drop pixels with too few neighbours
     m = mask.astype(np.uint8)
     n = sum(np.roll(np.roll(m, dy, 0), dx, 1) for dy in (-2, 0, 2) for dx in (-2, 0, 2))
@@ -108,7 +94,15 @@ def find_part(img, empty=None):
     keep = (np.abs(ys - cy0) < 30 * PX_PER_MM / 2) & (np.abs(xs - cx0) < 30 * PX_PER_MM / 2)
     ys, xs = ys[keep], xs[keep]
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-    return (x0 + x1) / 2, (y0 + y1) / 2, (int(x0 - l), int(y0 - t), int(x1 - l), int(y1 - t))
+    centre = (x0 + x1) / 2, (y0 + y1) / 2
+    try:                                 # the frame holds only the largest blob, so the sorter notices a second part beside it
+        import cv2
+        _, _, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8))
+        x0, y0, w, h = stats[1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA])), :4]
+        x1, y1 = x0 + w, y0 + h
+    except ImportError:                  # the test on photos runs without OpenCV
+        pass
+    return *centre, (int(x0 - l), int(y0 - t), int(x1 - l), int(y1 - t))
 
 
 def prepare(img, cx, cy):
@@ -120,17 +114,13 @@ def prepare(img, cx, cy):
     return x.transpose(2, 0, 1)[None].astype(np.float32), a
 
 
-def recognize(jpg, top=None, empty=None, view=None):
+def recognize(jpg, top=None, empty=None):
     """Return (part_id, name, score, frame) of the best match, or None if no part is found on the flap.
 
     top: a list that gets (part_id, score) of the first three answers.
-    empty: a PIL picture of the empty flap, or - in the sorter - its auto.view() picture together with view, the
-    auto.view() picture of this photo."""
-    img = Image.open(io.BytesIO(jpg)).convert("RGB") if isinstance(jpg, (bytes, bytearray)) else jpg
-    if view is not None and isinstance(empty, np.ndarray):
-        found = find_part_view(view, empty)
-    else:
-        found = find_part(img, empty)
+    empty: a photo of the empty flap. Both photos may be JPEG bytes or PIL pictures."""
+    img, empty = (Image.open(io.BytesIO(p)).convert("RGB") if isinstance(p, (bytes, bytearray)) else p for p in (jpg, empty))
+    found = find_part(img, empty)
     if found is None:
         return None
     cx, cy, frame = found

@@ -16,7 +16,7 @@ import requests
 from PIL import Image
 
 URL = "https://api.brickognize.com/predict/parts/"
-FLAP = (400, 60, 930, 740)  # left, top, right, bottom of the flap in the 1296 x 972 picture
+FLAP = (355, 200, 910, 860) # left, top, right, bottom of the flap in the 1296 x 972 picture, camera module v2 (v1: 400, 60, 930, 740)
 busy = threading.Event()    # set during a request: the live picture pauses, so the request gets the whole Wi-Fi
 MIN_INTERVAL = 3            # seconds from one request to the next. The service is free, so never ask faster than this
 LONGEST_PAUSE = 600         # seconds, the most that Retry-After is followed

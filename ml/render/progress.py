@@ -34,8 +34,8 @@ def show():
     done, times, have = 0, [], {}
     for d in per_dir:
         n = 0
-        with os.scandir(run / d) if (run / d).exists() else [] as it:
-            for e in it:
+        if (run / d).exists():                           # a new run has not started every class yet
+            for e in os.scandir(run / d):
                 if e.name.endswith(".png"):
                     n += 1
                     times.append(e.stat().st_mtime)

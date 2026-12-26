@@ -286,7 +286,7 @@ Höchstens rund 1 Prozentpunkt besser, deshalb nicht gebaut.
 - **Stapeln:** Bohrungen für die Zapfen des Separators bei 45°, 225° und 315°. Höhe 130 mm, ganze Maschine ca. 456 mm.
 - **Blockade:** Der Motor merkt sie nicht. Die Software dreht deshalb spätestens nach 180° um 45° zurück und schnell wieder vor (`SHAKE_...`).
 - **Aufsetzen:** Der Einsatz ragt 22 mm nach unten heraus (bis 2026-12-23: 42 mm), 1,2 mm Luft zum Gehäuse des Separators. Gerade von oben aufsetzen, nicht darauf abstellen.
-- **Software:** seit 2026-12-22 in `code/separator.py` und auf dem Pi eingestellt: `POCKETS = 14` und `UPPER_RPM = 1.6`, `DROP_EVERY` bleibt 36. Mit der alten Scheibe (8 Taschen) kommen damit weniger Teile, dann `POCKETS = 8` (rechnerisch
+- **Software:** seit 2026-12-22 in `code/separator.py` und auf dem Pi eingestellt: `POCKETS = 14` und `UPPER_RPM = 1.6` (seit 2026-12-25 im Repo 1.3), `DROP_EVERY` bleibt 36. Mit der alten Scheibe (8 Taschen) kommen damit weniger Teile, dann `POCKETS = 8` (rechnerisch
   16 Taschen je Minute statt 12, solange die obere Scheibe dreht). Drehrichtung und `SHAKE_...` bleiben wie bei v1.
 - **Geprüft im Modell:** keine Überschneidung im Modul und mit dem Separator darunter, Einbauwege von Einsatz und Motor frei, keine Lücke in der Wanne,
   schichtweise nichts frei schwebend.
@@ -557,6 +557,44 @@ Bohrungen auf den Zapfen der Säulen (78,5°/168,5°/258,5°, r 92); zusammenges
   175,4 × 175,4 × 113 mm groß: nur ein schmaler Brim passt (max. ca. 1,5 mm). Box 7× und Restbox 1× drucken.
   Die Schütte liegt auf der Unterseite der Rutschfläche.
 - **Maße ändern:** `cad/sorter/sorter_build.py` erzeugt das ganze Modell neu.
+
+### Doppelte Boxen: schmale Schütte und Papierboxen (2026-12-25)
+
+14 statt 7 Sortierboxen: An jedem Fenster außer dem der Restbox stehen zwei halbe Boxen aus Karton. Vorschau:
+`sorter/paper_boxes/paper_boxes.png`. **Im Modell geprüft, noch nicht gebaut und nicht mit Teilen getestet.** Gehäuse, Nabe, Motorplatte und die
+gedruckte Restbox bleiben. Auf der Weboberfläche unter „Setup and tests“ **14, narrow chute** wählen.
+
+- **Schütte:** `sorter_chute_narrow.3mf`, Auslauf 19 statt 38 mm breit, sonst wie die breite (gleiche Schrauben, gleiche Höhe). Drei Schrauben lösen, tauschen.
+  Neu erzeugen: `python sorter_build.py narrow`, Maß `OUTLET`. Teile, die in beiden Richtungen breiter als ca. 17 mm sind, können darin stecken bleiben.
+- **Schneller drucken:** `sorter_chute_narrow_fast.3mf` statt `sorter_chute_narrow.3mf`: Wand 0,8 statt 2 mm, Boden 2 mm und hinter den Schrauben 1,3 statt 2,4 mm.
+  Innenform (bis auf den 0,4–1,1 mm tieferen Boden), Auflage auf der Nabe und Schrauben sind gleich. Bambu Studio, A1 mini, 0,4er Düse, PLA Basic: Profil „0.28mm Extra Draft“, Wandgenerator **Arachne**,
+  ohne Stützen, 51 min und 34 g (vorher 1 h 23 min und 58 g mit „0.20mm Standard“). Zeiten vom Slicer, noch nicht gedruckt.
+  Neu erzeugen: `python sorter_build.py narrow fast`, Maße `WALL`, `FLOOR`, `FRONT`.
+- **Vorlage:** in `sorter/paper_boxes/`, je `.lbrn2` (LightBurn), `.pdf`, `.svg` und `.dxf`, 1:1. `sheet_350x350` hat 4 Boxen für ein Bett von 35 × 35 cm
+  (14 Boxen = 3 volle Blätter und 2 Boxen vom vierten), `box` eine einzelne (158 × 163 mm) zum Testen. **Alle 14 sind gleich**, die Nummer von Hand daraufschreiben.
+- **Ebenen:** `FOLD` (blau) ist ein schwacher Vor-Cut für die Knicke und läuft zuerst, `CUT` (rot) schneidet durch.
+  In LightBurn stehen nur **ungetestete Startwerte**: FOLD 25 %, 50 mm/s (3000 mm/min), CUT 85 %, 10 mm/s (600 mm/min). Der Vor-Cut soll etwa halb durch den Karton gehen.
+- **Karton:** 1,5 mm dick. Anderer Karton: `--thickness`. Ohne Vor-Cut: `--perforate`. Anderes Bett: `--sheet BREITExHÖHE`.
+  Zuerst eine Box schneiden und einpassen. Karton brennt leicht: Absaugung und Air Assist an, nicht allein lassen.
+- **Falten:** von der angeritzten Seite weg, sie liegt außen und die Rille öffnet sich. Drei Wände hochklappen, die zwei Laschen innen an die Seitenwände kleben.
+- **Aufstellen:** Die Box ist zum Gehäuse hin offen, das Gehäuse ist die vierte Wand. Bis ans Gehäuse schieben, die Bodenzunge passt zwischen Schwalbenschwanz und Säule.
+  Box 1 und 2 stehen am Fenster der alten Box 1, im Drehsinn der Schütte zuerst Box 1. Zum Leeren nach außen ziehen und die offene Seite dabei anheben, sonst fallen Teile heraus.
+- **Geprüft im Modell** (gefaltet, 1,5 mm, Wände außerhalb der Knicklinie): keine Überschneidung mit Gehäuse, Restbox, Nachbarn und schmaler Schütte. Die Schütte zeigt 9° neben die
+  Fenstermitte (`SIDE` in `code/boxes.py`). Die Position der Restbox genau einstellen. Einzelne Teile können auf dem Schwalbenschwanz (z 10) liegen bleiben.
+- **Inhalt:** rechnerisch rund 100 ml bis knapp unter die Fensterschwelle.
+
+### Gehäuse mit niedrigen Öffnungen für die Papierboxen (2026-12-26)
+
+`sorter/sorter_housing_low.3mf`, Vorschau `sorter/sorter_housing_low.png`. Ersetzt nur das Gehäuse, alle anderen Teile passen weiter. **Im Modell geprüft, noch nicht
+gedruckt und nicht mit Teilen getestet.** Anlass: Kleine Teile springen auf der Rutsche und fliegen über die Boxen hinaus.
+
+- **Öffnungen:** oben auf z 52 begrenzt statt spitz bis z 91,5, also rund 24 mm über dem Auslauf der Schütte. An der Restbox z 56 und 39 statt 56 mm breit.
+- **Steg:** 3 mm breit in der Mitte jedes Fensters, so hat jede Papierbox ihre eigene Öffnung. **Nur mit der schmalen Schütte** benutzen, der breite Auslauf stünde vor dem Steg.
+- **Material:** 168 statt 161 cm³. Über den Öffnungen ist die Wand 1,2 statt 2 mm dick (z 58 bis 105), sonst wären es 186 cm³.
+- **Grenze:** Teile, die flach und schnell nach außen springen, kommen weiterhin durch. Hält das zu viele nicht auf: `LOW_TOP` kleiner, aber größere Teile brauchen die Höhe.
+- **Druck:** wie das alte Gehäuse, ohne Stützen, im Slicer um 56,5° drehen. Oben an den Öffnungen kurze Brücken (ca. 14 mm, Restbox 19 mm).
+- **Geprüft:** keine Überschneidung im Modul, schmale Schütte in 15°-Schritten rundum frei. Außen bis auf die Öffnungen unverändert.
+- **Neu erzeugen:** `python sorter_build.py low`, Maße `LOW_TOP`, `LOW_REST`, `POST`.
 
 ## Verschraubung statt Kleben
 

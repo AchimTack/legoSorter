@@ -5,7 +5,7 @@
 Renders: <renders>/<part>/<seed>.png with a .json beside it (scene.py, pixel_in_crop = centre of the part).
 Real: crops from real_testset.py (<real>/index.json), already 32 x 32 mm at 384 x 384.
 
-Crop: always 32 x 32 mm around the part at a fixed scale per camera (v2 renders 17 px/mm), turned at random,
+Crop: always 32 x 32 mm around the part at a fixed scale per camera (v2 renders 15.3 px/mm, ml/scene/camera_v2.json), turned at random,
 then 384 x 384. Never mirrored: there are mirror-image parts.
 Picture faults are added here and differ in every epoch: blur, sensor noise, colour cast, brightness, JPEG 25-95.
 Writes ml/runs/<run>/: model.pt (best on the rendered validation set), classes.json, log.json, report.txt,
@@ -33,10 +33,17 @@ def picture_faults(img, rng, scale=1.0):
     if rng.random() < 0.9:
         img = img.filter(ImageFilter.GaussianBlur(rng.uniform(0.3, 1.8) * scale))
     a = np.asarray(img, np.float32)
-    a = a * (rng.uniform(195, 250) / max(np.percentile(a, 90), 1))   # the camera's auto exposure: bright flap
-    gains = np.array([rng.uniform(0.75, 1.3), rng.uniform(0.8, 1.15), rng.uniform(0.75, 1.35)], np.float32)
-    a = a * gains * rng.uniform(0.85, 1.15)                     # colour cast (NoIR is pink, orange or blue), exposure
+    a = a * (rng.uniform(170, 240) / max(np.percentile(a, 90), 1))   # the camera's auto exposure: bright flap
+    grey = a.mean(2, keepdims=True)
+    a = grey + (a - grey) * rng.uniform(0.75, 1.5)              # the photos have stronger colours than the renders
+    gains = np.array([rng.uniform(0.88, 1.14), rng.uniform(0.92, 1.08), rng.uniform(0.88, 1.14)], np.float32)
+    # the Pi's lens correction makes the edge of the picture pinker and brighter than the middle
+    ang, h, w = rng.uniform(0, 2 * math.pi), a.shape[0], a.shape[1]
+    ramp = (np.linspace(-1, 1, w)[None, :] * math.cos(ang) + np.linspace(-1, 1, h)[:, None] * math.sin(ang))[..., None]
+    a = a * (1 + ramp * np.array([rng.uniform(-0.03, 0.14), rng.uniform(-0.05, 0.08), rng.uniform(-0.05, 0.08)], np.float32))
+    a = a * gains                                               # colour cast left after "Calibrate white"
     a = 255 * (np.clip(a, 0, 255) / 255) ** rng.uniform(0.8, 1.25)   # contrast curve
+    a = a + rng.uniform(0, 45) * (1 - a / 255)                  # stray light in the lens: black looks dark grey in the photos
     a = a + np.random.default_rng(rng.randrange(1 << 30)).normal(0, rng.uniform(0, 7), a.shape)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     buf = io.BytesIO()
@@ -113,9 +120,35 @@ def evaluate(model, loader, dev, n_cls):
     return conf, torch.cat(probs) if probs else torch.zeros(0, n_cls)
 
 
+def pictures(folder, classes):
+    return [(f, p) for p in classes for f in sorted((folder / p).glob("*.png")) if f.with_suffix(".json").exists()]
+
+
+def split_items(renders, extra, per_class):
+    """(classes, train, val). Validation only from --renders, the set with the current light; --extra only trains."""
+    classes = sorted(p.name for p in renders.iterdir() if p.is_dir())
+    items = pictures(renders, classes)
+    random.Random(0).shuffle(items)
+    n_val = max(len(items) // 10, len(classes))
+    val, train = items[:n_val], items[n_val:]          # val does not depend on per_class, so runs can be compared
+    if per_class:
+        n, some = {}, []
+        for f, p in train:
+            n[p] = n.get(p, 0) + 1
+            if n[p] <= per_class:
+                some.append((f, p))
+        train = some
+    for folder in extra:
+        train = train + pictures(folder, classes)
+    return classes, train, val
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--renders", required=True)
+    ap.add_argument("--renders", required=True, help="folder with the current light; a tenth of it is the validation set")
+    ap.add_argument("--extra", default="", help="more folders, comma separated, only for training (e.g. renders with older light)")
+    ap.add_argument("--per_class", type=int, default=0, help="use at most this many training pictures per class from "
+                    "--renders, to see how many are needed; 0 = all")
     ap.add_argument("--real")
     ap.add_argument("--run", required=True)
     ap.add_argument("--epochs", type=int, default=15)
@@ -123,17 +156,12 @@ def main():
     ap.add_argument("--rate", type=float, default=18.0, help="pictures per second, for --minutes")
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=6e-4)
-    ap.add_argument("--px_per_mm", type=float, default=17.0, help="scale of the renders (camera module v2)")
+    ap.add_argument("--px_per_mm", type=float, default=15.3, help="scale of the renders (camera module v2)")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
 
     out = ROOT / "runs" / a.run; out.mkdir(parents=True, exist_ok=True)
-    rd = Path(a.renders)
-    classes = sorted(p.name for p in rd.iterdir() if p.is_dir())
-    items = [(f, p) for p in classes for f in sorted((rd / p).glob("*.png")) if f.with_suffix(".json").exists()]
-    random.Random(0).shuffle(items)
-    n_val = max(len(items) // 10, len(classes))
-    val, train = items[:n_val], items[n_val:]
+    classes, train, val = split_items(Path(a.renders), [Path(e) for e in a.extra.split(",") if e], a.per_class)
     if a.minutes:
         a.epochs = max(3, int(a.minutes * 60 * a.rate / (len(train) + len(val) * 0.5)))
     print(f"{len(classes)} classes, {len(train)} train, {len(val)} val renders, {a.epochs} epochs", flush=True)
@@ -202,7 +230,7 @@ def main():
     lines = [f"classes: {classes}", f"best rendered validation accuracy: {best:.3f}"]
     if dl_re:
         cr, pr = evaluate(model, dl_re, dev, len(classes))
-        lines.append(f"real photos (labels from Brickognize, unchecked): {cr.trace()}/{cr.sum()} = {cr.trace() / cr.sum():.3f}")
+        lines.append(f"real photos: {cr.trace()}/{cr.sum()} = {cr.trace() / cr.sum():.3f}")
         conf_p = pr.max(1).values.numpy(); pred = pr.argmax(1).numpy()
         truth = np.array([real.cls[e["label"]] for e in real.items])
         for th in (0.5, 0.7, 0.9):

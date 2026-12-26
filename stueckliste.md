@@ -44,6 +44,7 @@ Annahme: Jeder der 3 Vereinzeler hat einen eigenen 28BYJ-48; dazu einer für die
 | 18 | M2,5-Schrauben (Pi-Dome) + **M3-Senkkopf-Sortiment** (ISO 10642, 4–25 mm, Muttern, Scheiben; vorhanden) | 1 | Alle Fügungen verschraubt, s. u. | 3 |
 | 21 | Optional: Siebdruckplatte/MDF-Scheibe Ø360 als Fuß (Restbox steht ca. 55 mm über) | 1 | Standfläche Sortiermodul (Löcher Ø4,4 im Boden) | 10 |
 | 22 | Optional: Filz/Moosgummi | 1 | Dämpft springende Teile | 3 |
+| 23 | Optional: Karton 1,5 mm, 35 × 35 cm | 4 Blatt | 14 halbe Boxen, lasergeschnitten (`cad/sorter/paper_boxes`) | 5 |
 | | **Summe Mechanik** | | | **≈ 5–20** |
 
 ## Gesamt

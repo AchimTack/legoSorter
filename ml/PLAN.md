@@ -205,7 +205,7 @@ Unter IR-Licht und mit dem NoIR-Farbstich sind die Farben verfälscht. Die Farba
 
      int8 ist auf dem A53 **langsamer** (0,6–1,2 s), also float32 nehmen. 2 Threads sind schneller als 4.
      384 px mit 0,7 s pro Teil passt gut in den ~10-s-Zyklus und in 1 GB RAM. Entscheidung: 384 px bleibt.
-6. Volle Runde (läuft seit 2026-12-22, **Training mit echten Daten erst nach v2-Fotos bewerten**):
+6. Volle Runde (seit 2026-12-22, nach der LED-Änderung verkleinert, siehe unten; **Training mit echten Daten erst nach v2-Fotos bewerten**):
    - Rendern: 101 Klassen × 600 Bilder + 3000 „anderes Teil“ (alle 571 Teile aus `others.csv`), 63 600 Bilder.
      16 Samples, Maßstab 0,75 (12,75 px/mm, so viel wie das Modell nutzt), ein Bild pro Fall. Lässt sich mit
      `--n 1000` erweitern, ohne Bilder zu wiederholen.
@@ -215,6 +215,14 @@ Unter IR-Licht und mit dem NoIR-Farbstich sind die Farben verfälscht. Die Farba
      Dreiecke). Mit den feinen STLs zitterten flache Teile (2723) bis zu 30 s pro Fall.
    - Drei Blender-Prozesse parallel: 0,8 s pro Bild, ~14 h für den ganzen Satz. Fortschritt:
      `ml/render/progress.py ml/data/render/full --watch`.
+   - **Neue LED-Richtung (2026-12-22 abends):** Die LEDs sind jetzt zusätzlich 45° zur Seitenwand gedreht (`LED_YAW`), Halter,
+     Deckel und Klappe sind geändert. Der Satz `full` wurde deshalb bei 21 287 Bildern (~200 pro Klasse) gestoppt und bleibt
+     als Grundstock. Neu: `ml/data/render/v2_led45` mit 100 Bildern pro Klasse + 500 „anderes Teil“, eigene Seeds
+     (`make_jobs.py --first 5000`). STLs nach CAD-Änderungen: `ml/render/export_scene.py`, LED-Werte in `scene.py` von Hand.
+     Vergleich von 12 gleichen Fällen: Licht ähnlich, meist etwas heller, dazu der Lagerkegel der Klappe im Bild.
+     Training mit beiden Sätzen, Validierung nur auf dem neuen:
+     `train.py --renders ml/data/render/v2_led45 --extra ml/data/render/full --real ml/data/real_v1 --run ...`.
+     Mit `--per_class 25/50` lässt sich prüfen, ob mehr Bilder noch helfen; danach nur für verwechselte Teile nachrendern.
    - Runde Maske (32 mm) auf Renderings und echten Ausschnitten statt grauer Ecken nach der Drehung.
    - Offen bis v2-Fotos: hartes Zusatzlicht, schwarze Ränder als Augmentierung, Kalibrierung der Restbox-Schwelle.
    - **Häufigkeit und Schwierigkeit getrennt behandeln** (Entscheidung 2026-12-22):
@@ -236,6 +244,19 @@ Unter IR-Licht und mit dem NoIR-Farbstich sind die Farben verfälscht. Die Farba
 Python lokal: 3.14 in `ml/.venv` (Pillow, NumPy, SciPy, PyTorch 2.11 mit CUDA 12.8).
 Blender bringt sein eigenes Python mit.
 
+## Neustart mit Kameramodul v2 (2026-12-24)
+
+- Szene auf das Modul vom 2026-12-24 umgestellt (Achse 46,5/31, Kamera und LEDs 3 mm höher) und an echten Fotos
+  ausgemessen: `ml/scene/camera_v2.json` (f 646 px, Pupille z 70,1, Klappe bei 1550 µs 6° nach außen geneigt,
+  15,3 px/mm). Kanten im Render und im Foto liegen etwa 5 px auseinander.
+- Licht am Foto der leeren Klappe angepasst: zwei LEDs (kaltweiß, Kegel 85–150°) und leicht leuchtende Wände (Licht durch das weiße Gehäuse, 25–55 % des Lichts auf der Klappe), kein Raumlicht durch Spalten. Ränder im Foto rosa und heller (Linsenkorrektur des Pi): in `train.py` als
+  Farbverlauf nachgebildet. Farbstiche dort enger, weil die Kamera jetzt auf Weiß kalibriert ist.
+- 3704 wird abwechselnd glatt und mit Kerben (32062) gerendert.
+- Bilder: nur `ml/data/render/v3_real`, 200 pro Klasse + 300 „anderes Teil“. Ältere Renders werden nicht mehr benutzt.
+- Test: `ml/data/real_v2` (13 Fotos, Teile von Hand bestimmt), Ausschnitte mit `ml/train/real_v2.py`. Zu wenige für
+  eine Trefferquote, sie zeigen nur grobe Fehler.
+- Training: `train.py --renders ml/data/render/v3_real --real ml/data/real_v2 --run v3_real --epochs 10`.
+- Auf dem Pi braucht das neue Modell `PX_PER_MM` 15,3 statt 15,0 in `recognize_local.py`; `FLAP` ist dort noch v1.
 ## Entscheidungen (2026-12-22)
 
 1. Farbe wird als Hinweis genutzt: echte Farbverteilung plus etwa 20 % Zufall.
@@ -243,3 +264,14 @@ Blender bringt sein eigenes Python mit.
 3. Kein Schachbrett: Die Kamera wird aus den Fotos rückgerechnet (best guess).
 4. Nur Technic-Teile bekommen Klassen. System-Teile werden nicht erkannt und gehen in die Restbox.
 5. Mit Kameramodul v2 wird die Beleuchtung besser. Licht deshalb breit streuen, nicht an v1 anpassen.
+
+### Erweiterung auf 150 Teile (2026-12-24, nachts)
+
+- `v3_real` (101 Teile): 97,3 % auf Renderbildern, 12 von 13 echten Fotos. Fehler: 75535 als 62462 (ohne/mit Schlitz), Foto zeigt keinen Schlitz, Label ungeprüft.
+- 49 neue Teile, Liste `ROBOT` in `ml/parts/build_classes.py`: klein, aus SPIKE Prime, EV3 und FLL, sonst wahrscheinlich in FLL-/WRO-Robotern.
+- Dicker als die 9,5-mm-Schlitze der Scheibe: 3941 (11,2 mm) und 4716 (10,2 mm), passen nur in die tiefe Tasche. Nicht mit Teilen getestet.
+- Bilder: `ml/data/render/v4_150` = `v3_real` (Hardlinks) + 49 x 200 neue. 14 Bilder aus other entfernt, weil die Teile jetzt Klassen sind oder ihnen gleichen. Lauf `v4_150`.
+- Ergebnis `v4_150` (2026-12-25, 05:11): 96,8 % auf zurückgehaltenen Renderbildern (neue Teile 96,5 %, alte 96,9 %), 12 von 13 echten Fotos, keines davon zeigt ein neues Teil. Ab Score 0,6 (`MIN_SCORE`): 95 % der Renderbilder sortiert, davon 99,3 % richtig; Fotos 12 sortiert, alle richtig, der Fehler (75535) hat nur 0,33.
+- Verwechslungen: 2387/2389 (Spiegelbilder, 17 von 37 falsch), 7229/32523, 43857/60483, 6541/73230, 3700/32000/32064a/3004, 32556/32556a. Außer bei 2387/2389 ist das Merkmal oft nicht zu sehen (Balken auf der Seite, Loch verdeckt).
+- Nur `model_384.onnx` installieren: `model_384_int8.onnx` hat auf den Fotos 10 von 13 und viel niedrigere Scores.
+- `recognize_local.py` mit ganzen Fotos auf dem PC: mit 15,0 und altem `FLAP` ebenfalls 12 von 13. Auf dem Pi noch nicht getestet.

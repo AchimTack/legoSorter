@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konzept: zwei Stockwerke Boxen, ein Motor</title>
+<meta name="claude:search" content="Bewegliches 3D-Modell eines Umbaus für eine 3D-gedruckte LEGO-Sortiermaschine: zwei Stockwerke Boxen rund um eine drehende Schütte, deren Weiche nur über die Drehrichtung des Motors schaltet. Box anklicken, dann fällt dort ein Teil hinein. Mit Schnittansicht, Nahansicht der Weiche, Zeitlupe und einem Schieberegler für die Nabe. Konzept, nicht gebaut.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#8ecbec;--ink:#08202e;--card:#f4fbff;--line:#08202e;--soft:#d6edf9;--yel:#ffd500}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Lexend,system-ui,sans-serif;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px}
+#text{position:absolute;left:16px;top:16px;width:312px;padding:14px 16px;max-height:calc(100% - 32px);overflow:auto}
+h1{font-size:21px;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 10px;font-size:14px}
+button{font:600 14px Lexend,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:38px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 11px}
+button:hover{background:var(--soft)}
+button[aria-pressed=true],button.pri{background:var(--yel)}
+:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#now{background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:14px;min-height:76px}
+#now b{display:block}
+label{display:block;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:#c8102e}
+.ends{display:flex;justify-content:space-between;font-size:13px}
+.small{font-size:13px;margin:10px 0 0}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag.hot{background:var(--yel)}
+@media(max-width:700px){#text{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D-Modell des Sortiermoduls mit zwei Stockwerken Boxen. Ziehen dreht, Mausrad zoomt, Klick auf eine Box schickt ein Teil dorthin."></canvas>
+<div id="tags"></div>
+<section id="text" class="card">
+<h1>Zwei Stockwerke, ein Motor</h1>
+<p>Klick auf eine Box, dann fällt dort ein Teil hinein.</p>
+<div class="row"><button id="next" class="pri">Nächstes Teil</button><button id="auto" aria-pressed="false">Automatik</button><button id="slow" aria-pressed="true">Zeitlupe</button></div>
+<div id="now" role="status"></div>
+<div class="row" id="views"><button data-v="all">Ganzes Modul</button><button data-v="cut">Schnitt</button><button data-v="gate">Nur die Weiche</button></div>
+<label for="play">Nabe von Hand im Spiel drehen</label>
+<input type="range" id="play" min="-30" max="30" step="0.5" value="30">
+<div class="ends"><span>rückwärts: unten</span><span>vorwärts: oben</span></div>
+<p class="small">Konzept, nicht konstruiert und nicht getestet. Die Bewegung ist berechnet, der Weg des Teils nur grob.</p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=s=>document.getElementById(s),D=Math.PI/180,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),mod=(a,b)=>((a%b)+b)%b;
+/* ---------- Masse in mm, aus cad/sorter/sorter_build.py, Z nach oben ---------- */
+const PHI=78.5,T=Math.tan(34*D),RM=48,LOW=28,UP=76,H=157,TOP=173,PT=53;    // LOW/UP: Hoehe der Rutschen bei r 84
+const zu=x=>UP+(84-x)*T, zl=x=>LOW+(84-x)*T, TH=2.4/Math.cos(34*D);
+const XB=42, XG=49.5;               // Rueckwand des unteren Schachts, Ende des festen oberen Bodens
+const PX=50,PZ=95,ARM=25,HALF=30,SW=20; // Drehachse der Weiche, Hebel, halbes Spiel der Nabe, halber Schwenk (Grad)
+const REST=281, FLAP=-16;           // Fenster der Restbox, Richtung der Klappe
+const gateH=th=>PZ+ARM*Math.sin(SW*th/HALF*D);   // Hoehe der Kulisse bei Winkel th der Nabe
+/* ---------- Geometrie-Helfer ---------- */
+function geo(tris){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(tris.flat(2),3));g.computeVertexNormals();return g}
+const quad=(o,a,b,c,d)=>o.push([a,b,c],[a,c,d]);
+function ribbon(pts,closed){        // pts: {i:[x,y], o:[x,y], t:z oben, b:z unten}
+  const o=[],n=pts.length,m=closed?n:n-1,P=(p,z)=>[p[0],p[1],z];
+  for(let k=0;k<m;k++){const p=pts[k],q=pts[(k+1)%n];if(p.t-p.b<.01&&q.t-q.b<.01)continue;
+    quad(o,P(p.o,p.b),P(q.o,q.b),P(q.o,q.t),P(p.o,p.t));quad(o,P(q.i,q.b),P(p.i,p.b),P(p.i,p.t),P(q.i,q.t));
+    quad(o,P(p.i,p.t),P(p.o,p.t),P(q.o,q.t),P(q.i,q.t));quad(o,P(p.i,p.b),P(q.i,q.b),P(q.o,q.b),P(p.o,p.b))}
+  if(!closed)for(const p of [pts[0],pts[n-1]])quad(o,P(p.i,p.b),P(p.o,p.b),P(p.o,p.t),P(p.i,p.t));
+  return geo(o)}
+function prism(poly,zt,zb){const o=[],v=poly.map(p=>new THREE.Vector2(...p));
+  for(const f of THREE.ShapeUtils.triangulateShape(v,[])){o.push(f.map(i=>[...poly[i],zt(...poly[i])]));o.push([...f].reverse().map(i=>[...poly[i],zb(...poly[i])]))}
+  poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];quad(o,[...p,zb(...p)],[...q,zb(...q)],[...q,zt(...q)],[...p,zt(...p)])});return geo(o)}
+function arc(r0,r1,a0,a1,z0,z1){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4)),full=a1-a0>=360,p=[];
+  for(let k=0;k<(full?n:n+1);k++){const a=(a0+(a1-a0)*k/n)*D,c=Math.cos(a),s=Math.sin(a);
+    p.push({i:[r0*c,r0*s],o:[r1*c,r1*s],t:typeof z1=='function'?z1(a/D,r0*c):z1,b:typeof z0=='function'?z0(a/D,r0*c):z0})}
+  return ribbon(p,full)}
+/* ---------- Szene ---------- */
+const canvas=$('view'),R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});R.localClippingEnabled=true;R.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,5,4000);cam.up.set(0,0,1);
+const orb=new THREE.OrbitControls(cam,canvas);orb.enableDamping=true;orb.maxDistance=1600;orb.minDistance=120;
+scene.add(new THREE.HemisphereLight(0xffffff,0x7f9cad,.62));
+for(const [x,y,z,i] of [[300,-400,700,.42],[-500,300,400,.2]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+const cut=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+const mat=(c,o={})=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,flatShading:true,...o});
+const M={house:mat('#d9dee2'),plate:mat('#aab4bb'),chute:mat('#2f7fb5'),hub:mat('#f08a24'),gate:mat('#ffd500'),brake:mat('#c8102e'),motor:mat('#7d8b94'),
+  up:mat('#f3f6f8'),low:mat('#b9c6cf'),rest:mat('#9fb0bb'),flap:mat('#444f57')};
+const st=new THREE.Group(),S=new THREE.Group(),N=new THREE.Group(),W=new THREE.Group();scene.add(st,S,N);S.add(W);
+const add=(g,geom,m,p)=>{const x=new THREE.Mesh(geom,m);if(p)x.position.set(...p);g.add(x);return x};
+/* Gehaeuse: Ringe und Stege, zwei Fensterreihen */
+const house=new THREE.Group();st.add(house);
+for(const [a,b] of [[0,22],[62,70],[112,H]])add(house,arc(85.6,87.6,0,360,a,b),M.house);
+for(let k=0;k<8;k++)add(house,arc(85.6,87.6,PHI+45*k-4,PHI+45*k+4,22,112),M.house);
+for(let k=0;k<3;k++){const a=(PHI+90*k)*D,c=new THREE.CylinderGeometry(5,5,H,20);c.rotateX(Math.PI/2);add(house,c,M.house,[92*Math.cos(a),92*Math.sin(a),H/2])}
+add(house,arc(72,86,0,360,0,3),M.house);
+for(let k=0;k<3;k++)add(house,arc(28,73,PHI+60+120*k-9,PHI+60+120*k+9,0,3),M.house);
+add(st,arc(27,29.4,0,360,0,50),M.plate);add(st,arc(5,41,0,360,50,PT),M.plate);
+{const c=new THREE.CylinderGeometry(14,14,19,32);c.rotateX(Math.PI/2);add(st,c,M.motor,[-8*Math.cos(PHI*D),-8*Math.sin(PHI*D),40.5])}
+/* Schuette S: Auslauf bei +X */
+const TA=68.15*D,TX=RM*Math.cos(TA),TY=RM*Math.sin(TA),SL=Math.cos(TA)/Math.sin(TA);
+const wid=x=>x>TX?TY-(x-TX)*SL:Math.sqrt(Math.max(0,RM*RM-x*x));        // halbe Innenbreite
+const XE=80.7,wt=x=>x<=48?TOP:TOP-(x-48)*(TOP-UP-36)/36;
+{const p=[],side=(x,s,b)=>({i:[x,s*wid(x)],o:[x+2*Math.cos(TA),s*(wid(x)+2*Math.sin(TA))],t:wt(x),b}),lo=x=>zl(x)-TH,hi=x=>zu(x)-TH;
+ for(const x of [XE,75,65,55,48,XB])p.push(side(x,-1,lo(x)));p.push(side(XB,-1,hi(XB)),side(30,-1,hi(30)));
+ for(let a=-68.15;a>=-291.9;a-=6.2){const c=Math.cos(a*D),s=Math.sin(a*D);p.push({i:[48*c,48*s],o:[50*c,50*s],t:TOP,b:hi(50*c)})}
+ p.push(side(30,1,hi(30)),side(XB,1,hi(XB)));for(const x of [XB,48,55,65,75,XE])p.push(side(x,1,lo(x)));add(S,ribbon(p),M.chute)}
+const edge=(x0,x1,r,gap)=>{const p=[[x0,-wid(x0)+gap],[x1,-wid(x1)+gap]],a=Math.asin((wid(x1)-gap)/r);for(let k=-3;k<=3;k++)p.push([r*Math.cos(a*k/4),r*Math.sin(a*k/4)]);p.push([x1,wid(x1)-gap],[x0,wid(x0)-gap]);return p};
+{const p=[[XG,-wid(XG)],[XG,wid(XG)],[TX,TY]];for(let a=74;a<=286;a+=6)p.push([48*Math.cos(a*D),48*Math.sin(a*D)]);p.push([TX,-TY]);add(S,prism(p,zu,x=>zu(x)-TH),M.chute)}
+add(S,prism(edge(XB,XE,83,0),zl,x=>zl(x)-TH),M.chute);
+for(const [y0,y1,b,t] of [[-36,-4,53,zu(XB)-TH],[4,36,53,zu(XB)-TH],[-4,4,53,86]]){const w=wid(XB);add(S,prism([[XB-2,Math.max(y0,-w)],[XB,Math.max(y0,-w)],[XB,Math.min(y1,w)],[XB-2,Math.min(y1,w)]],()=>t,()=>b),M.chute)}
+add(S,arc(38,40,0,360,PT,(a,x)=>Math.abs(mod(a+180,360)-180)<7?86:zu(x)-TH),M.chute);       // Turm, vorn offen fuer den Hebel
+add(S,arc(32,40,0,360,PT,PT+3),M.brake);                                  // Bremsring auf der Motorplatte
+for(const s of [1,-1])add(S,arc(34,38.5,180+s*40-4,180+s*40+4,60,69),M.brake); // Anschlaege des Mitnehmers
+/* Nabe N mit Kulisse und Mitnehmer */
+add(N,arc(2.6,30,0,360,54.5,58.5),M.hub);add(N,arc(2.6,8,0,360,58.5,70),M.hub);
+{const zz=a=>mod(a+180,360)-180,G=2.6,drum=(b,t)=>add(N,arc(23.5,27,0,360,b,t),M.hub);
+ const fine=(b,t,a0,a1)=>{const p=[];for(let a=a0;a<=a1;a+=1){const c=Math.cos(a*D),s=Math.sin(a*D);p.push({i:[23.5*c,23.5*s],o:[27*c,27*s],t:t(a),b:b(a)})}add(N,ribbon(p),M.hub)};
+ fine(()=>58.5,()=>108,34,326);const h=a=>gateH(cl(a,-HALF,HALF));fine(()=>58.5,a=>h(a)-G,-34,34);fine(a=>h(a)+G,()=>108,-34,34)}
+add(N,arc(25,37,174,186,61,68),M.hub);                                    // Mitnehmer
+/* Weiche W */
+W.position.set(PX,0,PZ);
+{const g=prism(edge(50.8,79.8,82.3,1),zu,x=>zu(x)-2);g.translate(-PX,0,-PZ);add(W,g,M.gate);
+ add(W,new THREE.CylinderGeometry(2,2,56,16),M.gate);
+ const a=SW*D,arm=new THREE.BoxGeometry(ARM,6,3);arm.translate(-ARM/2,0,0);arm.rotateY(-a);add(W,arm,M.gate);
+ add(W,new THREE.SphereGeometry(2.3,16,12),M.gate,[-ARM*Math.cos(a),0,-ARM*Math.sin(a)])}
+/* Klappe des Kameramoduls (nur angedeutet) */
+const flap=new THREE.Group();{const f=new THREE.BoxGeometry(48,36,1.6);f.translate(6,0,0);flap.add(new THREE.Mesh(f,M.flap));const g=new THREE.Group();g.rotation.z=FLAP*D;flap.position.set(46.5,0,188);g.add(flap);scene.add(g)}
+/* Boxen */
+const boxes=[],boxG=new THREE.Group();scene.add(boxG);
+function box(name,win,floor,a,r,z0,z1,zin,m){const g=new THREE.Group(),w=22.1,mm=m.clone();
+  add(g,arc(88.6,r,-w,w,z0,z0+1.6),mm);add(g,arc(r-1.6,r,-w,w,z0,z1),mm);add(g,arc(88.6,90.2,-w,w,z0,zin),mm);
+  for(const s of [1,-1])add(g,arc(88.6,r,s*w-.3,s*w+.3,z0,z1),mm);add(g,arc(r,r+8,-7,7,z1-4,z1),mm);
+  g.rotation.z=a*D;boxG.add(g);const b={name,win,floor,a,r,z0,z1,m:mm,g,base:mm.color.clone(),n:0};g.children.forEach(c=>c.userData.b=b);boxes.push(b)}
+for(let k=1;k<8;k++){box(k+' unten',k,-1,REST+45*k,170,0,45,19,M.low);box(k+' oben',k,1,REST+45*k,170,48,93,67,M.up)}
+box('Restbox',0,0,REST,215,0,93,19,M.rest);
+/* ---------- Zustand und Antrieb ---------- */
+let s=REST+135,psi=HALF,plan=[],moved=0,job=null,part=null,tau=0,slow=true,auto=false,follow=false,mode='all',nextAt=0;
+const COL=['#22272b','#0a63c9','#e3000b','#7cc000','#cdb98b'];
+const secs=deg=>{let t=0;for(let x=0;x<deg;x+=.1)t+=.1/(36+48*cl(Math.min(x,deg-x)/10.5,0,1));return t};   // 6 bis 14 U/min wie chute.py
+function route(target,f){           // f = +1 oben (zuletzt vorwaerts), -1 unten
+  const need=f*mod(f*(target-s),360),a=Math.abs(need)<1e-6||360-Math.abs(need)<1e-6?0:need;
+  const direct=[a+f*HALF-psi].filter(x=>Math.abs(x)>1e-6);if(!a)return direct;
+  const back=[a-f*360-f*HALF-psi,f*2*HALF],sum=m=>m.reduce((t,x)=>t+Math.abs(x),0);
+  return sum(direct)<=sum(back)?direct:back}
+const dur=m=>m.reduce((t,x)=>t+secs(Math.abs(x)),0);
+function turnHub(d){psi+=d;if(psi>HALF){s+=psi-HALF;psi=HALF}if(psi<-HALF){s+=psi+HALF;psi=-HALF}}       // die Schuette folgt nur an den Anschlaegen
+function send(b){if(job)return;const f=b.floor?[b.floor]:[1,-1];plan=f.map(x=>route(b.a,x)).sort((p,q)=>dur(p)-dur(q))[0];
+  job={b,phase:'aim',t:0,sec:dur(plan),turns:plan.slice()};moved=0;
+  const m=part||newPart();m.visible=true;tell()}
+function newPart(){const g=new THREE.CylinderGeometry(2.5,2.5,16,14);part=new THREE.Mesh(g,mat(COL[Math.floor(Math.random()*COL.length)],{flatShading:false}));scene.add(part);rest();return part}
+const world=(x,y,z)=>{const a=s*D;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z]};
+function rest(){part.position.set(50*Math.cos(FLAP*D),50*Math.sin(FLAP*D),191.5);part.rotation.set(0,0,FLAP*D)}
+/* Weg des Teils: Fall, Rutschen mit Reibung 0.3, freier Flug. mm und s */
+function track(b){const g=9810,o=[],dt=.002,a0=(FLAP-s)*D,x0=24*Math.cos(a0),y0=24*Math.sin(a0);let t=0,x=x0,y=y0,z=176,vx=0,vz=-300;
+  const put=()=>o.push([t,x,y,z]),up=psi>0;let on=false,floor=b.z0+4.5;put();
+  for(let i=0;i<2000;i++){t+=dt;const ramp=x<PX?zu(x):up&&x<83?zu(x):!up&&x<83?zl(x):-99,top=ramp+3.2;
+    vz-=g*dt;x+=vx*dt;z+=vz*dt;const nt=(x<PX||(up&&x<83)?zu(x):x<83?zl(x):-99)+3.2;
+    if(z<=nt){z=nt;const c=Math.cos(34*D),q=Math.sin(34*D);let v=Math.max(0,vx*c-(vz+g*dt)*q)+(on?0:0);v=on?v+g*(q-.3*c)*dt:Math.min(250,v*.5);on=true;vx=v*c;vz=-v*q}else on=x>=PX?false:on;
+    y=y0*cl((PX-x)/(PX-x0),0,1)*.9;
+    if(x>b.r-8){x=b.r-8;vx=0}
+    if(x>84&&z<=floor){z=floor;put();break}if(i%2)put()}
+  return o}
+function tell(){const e=$('now');if(!job){e.innerHTML='<b>Bereit</b>Weiche steht auf '+(psi>0?'oben':psi<0?'unten':'halb')+'.';return}
+  const way=job.turns.map(x=>x>0?'vorwärts':'rückwärts').join(', dann ')||'steht schon richtig';
+  e.innerHTML='<b>Ziel: '+(job.b.name=='Restbox'?'Restbox':'Box '+job.b.name)+'</b>Motor: '+way+(job.turns.length?' ('+job.sec.toFixed(1).replace('.',',')+' s in echt)':'')+'<br>'+(job.b.floor?'Weiche: '+(job.b.floor>0?'oben':'unten'):'Weiche: egal, die Box ist zwei Stockwerke hoch')}
+function step(dt){
+  if(!job){if(auto&&performance.now()>nextAt)send(boxes[Math.floor(Math.random()*boxes.length)]);return}
+  job.t+=dt;
+  if(job.phase=='aim'){let left=dt;while(plan.length&&left>0){const L=Math.abs(plan[0]),h=Math.min(left,.004),v=36+48*cl(Math.min(moved,L-moved)/10.5,0,1),d=Math.min(v*h,L-moved);turnHub(Math.sign(plan[0])*d);moved+=d;left-=h;if(L-moved<1e-6){plan.shift();moved=0}}
+    if(!plan.length){s=job.b.a+360*Math.round((s-job.b.a)/360);job.phase='tilt';job.t=0}}
+  else if(job.phase=='tilt'){const k=cl(job.t/.3,0,1);flap.rotation.y=-50*D*k;const a=50*D*k,q=cl(job.t/.35,0,1),l=4-16*q*q;part.position.set(...(()=>{const x=46.5+l*Math.cos(a),z=188+3*Math.cos(a)+l*Math.sin(a);return[x*Math.cos(FLAP*D),x*Math.sin(FLAP*D),z]})());
+    if(job.t>.35){job.path=track(job.b);job.from=part.position.clone();job.phase='fall';job.t=0}}
+  else{const p=job.path,end=p[p.length-1][0]+.06,t=job.t-.06;flap.rotation.y=-50*D*cl(1-(job.t-.1)/.3,0,1);
+    if(t<0)part.position.lerpVectors(job.from,new THREE.Vector3(...world(p[0][1],p[0][2],p[0][3])),(t+.06)/.06);
+    else{let i=p.findIndex(q=>q[0]>=t);if(i<0)i=p.length-1;const q=p[i];part.position.set(...world(q[1],q[2],q[3]));part.rotation.set(0,t*9,(s+90)*D)}
+    if(job.t>=Math.max(end,.45)){const b=job.b,j=(b.n%6)-2.5;part.rotation.set(0,0,Math.random()*3);const r=cl(p[p.length-1][1]+(Math.floor(b.n/6)%3)*12,104,b.r-12);part.position.set(r*Math.cos((s+j*3)*D),r*Math.sin((s+j*3)*D),p[p.length-1][3]-.5);b.n++;
+      flap.rotation.y=0;part=null;job=null;nextAt=performance.now()+700;$('play').value=psi;newPart();tell()}}}
+/* ---------- Ansicht ---------- */
+const VIEW={all:[[330,-560,430],[0,0,62]],cut:[[95,-560,215],[48,0,86]],gate:[[150,-285,190],[28,0,88]]};
+function look(v){mode=v;follow=v!='all';const [p,t]=VIEW[v],q=follow?world(...p):p,u=follow?world(...t):t,k=innerWidth<700?1.9:1;orb.target.set(...u);cam.position.set(...q).sub(orb.target).multiplyScalar(k).add(orb.target);
+  const c=v=='cut'?[cut]:[];for(const m of [M.house,M.chute,...boxes.map(b=>b.m)]){m.clippingPlanes=c;m.needsUpdate=true}
+  house.visible=boxG.visible=v!='gate';M.chute.transparent=v=='gate';M.chute.opacity=v=='gate'?.15:1;M.chute.depthWrite=v!='gate';M.house.transparent=v=='all';M.house.opacity=v=='all'?.45:1;M.house.depthWrite=v!='all';
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
+const tagDefs=[['Weiche',()=>W.localToWorld(new THREE.Vector3(24,0,-8)),'cut gate'],['Nabe mit Kulisse',()=>new THREE.Vector3(...world(-14,-24,96)),'cut gate'],['Mitnehmer',()=>N.localToWorld(new THREE.Vector3(-48,0,68)),'gate'],['Bremsring',()=>new THREE.Vector3(...world(20,-36,51)),'gate'],['Motor',()=>new THREE.Vector3(0,0,34),'cut']]
+  .map(([n,p,v])=>{const e=document.createElement('div');e.className='tag';e.textContent=n;$('tags').append(e);return{e,p,v}});
+const boxTag=document.createElement('div');boxTag.className='tag hot';$('tags').append(boxTag);
+function place(e,v,show){const q=v.clone().project(cam);e.style.display=show?'':'none';e.style.transform=`translate(${(q.x+1)/2*innerWidth}px,${(1-q.y)/2*innerHeight}px) translate(-50%,-50%)`}
+let hover=null;const ray=new THREE.Raycaster(),pick=e=>{ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),cam);const h=boxG.visible&&ray.intersectObjects(boxG.children,true).find(h=>mode!='cut'||cut.distanceToPoint(h.point)>0);return h?h.object.userData.b:null};
+let down=null;canvas.addEventListener('pointermove',e=>{hover=e.buttons?null:pick(e);canvas.style.cursor=hover?'pointer':'grab'});
+canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);canvas.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){const b=pick(e);if(b)send(b)}});
+$('next').onclick=()=>{const o=boxes.filter(b=>b.floor!=Math.sign(psi)||Math.random()<.4);send(o[Math.floor(Math.random()*o.length)])};
+$('auto').onclick=e=>{auto=!auto;nextAt=0;e.target.setAttribute('aria-pressed',auto)};
+$('slow').onclick=e=>{slow=!slow;e.target.setAttribute('aria-pressed',slow)};
+$('play').oninput=e=>{if(job){e.target.value=psi;return}psi=+e.target.value;tell()};
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>look(b.dataset.v));
+function pose(){S.rotation.z=s*D;N.rotation.z=(s+psi)*D;W.rotation.y=(SW-SW*psi/HALF)*D;cut.normal.set(-Math.sin(s*D),Math.cos(s*D),0)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.setViewOffset(innerWidth,innerHeight,innerWidth>700?-150:0,innerWidth>700?0:innerHeight*.2,innerWidth,innerHeight);cam.updateProjectionMatrix()}
+function draw(){pose();scene.updateMatrixWorld();cam.updateMatrixWorld();for(const b of boxes)b.m.color.copy(b.base).lerp(new THREE.Color('#ffd500'),job&&job.b==b?.75:hover==b?.4:0);
+  for(const t of tagDefs)place(t.e,t.p(),t.v.includes(mode));const b=hover||(job&&job.b);place(boxTag,b?new THREE.Vector3((b.r-20)*Math.cos(b.a*D),(b.r-20)*Math.sin(b.a*D),b.z1+14):new THREE.Vector3(),!!b&&boxG.visible);if(b)boxTag.textContent=b.name=='Restbox'?b.name:'Box '+b.name;R.render(scene,cam)}
+function advance(dt){const s0=s;step(dt);if(follow&&s!=s0){const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),(s-s0)*D);cam.position.applyQuaternion(q);orb.target.applyQuaternion(q)}}
+let last=performance.now();function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;advance(dt*(slow?job&&job.phase!='aim'?.2:.5:1));if(job&&job.phase=='aim')$('play').value=psi;orb.update();draw();requestAnimationFrame(loop)}
+/* Pruefung: Weiche gegen Schuette, Nabe und Schwenkkreis. Aufruf in der Konsole: check() */
+function check(){const out={wand:99,rampe:99,boden:99,kreis:99,kulisse:0},v=new THREE.Vector3(),keep=psi;
+  for(psi=-HALF;psi<=HALF;psi+=2){pose();scene.updateMatrixWorld();W.updateMatrixWorld();const inv=S.matrixWorld.clone().invert();
+    W.children.forEach((c,i)=>{const p=c.geometry.attributes.position;for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).applyMatrix4(c.matrixWorld).applyMatrix4(inv);
+      if(i==0){out.wand=Math.min(out.wand,wid(v.x)-Math.abs(v.y));out.rampe=Math.min(out.rampe,v.z-zl(v.x));out.kreis=Math.min(out.kreis,83-Math.hypot(v.x,v.y))}
+      if(i>=2&&v.x<XG)out.boden=Math.min(out.boden,zu(v.x)-TH-v.z);
+      if(i==3&&!k){const b=W.children[3].getWorldPosition(new THREE.Vector3()).applyMatrix4(inv);out.kulisse=Math.max(out.kulisse,Math.abs(b.z-gateH(-psi)))}}})}
+  psi=keep;return Object.fromEntries(Object.entries(out).map(([k,x])=>[k,+x.toFixed(2)]))}
+addEventListener('resize',size);size();newPart();look('all');tell();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
